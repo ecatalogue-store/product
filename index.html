@@ -1268,7 +1268,8 @@
 
   // ---------- render ----------
   function storeLabel(i){ const s = D.stores[i]; return s ? s.name + (s.city ? ', ' + s.city : '') : ''; }
-  function mapsUrl(i){ const s = D.stores[i]; return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('EIGER Store ' + s.name + ' ' + (s.city || '')); }
+  // link Google Maps: pakai link toko dari Hub bila ada, kalau tidak dicari berdasarkan nama toko
+  function mapsUrl(i){ const s = D.stores[i]; if(s.maps && /^https:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|(www\.)?google\.[a-z.]+\/maps)/i.test(s.maps)) return s.maps; return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('EIGER Store ' + s.name + ' ' + (s.city || '')); }
 
   function render(){
     const base = [];
