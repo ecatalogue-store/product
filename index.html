@@ -722,7 +722,11 @@
   @media (max-width:760px){
     .wrap{padding:0 14px;}
     .hero{padding-top:12px;}
-    .hero .wrap{margin:0 14px;width:auto;padding:26px 20px 22px;border-radius:24px;}
+    /* HP: kartu hero memakai flex (bukan grid) supaya tingginya pas isi; di Safari iPhone grid sempat menyisakan ruang kosong */
+    .hero{flex:none;}
+    .hero .wrap{margin:0 14px;width:auto;padding:26px 20px 22px;border-radius:24px;display:flex;flex-direction:column;align-items:stretch;gap:18px;height:auto;min-height:0;}
+    .hero .wrap > *{flex:none;min-height:0;}
+    .hero .wrap::before{display:none;}
     .hero h1{font-size:28px;}
     .hero p{font-size:14px;}
     .promo-card{padding:12px 14px;}
