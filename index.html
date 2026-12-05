@@ -747,6 +747,109 @@
     .bnav .bn-n{position:absolute;top:0;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--orange);color:#fff;font-size:10.5px;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 2px #fff;}
     .bnav .bn-n:empty{display:none;}
   }
+
+  /* =====================================================================
+     BERANDA PINTAR (Des 2026): kegiatan, series, baru dilihat, populer, online
+     ===================================================================== */
+  .picker .upd{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-size:12.5px;color:var(--ink-soft);}
+  .picker .upd b{color:var(--navy-ink);}
+  .upd-dot{width:8px;height:8px;border-radius:50%;background:#22A06B;box-shadow:0 0 0 4px rgba(34,160,107,.15);flex:none;}
+  .qchips{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 20px;align-items:center;}
+  .qchips span{white-space:nowrap;flex:none;font-size:12.5px;color:var(--ink-soft);font-weight:700;margin-right:2px;}
+  .qchips button{border:1px solid var(--line);background:#fff;color:var(--navy-ink);border-radius:999px;padding:7px 13px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 2px 6px rgba(11,27,74,.04);}
+  .qchips button:hover{border-color:var(--navy);background:var(--navy-tint);}
+  .lsec{margin:0 0 26px;}
+  .lsec-h{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;}
+  .lsec-h h3{margin:0;font-size:18px;font-weight:800;letter-spacing:-.02em;color:var(--navy-ink);}
+  .lsec-h small{color:var(--ink-soft);font-size:12.5px;font-weight:600;}
+  .lsec-h .lk{margin-left:auto;border:none;background:none;color:var(--navy);font:inherit;font-size:13px;font-weight:800;cursor:pointer;padding:4px 0;}
+  .lsec-h .lk:hover{color:var(--orange-deep);}
+  .rail{display:grid;grid-auto-flow:column;grid-auto-columns:158px;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin:0 -2px;scrollbar-width:thin;}
+  .rail::-webkit-scrollbar{height:6px;}
+  .rail::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:6px;}
+  .mini{scroll-snap-align:start;display:flex;flex-direction:column;border:none;background:#fff;border-radius:18px;box-shadow:var(--shadow);overflow:hidden;padding:0;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:transform .15s ease,box-shadow .15s ease;}
+  .mini:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);}
+  .mini:focus-visible{outline:3px solid var(--orange);outline-offset:2px;}
+  .mini .mi{position:relative;aspect-ratio:1/1;background:#F4F6FA;display:flex;align-items:center;justify-content:center;}
+  .mini .mi img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;}
+  .mini .mi .md{position:absolute;top:8px;left:8px;background:var(--orange);color:#fff;font-size:11.5px;font-weight:800;border-radius:9px;padding:2px 7px;}
+  .mini .mi .mh{position:absolute;bottom:8px;left:8px;background:rgba(11,27,74,.86);color:#fff;font-size:10.5px;font-weight:800;border-radius:8px;padding:2px 7px;}
+  .mini .mb{padding:9px 11px 11px;}
+  .mini .mn{font-size:12.5px;font-weight:700;line-height:1.3;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em;}
+  .mini .mp{margin-top:4px;font-size:14px;font-weight:800;color:var(--navy-ink);letter-spacing:-.02em;}
+  .mini .mp s{display:block;font-size:11px;color:var(--ink-soft);font-weight:600;}
+  .acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;}
+  .act{display:flex;flex-direction:column;border:none;padding:0;background:#fff;border-radius:var(--r-md);box-shadow:var(--shadow);overflow:hidden;cursor:pointer;font:inherit;text-align:left;color:inherit;transition:transform .15s ease,box-shadow .15s ease;}
+  .act:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);}
+  .act:focus-visible{outline:3px solid var(--orange);outline-offset:2px;}
+  .act .ai{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;padding:12px;background:linear-gradient(160deg,#F4F6FA,#E8EDF6);}
+  .act .ai img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;}
+  .act .at{padding:10px 13px 13px;}
+  .act .at b{display:block;font-size:15px;font-weight:800;letter-spacing:-.015em;color:var(--navy-ink);}
+  .act .at small{display:block;font-size:12px;color:var(--ink-soft);margin-top:2px;line-height:1.35;}
+  .series{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 26px;}
+  .ser{position:relative;isolation:isolate;display:flex;align-items:center;gap:14px;border:none;border-radius:var(--r-md);padding:20px 18px 20px 22px;min-height:132px;color:#fff;text-align:left;cursor:pointer;font:inherit;overflow:hidden;box-shadow:var(--shadow-lg);}
+  .ser.women{background:radial-gradient(90% 120% at 100% 0%,rgba(255,170,200,.55) 0%,rgba(255,170,200,0) 55%),linear-gradient(140deg,#6B1F4F,#B5407A);}
+  .ser.junior{background:radial-gradient(90% 120% at 100% 0%,rgba(150,240,200,.5) 0%,rgba(150,240,200,0) 55%),linear-gradient(140deg,#0B4F4A,#1C8C6E);}
+  .ser:focus-visible{outline:3px solid var(--orange);outline-offset:3px;}
+  .ser .st{flex:1;min-width:0;}
+  .ser .st small{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.8;}
+  .ser .st b{display:block;font-size:22px;font-weight:800;letter-spacing:-.03em;margin:2px 0 4px;}
+  .ser .st span{font-size:13px;opacity:.9;}
+  .ser .st i{display:inline-block;margin-top:10px;font-style:normal;font-size:12.5px;font-weight:800;background:rgba(255,255,255,.18);border-radius:999px;padding:5px 12px;}
+  .ser .si{width:96px;height:96px;border-radius:20px;background:#fff;flex:none;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+  .ser .si img{width:100%;height:100%;object-fit:contain;}
+  .grp-pill{margin-right:6px;border-color:var(--navy);background:var(--navy-tint);color:var(--navy);}
+  .grp-pill b{background:var(--navy);}
+  .qfix{display:inline-block;margin-left:8px;font-size:12.5px;color:var(--ink-soft);}
+  .qfix b{color:var(--navy-ink);}
+  /* online */
+  .live{display:inline-flex;align-items:center;gap:7px;margin-left:auto;border:1px solid #CDEBDD;background:#EEF9F3;color:#126B47;border-radius:14px;padding:8px 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;}
+  .live:hover{background:#DFF4E9;}
+  .live:focus-visible{outline:3px solid var(--orange);outline-offset:2px;}
+  .live:not([hidden]) + .store-chip{margin-left:0;}
+  .ldot{position:relative;width:8px;height:8px;border-radius:50%;background:#22A06B;flex:none;}
+  .ldot::after{content:"";position:absolute;inset:-4px;border-radius:50%;background:rgba(34,160,107,.35);animation:lpulse 1.8s ease-out infinite;}
+  @keyframes lpulse{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.6);opacity:0}}
+  .lpanel{position:fixed;z-index:70;right:max(14px,calc((100vw - 1280px)/2 + 24px));width:min(380px,calc(100vw - 28px));max-height:min(70vh,520px);display:flex;flex-direction:column;background:#fff;border-radius:22px;box-shadow:0 24px 60px rgba(11,27,74,.25);overflow:hidden;}
+  .lpanel[hidden]{display:none;}
+  .lp-h{display:flex;align-items:center;gap:10px;padding:16px 16px 4px 18px;}
+  .lp-h b{font-size:15.5px;color:var(--navy-ink);display:flex;align-items:center;gap:9px;}
+  .lp-h button{margin-left:auto;width:34px;height:34px;border:none;border-radius:12px;background:var(--paper);color:var(--navy-ink);font-size:20px;cursor:pointer;}
+  .lp-sub{margin:0;padding:0 18px 10px;font-size:12.5px;color:var(--ink-soft);}
+  .lp-list{list-style:none;margin:0;padding:4px 8px 12px;overflow-y:auto;}
+  .lp-it{display:flex;gap:11px;align-items:flex-start;width:100%;border:none;background:none;text-align:left;font:inherit;color:inherit;padding:9px 10px;border-radius:14px;}
+  button.lp-it{cursor:pointer;}
+  button.lp-it:hover{background:var(--paper);}
+  .lp-ic{width:34px;height:34px;border-radius:12px;background:var(--navy-tint);color:var(--navy);display:grid;place-items:center;flex:none;}
+  .lp-ic.v{background:var(--orange-tint);color:var(--orange-deep);}
+  .lp-tx{font-size:13.5px;line-height:1.35;color:var(--ink);}
+  .lp-tx b{color:var(--navy-ink);}
+  .lp-tx small{display:block;color:var(--ink-soft);font-size:12px;margin-top:2px;}
+  .lp-empty{padding:14px 18px 20px;font-size:13.5px;color:var(--ink-soft);}
+  .pd-live{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:13px;font-weight:700;color:#126B47;background:#EEF9F3;border-radius:12px;padding:8px 12px;}
+  .pd-live[hidden]{display:none;}
+  @media (max-width:760px){
+    .lsec-h h3{font-size:17px;}
+    .rail{grid-auto-columns:142px;gap:10px;margin:0 -14px;padding:2px 14px 10px;scroll-padding:0 14px;}
+    .acts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+    .act{flex-direction:row;align-items:center;border-radius:18px;}
+    .act .ai{width:64px;height:64px;aspect-ratio:auto;padding:6px;flex:none;margin:8px 0 8px 8px;border-radius:14px;}
+    .act .at{padding:8px 10px 8px 10px;min-width:0;}
+    .act .at b{font-size:13.5px;}
+    .act .at small{font-size:11px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+    .series{grid-template-columns:1fr;gap:10px;margin-bottom:22px;}
+    .ser{min-height:0;padding:16px 14px 16px 18px;}
+    .ser .st b{font-size:19px;}
+    .ser .st i{margin-top:8px;}
+    .ser .si{width:80px;height:80px;border-radius:16px;}
+    .live{padding:7px 10px;font-size:12.5px;border-radius:12px;}
+    .qchips{flex-wrap:nowrap;overflow-x:auto;margin:-4px -14px 18px;padding:0 14px 4px;scrollbar-width:none;}
+    .qchips::-webkit-scrollbar{display:none;}
+    .qchips button{flex:none;}
+  }
+  @media (max-width:380px){ .live .lw{display:none;} }
+  @media (prefers-reduced-motion:reduce){ .ldot::after{animation:none;} }
 </style>
 </head>
 <body>
@@ -757,6 +860,7 @@
   <div class="wrap">
     <svg class="brand-ic" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#0F3192"/><path d="M12 8h10l3.5 4.5V25h-17V12.5Z" fill="none" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/><path d="M8.5 12.5h17" stroke="#fff" stroke-width="2.3"/><path d="M21 16a4 4 0 0 1-8 0" fill="none" stroke="#E46636" stroke-width="2.3" stroke-linecap="round"/></svg>
     <div class="app">Katalog Produk<small>Toko area Jogja · Solo · Kedu</small></div>
+    <button type="button" class="live" id="liveBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="livePanel" hidden><span class="ldot" aria-hidden="true"></span><span id="liveN">0</span><span class="lw">online</span></button>
     <button type="button" class="store-chip" id="storeChip" aria-label="Ganti toko">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 4.5 4h15L21 9.5"/><path d="M4 10v10h16V10"/><path d="M9 20v-6h6v6"/></svg>
       <span id="storeChipTxt">Semua toko</span>
@@ -767,6 +871,11 @@
     </button>
   </div>
 </header>
+<div class="lpanel" id="livePanel" role="dialog" aria-label="Pengunjung yang sedang online" hidden>
+  <div class="lp-h"><b><span class="ldot" aria-hidden="true"></span><span id="lpTitle">Sedang online</span></b><button type="button" id="lpClose" aria-label="Tutup">&times;</button></div>
+  <p class="lp-sub">Aktivitas pengunjung katalog dalam 3 menit terakhir. Ketuk untuk ikut melihat produknya.</p>
+  <ul class="lp-list" id="lpList"></ul>
+</div>
 
 <section class="campaign" id="campaign" aria-label="Promo" hidden>
   <div class="wrap"><div class="cb" id="cb"></div></div>
@@ -799,11 +908,7 @@
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
         Lihat lokasi di Google Maps</a>
       </div>
-      <div class="facts">
-        <div><b class="num" id="fProd">0</b>produk</div>
-        <div><b class="num" id="fStore">0</b>toko</div>
-        <div><b id="fDate">-</b>update stok</div>
-      </div>
+      <p class="upd"><span class="upd-dot" aria-hidden="true"></span>Stok diperbarui <b id="fDate">-</b></p>
     </div>
   </div>
 </section>
@@ -811,14 +916,19 @@
 <main class="wrap">
   <section class="landing" id="landing" aria-labelledby="landH">
     <h2 class="land-h" id="landH">Mau cari apa hari ini?</h2>
-    <p class="land-sub" id="landSub">Pilih kategori, atau lihat koleksi utama dan promo.</p>
+    <p class="land-sub" id="landSub">Cari produk, pilih kegiatan, atau lihat koleksi utama dan promo.</p>
     <form class="land-search" id="landSearch" role="search">
       <label for="landQ" class="sr-only">Cari produk</label>
       <input id="landQ" type="search" placeholder="Cari produk, mis. jaket, sandal, carrier" autocomplete="off" enterkeyhint="search">
       <button type="submit" class="btn">Cari</button>
     </form>
+    <div class="qchips" id="qchips"><span>Sering dicari:</span><button type="button" data-qc="carrier">Carrier</button><button type="button" data-qc="jaket">Jaket</button><button type="button" data-qc="sepatu gunung">Sepatu gunung</button><button type="button" data-qc="sandal">Sandal</button><button type="button" data-qc="tas laptop">Tas laptop</button><button type="button" data-qc="tas selempang">Tas selempang</button><button type="button" data-qc="topi">Topi</button><button type="button" data-qc="tenda">Tenda</button></div>
     <div class="feat" id="feat"></div>
-    <div class="tiles" id="tiles"></div>
+    <div class="lsec" id="recentSec" hidden><div class="lsec-h"><h3>Baru saja kamu lihat</h3><button type="button" class="lk" data-act="clear-recent">Hapus</button></div><div class="rail" id="recentRail"></div></div>
+    <div class="lsec" id="actSec"><div class="lsec-h"><h3>Belanja sesuai kegiatan</h3></div><div class="acts" id="acts"></div></div>
+    <div class="series" id="series"></div>
+    <div class="lsec" id="popSec" hidden><div class="lsec-h"><h3>Paling sering dilihat</h3><small>7 hari terakhir</small></div><div class="rail" id="popRail"></div></div>
+    <div class="lsec"><div class="lsec-h"><h3>Kategori</h3></div><div class="tiles" id="tiles"></div></div>
   </section>
 
   <div id="browse" hidden>
@@ -861,18 +971,8 @@
   <div class="more-wrap" id="moreWrap" hidden><button type="button" class="btn ghost" id="moreBtn">Tampilkan lebih banyak</button><small id="moreTxt"></small></div>
   </div>
 
-  <div class="note">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
-    <span id="noteTxt">Stok diperbarui setiap hari dan bisa berubah sewaktu-waktu. Harga promo sudah termasuk diskon dan berlaku selama persediaan masih ada, sesuai ketentuan promo di toko.</span>
-  </div>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>Katalog Produk · toko area Jogja, Solo &amp; Kedu. Kami mencatat klik secara anonim (tanpa nama atau nomor HP) untuk meningkatkan layanan.</span>
-    <span id="footDate"></span>
-  </div>
-</footer>
 
 <nav class="bnav" id="bnav" aria-label="Navigasi">
   <button type="button" data-bn="home" aria-current="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Beranda</span></button>
@@ -929,6 +1029,7 @@
       <h2 class="pd-title" id="pdTitle"></h2>
       <div class="pd-price" id="pdPrice"></div>
       <div class="pd-save" id="pdSave"></div>
+      <p class="pd-live" id="pdLive" hidden></p>
       <div class="lbl" id="pdColorLbl"></div>
       <div class="colors" id="pdColors"></div>
       <div id="pdSizeWrap"><div class="lbl" id="pdSizeLbl">Pilih ukuran</div><div class="szpick" id="pdSizes" role="group" aria-labelledby="pdSizeLbl"></div></div>
@@ -989,33 +1090,176 @@
     NOC:['Satu warna','#e1e6f0'], TRA:['Transparan','#eef2fb']
   };
   const colorInfo = k => COLOR[k] || [k, null];
-  // kata pencarian bahasa Indonesia untuk nama produk berbahasa Inggris
+  // kata pencarian bahasa Indonesia / sebutan sehari-hari untuk nama produk berbahasa Inggris.
+  // Dicocokkan ke nama + jenis produk + sub-kategori. Kata gabungan (mis. kaoskaki) dipakai untuk frasa di kotak cari.
   const SYN = [
-    [/jacket|parka|windbreaker|windproof|insulated|anorak|hoodie zip/, 'jaket'],
-    [/vest/, 'rompi jaket'],
-    [/hoodie|sweatshirt|sweater|crewneck|pullover/, 'sweater hoodie'],
-    [/pants|trouser|jogger|legging/, 'celana panjang'],
-    [/shorts|short pants/, 'celana pendek'],
-    [/t-shirt|tee\b|polo|sleeveless|baselayer/, 'kaos baju'],
-    [/(^|[^-])shirt/, 'kemeja baju'],
-    [/backpack|daypack|rucksack|carrier|ransel|\br\./, 'tas ransel'],
-    [/shoulder|sling|waist|pouch|bag|tote|duffel|case/, 'tas'],
+    [/rucksack|\br\.\s?keba/, 'carrier keril kerier tas gunung ransel backpack'],
+    [/backpack|daypack|ransel|travel pack/, 'ransel tas punggung backpack'],
+    [/jacket|parka|windbreaker|windproof|insulated|anorak|hoodie zip/, 'jaket jacket'],
+    [/vest/, 'rompi jaket vest'],
+    [/hoodie|sweatshirt|sweater|crewneck|pullover/, 'sweater sweter hoodie'],
+    [/pants|trouser|jogger|legging|jegging/, 'celana celanapanjang'],
+    [/shorts|short pants/, 'celana celanapendek'],
+    [/t-shirt|tee\b|polo|sleeveless|baselayer|\btop\b|tank/, 'kaos kaus baju atasan tshirt'],
+    [/(^|[^-])shirt/, 'kemeja hem baju'],
+    [/romper|overall|gown|dress/, 'baju terusan'],
+    [/shoulder|sling/, 'tas selempang slingbag'],
+    [/waist/, 'tas pinggang waistbag'],
+    [/pouch/, 'pouch dompet kecil tas kecil'],
+    [/shoulder|sling|waist|pouch|bag|tote|duffel|duffle|case|luggage/, 'tas'],
+    [/duffel|duffle|luggage|cabin|trolley/, 'tas travel koper'],
     [/laptop/, 'tas laptop'],
-    [/shoes|sneaker|boot|low cut|mid cut|slip on/, 'sepatu'],
-    [/sandal|slide|flip/, 'sandal'],
-    [/sock|no show/, 'kaus kaki'],
-    [/cap\b|caps|\bhats?\b|beanie|headband|balaclava|buff|bandana/, 'topi'],
-    [/glove/, 'sarung tangan'],
-    [/wallet/, 'dompet'],
+    [/motorcycle|riding equipment/, 'tasmotor motor'],
+    [/shoes|sneaker|boot|low cut|mid cut|slip on/, 'sepatu shoes'],
+    [/mid cut|boot|hiking|trekking|trail/, 'sepatugunung sepatu gunung hiking'],
+    [/sandal|slide|flip/, 'sandal sendal'],
+    [/sock|no show/, 'kaoskaki kauskaki kaos kaki'],
+    [/cap\b|caps|\bhats?\b/, 'topi'],
+    [/beanie/, 'kupluk topi'],
+    [/headband|balaclava|buff|bandana|scarf/, 'buff bandana slayer'],
+    [/hijab/, 'hijab jilbab kerudung'],
+    [/glove/, 'sarungtangan sarung tangan'],
+    [/wallet|card holder/, 'dompet'],
     [/belt/, 'ikat pinggang sabuk'],
-    [/bottle|tumbler|mug|cup|flask/, 'botol tumbler gelas'],
-    [/knife/, 'pisau'],
-    [/\btents?\b/, 'tenda'],
-    [/sleeping bag/, 'sleeping bag kantong tidur'],
-    [/\brain|poncho/, 'jas hujan'],
+    [/watch/, 'jamtangan jam tangan'],
+    [/sunglass/, 'kacamata'],
+    [/bottle|tumbler|mug|cup|flask|water equipment/, 'botol tumbler gelas'],
+    [/knife|knives/, 'pisau'],
+    [/\btents?\b/, 'tenda dome'],
+    [/sleeping bag/, 'sleepingbag kantong tidur'],
+    [/\bmat\b|mat & cot|\bcot\b/, 'matras'],
+    [/chair/, 'kursi lipat'],
+    [/table/, 'meja lipat'],
+    [/kitchen|cook|nesting|stove/, 'alat masak nesting kompor'],
+    [/lighting|lamp|lantern|headlamp|torch/, 'senter lampu headlamp'],
+    [/hammock/, 'hammock ayunan'],
+    [/\bpoles?\b/, 'tongkat trekking pole'],
+    [/towel/, 'handuk'],
+    [/\brain|poncho/, 'jashujan jas hujan mantel ponco'],
     [/strap|keychain|lanyard/, 'tali gantungan kunci'],
-    [/mask/, 'masker']
+    [/mask/, 'masker'],
+    [/underwear|boxer|brief/, 'celana dalam'],
+    [/bra\b/, 'bra olahraga']
   ];
+
+  // ---------- kelompok kegiatan & series ----------
+  const CAMP_L4 = new Set(['TENTS','TENT ACCESSORIES','CHAIR','TABLE','MAT & COT','SLEEPING BAG','SLEEPING ACCS','KITCHENWARE','HAMMOCK','LIGHTING EQUIPMENT','STORAGE','WATER EQUIPMENT','TOOLS','KNIVES','INSECT PROTECTION','SANITARY EQUIPMENT']);
+  const HIKE_L4 = new Set(['POLE','CLIMBING EQUIPMENT','COMPASS','GAITER','BAG COVER']);
+  const NOT_HIKE_L4 = new Set(['WALLET','JEWELRY','CHAIN ACCESSORIES','GRAPHIC ACCESSORIES','BELTS','GADGET ACCESSORIES','WATCHES','BAGS ACCESSORIES','HAND BAG','LUGGAGE']);
+  const GRP = [
+    {k: 'naik-gunung', t: 'Naik Gunung', s: 'Carrier, jaket & sepatu hiking', pref: /^backpack$/, f: it => (it.l2 === 'MOUNTAINEERING' && !CAMP_L4.has(it.l4) && !NOT_HIKE_L4.has(it.l4)) || HIKE_L4.has(it.l4) || /rucksack|trekking|hiking/i.test(it.pt || '')},
+    {k: 'camping', t: 'Camping', s: 'Tenda, matras & kursi lipat', pref: /^tents$|^chair$/, f: it => CAMP_L4.has(it.l4)},
+    {k: 'riding', t: 'Riding & Touring', s: 'Jaket, sarung tangan & tas motor', pref: /^jacket$|^motorcycle bag$/, f: it => it.l2 === 'RIDING' || it.l4 === 'MOTORCYCLE BAG' || it.l4 === 'RIDING EQUIPMENT'},
+    {k: 'traveling', t: 'Traveling', s: 'Tas travel, duffle & pouch', pref: /^duffle$|^luggage$/, f: it => ['DUFFLE','LUGGAGE','TRAVEL ACCESSORIES'].includes(it.l4) || /travel|cabin|duffle|passport/i.test((it.pt || '') + ' ' + it.n)},
+    {k: 'harian', t: 'Harian & Kerja', s: 'Tas laptop, kemeja & sneakers', pref: /^backpack$|^shirt$/, f: it => it.l2 === 'LIFESTYLE' || it.l2 === 'TACTICAL' || /laptop/i.test(it.pt || '')},
+    {k: 'olahraga', t: 'Olahraga', s: 'Kaos, celana & tas training', pref: /^top$|^pants$/, f: it => it.l2 === 'ACTIVE' || it.l4 === 'CYCLING BAG' || /sport bra|running|cycling/i.test(it.pt || '')},
+    {k: 'women-series', t: 'Women Series', s: 'Koleksi khusus wanita', series: true, pref: /^backpack$|^jacket$/, f: it => it.gd === 'Female' || /\bWS\b|WOMEN|LADIES|\bWMN\b/i.test(it.n) || it.l4 === 'HIJAB'},
+    {k: 'junior-series', t: 'Junior Series', s: 'Koleksi anak & remaja', series: true, pref: /^backpack$|^jacket$/, f: it => /^(Kids Unisex|Boys|Girls)$/.test(it.gd || '') || /^JR\b|\bJR\b|\bKIDS?\b|JUNIOR/i.test(it.n)}
+  ];
+  const GRP_BY = Object.fromEntries(GRP.map(g => [g.k, g]));
+
+  // ---------- pencarian pintar: sinonim + toleran salah ketik ----------
+  const STOP = new Set(['dan','di','yang','yg','untuk','utk','buat','cari','mau','ada','the','for','eiger','produk','barang','model','harga','beli','murah','bagus','keren','ori','original','terbaru','baru','asli','termurah','pengen','pingin','ingin','dong','kak','min']);
+  // sebutan customer -> kata yang ada di katalog
+  const QALIAS = {keril:['keril'], kril:['keril'], kerier:['keril'], kerir:['keril'], karier:['keril'], carier:['keril'], cariel:['keril'], carrir:['keril'], kerel:['keril'], carrier:['keril'], cerier:['keril'], kerril:['keril'],
+    sendal:'sandal', sandall:'sandal', jaket:['jaket','jacket','jkt'], jacket:['jaket','jacket','jkt'], jeket:['jaket','jacket','jkt'], jakets:['jaket','jacket','jkt'],
+    cewek:'wanita', cewe:'wanita', perempuan:'wanita', women:'wanita', woman:'wanita', womens:'wanita', ladies:'wanita', lady:'wanita', female:'wanita', ws:'wanita',
+    cowok:'pria', cowo:'pria', laki:'pria', lakilaki:'pria', men:'pria', man:'pria', mens:'pria', male:'pria',
+    kids:'anak', kid:'anak', bocah:'anak', junior:'anak', jr:'anak', anak2:'anak', anakanak:'anak',
+    hodie:'hoodie', hudi:'hoodie', sweter:'sweater', switer:'sweater', tshirt:'kaos', kaus:'kaos', tees:'kaos', polo:'polo',
+    sepatu:'sepatu', shoes:'sepatu', shoe:'sepatu', sneakers:'sepatu', sneaker:'sepatu', boots:'sepatu',
+    topi:'topi', cap:'topi', caps:'topi', hat:'topi', kupluk:'kupluk', beanie:'kupluk',
+    tas:'tas', bag:'tas', bags:'tas', ransel:'ransel', backpack:'ransel', daypack:'ransel',
+    tenda:'tenda', tent:'tenda', matras:'matras', mattress:'matras', senter:'senter', headlamp:'senter',
+    dompet:'dompet', wallet:'dompet', jam:'jamtangan', arloji:'jamtangan', kacamata:'kacamata', sunglasses:'kacamata',
+    celana:'celana', pants:'celana', kemeja:'kemeja', hem:'kemeja', sarung:'sarungtangan', glove:'sarungtangan', gloves:'sarungtangan'};
+  // frasa dua kata -> satu kata katalog (dipakai sebelum kata dipisah)
+  const QPHRASE = [
+    [/\btas (gunung|carrier|keril|kerier|hiking|mendaki|naik gunung)\b/g, 'keril'],
+    [/\btas (punggung|ransel|sekolah|kuliah)\b/g, 'ransel'],
+    [/\b(kaus|kaos) kaki\b/g, 'kaoskaki'], [/\bjas hujan\b|\bmantel hujan\b/g, 'jashujan'],
+    [/\bsarung tangan\b/g, 'sarungtangan'], [/\b(sleeping bag|kantong tidur|kantung tidur)\b/g, 'sleepingbag'],
+    [/\bjam tangan\b/g, 'jamtangan'], [/\bcelana pendek\b/g, 'celanapendek'], [/\bcelana panjang\b/g, 'celanapanjang'],
+    [/\btas pinggang\b|\bwaist ?bag\b/g, 'waistbag'], [/\btas selempang\b|\bsling ?bag\b|\bshoulder ?bag\b/g, 'tas selempang'],
+    [/\btas laptop\b/g, 'laptop'], [/\btas motor\b/g, 'tasmotor'], [/\bsepatu (gunung|hiking|trekking)\b/g, 'sepatugunung'],
+    [/\bt-?shirt\b|\bt shirt\b/g, 'kaos'], [/\bnaik gunung\b|\bmendaki\b/g, 'gunung']
+  ];
+  let VOCAB = [], VOCAB_STR = ' ';
+  function buildVocab(){
+    const set = new Set();
+    P.forEach(p => p.search.split(/[^a-z0-9]+/).forEach(t => { if(t.length >= 3 && !/^\d+$/.test(t)) set.add(t); }));
+    VOCAB = [...set];
+    VOCAB_STR = ' ' + VOCAB.join(' ') + ' ';
+  }
+  // jarak salah ketik (huruf kurang/lebih/salah/tertukar), berhenti lebih awal bila melewati batas
+  function typoDist(a, b, max){
+    if(Math.abs(a.length - b.length) > max) return max + 1;
+    const m = a.length, n = b.length;
+    let p2 = null, p1 = Array.from({length: n + 1}, (_, j) => j);
+    for(let i = 1; i <= m; i++){
+      const c = [i]; let rowMin = i;
+      for(let j = 1; j <= n; j++){
+        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        let v = Math.min(p1[j] + 1, c[j - 1] + 1, p1[j - 1] + cost);
+        if(p2 && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, p2[j - 2] + 1);
+        c[j] = v; if(v < rowMin) rowMin = v;
+      }
+      if(rowMin > max) return max + 1;
+      p2 = p1; p1 = c;
+    }
+    return p1[n];
+  }
+  const QCACHE = new Map();
+  function parseQ(q){
+    if(QCACHE.has(q)) return QCACHE.get(q);
+    let t = ' ' + String(q).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9\s.&/-]/g, ' ').replace(/\s+/g, ' ') + ' ';
+    QPHRASE.forEach(([re, r]) => { t = t.replace(re, r); });
+    const words = t.split(/[\s/]+/).map(w => w.replace(/^[.&-]+|[.&-]+$/g, '')).filter(w => w && !STOP.has(w));
+    const groups = words.map(w => {
+      const al = QALIAS[w] || QALIAS[w.replace(/-/g, '')] || w;
+      const a = Array.isArray(al) ? al[0] : al;
+      const alts = [...new Set(Array.isArray(al) ? al : [al, w])];
+      const exact = alts.some(x => VOCAB_STR.includes(x));
+      let fuzzy = [];
+      if(!exact && a.length >= 4 && !/^\d+$/.test(a)){
+        const max = a.length >= 7 ? 2 : 1;
+        VOCAB.forEach(v => { const d = typoDist(a, v, max); if(d <= max) fuzzy.push([v, d]); });
+        // salah ketik di kata yang belum selesai diketik (awalan)
+        if(!fuzzy.length && a.length >= 5) VOCAB.forEach(v => { if(v.length > a.length){ const d = typoDist(a, v.slice(0, a.length), 1); if(d <= 1) fuzzy.push([v, d + 0.5]); } });
+        fuzzy.sort((x, y) => x[1] - y[1]);
+        fuzzy = fuzzy.slice(0, 12).map(x => x[0]);
+        fuzzy = [...new Set(fuzzy.flatMap(x => Array.isArray(QALIAS[x]) ? [x].concat(QALIAS[x]) : [x]))];
+      }
+      return {w, alts, fuzzy, exact, skip: !exact && !fuzzy.length};
+    });
+    // kata yang sama sekali tidak dikenal diabaikan, selama masih ada kata lain yang dikenal
+    if(groups.every(g => g.skip)) groups.forEach(g => { g.skip = false; });
+    const fixed = groups.some(g => g.skip || (!g.exact && g.fuzzy.length));
+    const shown = groups.filter(g => !g.skip).map(g => g.exact ? g.w : (g.fuzzy[0] || g.w)).join(' ');
+    const out = {groups, fixed, shown};
+    QCACHE.set(q, out);
+    if(QCACHE.size > 200) QCACHE.delete(QCACHE.keys().next().value);
+    return out;
+  }
+  // skor cocok: nama (3) > sinonim/kategori (2) > hasil koreksi salah ketik (1); 0 = tidak cocok
+  let QS = {q: null, m: new Map()};
+  function qScore(p){
+    if(QS.q !== S.q) QS = {q: S.q, m: new Map()};
+    if(QS.m.has(p.idx)) return QS.m.get(p.idx);
+    const pq = parseQ(S.q);
+    let sc = 0;
+    for(const g of pq.groups){
+      if(g.skip) continue;
+      let v = 0;
+      if(g.alts.some(x => p.nameL.includes(x))) v = 3;
+      else if(g.alts.some(x => p.search.includes(x))) v = 2;
+      else if(g.fuzzy.some(x => p.search.includes(x))) v = 1;
+      if(!v){ sc = 0; break; }
+      sc += v;
+    }
+    QS.m.set(p.idx, sc);
+    return sc;
+  }
 
   // ---------- util ----------
   const $ = id => document.getElementById(id);
@@ -1085,17 +1329,21 @@
   // ---------- state ----------
   let D = null;           // data katalog
   let P = [];             // produk siap pakai
-  const S = {store:-1, cat:'ALL', sub:'', q:'', gender:new Set(), size:new Set(), disc:0, sort:'disc', shown:PAGE};
+  const S = {store:-1, cat:'ALL', sub:'', grp:'', q:'', gender:new Set(), size:new Set(), disc:0, sort:'disc', shown:PAGE};
   const isPreview = new URLSearchParams(location.search).get('preview') === '1';
 
   // ---------- pencatat klik (anonim) ----------
   // Tempel URL Web App Apps Script (berakhiran /exec) di antara tanda kutip. Kosong = pencatatan mati.
   const TRACK_URL = 'https://script.google.com/macros/s/AKfycbzOA--WQt4MgQ-ODD8u6ZY5Tm57RvGWKXjQcCvfhTA9xBxLLN3BBnjzUagQBiwW946GDA/exec';
+  const VID = (function(){
+    const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    try{ let v = localStorage.getItem('kp_vid') || ''; if(!v){ v = rid(); localStorage.setItem('kp_vid', v); } return v; }catch(e){ return rid(); }
+  })();
   const track = (function(){
     if(!TRACK_URL || isPreview || navigator.webdriver) return function(){};
     const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
     let vid = '', sid = '';
-    try{ vid = localStorage.getItem('kp_vid') || ''; if(!vid){ vid = rid(); localStorage.setItem('kp_vid', vid); } }catch(e){ vid = rid(); }
+    vid = VID;
     try{ sid = sessionStorage.getItem('kp_sid') || ''; if(!sid){ sid = rid(); sessionStorage.setItem('kp_sid', sid); } }catch(e){ sid = rid(); }
     const dev = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'hp' : 'komputer';
     const qs = new URLSearchParams(location.search);
@@ -1120,6 +1368,82 @@
       else { clearTimeout(timer); timer = setTimeout(send, 4000); }
     };
   })();
+
+  // ---------- pengunjung online & aktivitasnya ----------
+  // Setiap 60 detik (hanya saat halaman terbuka) halaman mengirim posisi anonim: toko yang dipilih dan produk yang sedang dibuka.
+  // Apps Script menyimpan sebentar (3 menit) dan mengembalikan jumlah online + aktivitas pengunjung lain.
+  const LIVE = (function(){
+    let last = null, busy = false, tmr = null, soonT = null;
+    const off = !TRACK_URL || isPreview;
+    function ctx(){
+      const o = {a: 'live'};
+      if(!navigator.webdriver) o.v = VID;
+      if(D && S.store >= 0) o.sn = D.stores[S.store].name;
+      if(cur && $('pd').open){ o.n = cur.p.n; o.g = cur.p.g; o.k = cur.p.colors[cur.ci].k; }
+      return o;
+    }
+    async function beat(){
+      if(off || busy || document.visibilityState !== 'visible') return;
+      busy = true;
+      try{
+        const r = await fetch(TRACK_URL + '?' + new URLSearchParams(ctx()));
+        const j = await r.json();
+        if(j && j.ok){ last = j; paint(); }
+      }catch(e){}
+      finally{ busy = false; }
+    }
+    function start(){
+      if(off) return;
+      clearInterval(tmr);
+      tmr = setInterval(beat, 60000);
+      setTimeout(beat, 1200);
+    }
+    document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') soon(); });
+    function soon(){ clearTimeout(soonT); soonT = setTimeout(beat, 900); }
+    const ago = s => s < 45 ? 'baru saja' : s < 90 ? '1 menit lalu' : Math.round(s / 60) + ' menit lalu';
+    const EYE = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+    const STORE = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 4.5 4h15L21 9.5"/><path d="M4 10v10h16V10"/></svg>';
+    function paint(){
+      if(!last) return;
+      const n = Math.max(1, Number(last.n) || 1);
+      $('liveN').textContent = n;
+      $('liveBtn').hidden = false;
+      $('liveBtn').setAttribute('aria-label', n + ' orang sedang online. Lihat aktivitas');
+      $('lpTitle').textContent = n === 1 ? '1 orang online (kamu)' : n + ' orang sedang online';
+      const act = Array.isArray(last.act) ? last.act : [];
+      $('lpList').innerHTML = act.length ? act.map(x => {
+        const p = x.g ? P.find(q => q.g === String(x.g)) : null;
+        const where = x.sn ? 'di toko ' + esc(x.sn) : 'semua toko';
+        if(p) return `<li><button type="button" class="lp-it" data-lg="${esc(p.g)}" data-lk="${esc(x.k || '')}"><span class="lp-ic v">${EYE}</span><span class="lp-tx">Seseorang sedang lihat <b>${esc(p.n)}</b><small>${where} · ${ago(Number(x.s) || 0)}</small></span></button></li>`;
+        return `<li><div class="lp-it"><span class="lp-ic">${STORE}</span><span class="lp-tx">Seseorang sedang ${x.sn ? 'cek stok <b>' + esc(x.sn) + '</b>' : 'melihat-lihat katalog'}<small>${ago(Number(x.s) || 0)}</small></span></div></li>`;
+      }).join('') : '<li class="lp-empty">Belum ada pengunjung lain saat ini. Coba buka lagi sebentar lagi.</li>';
+      paintPdLive();
+    }
+    return {start, soon, get: () => last};
+  })();
+  function paintPdLive(){
+    const el = $('pdLive'); if(!el) return;
+    const l = LIVE.get();
+    const n = cur && l && Array.isArray(l.act) ? l.act.filter(x => String(x.g) === cur.p.g).length : 0;
+    el.hidden = !n;
+    if(n) el.innerHTML = `<span class="ldot" aria-hidden="true"></span>${n === 1 ? '1 orang lain' : n + ' orang lain'} juga sedang melihat produk ini`;
+  }
+  function livePanel(open){
+    const pn = $('livePanel');
+    if(open){ pn.style.top = ($('brandbar').getBoundingClientRect().bottom + 8) + 'px'; LIVE.soon(); }
+    pn.hidden = !open;
+    $('liveBtn').setAttribute('aria-expanded', open);
+  }
+  $('liveBtn').addEventListener('click', e => { e.stopPropagation(); livePanel($('livePanel').hidden); });
+  $('lpClose').addEventListener('click', () => livePanel(false));
+  $('lpList').addEventListener('click', e => {
+    const b = e.target.closest('[data-lg]'); if(!b) return;
+    const p = P.find(q => q.g === b.dataset.lg);
+    livePanel(false);
+    if(p) openProduct(p.idx, b.dataset.lk || undefined);
+  });
+  document.addEventListener('click', e => { if(!$('livePanel').hidden && !e.target.closest('#livePanel, #liveBtn')) livePanel(false); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && !$('livePanel').hidden) livePanel(false); });
   function storeInfo(si){ const s = D && D.stores[si]; return s ? {sc: s.code, sn: s.name + (s.city ? ' ' + s.city : '')} : {}; }
   function productInfo(){
     if(!cur) return {};
@@ -1139,9 +1463,12 @@
     BASES = Array.isArray(D.bases) && D.bases.length ? D.bases : BASES;
     P = D.items.map((it, idx) => {
       const p = {idx, g: it.g, n: it.n, brand: it.b || '', l3: it.l3, cat: catOf(it), l4: String(it.l4 || '').trim().toUpperCase(), line: LINE[it.l2] || '', gender: GENDER[it.gd] || 'Unisex', pt: it.pt, colors: it.c};
-      const en = (it.n + ' ' + (it.pt || '')).toLowerCase();
+      const en = (it.n + ' ' + (it.pt || '') + ' ' + (it.l4 || '')).toLowerCase();
       const syn = SYN.filter(([re]) => re.test(en)).map(([, w]) => w).join(' ');
-      p.search = (en + ' ' + syn + ' ' + (it.b || '') + ' ' + it.g + ' ' + (CAT[it.l3] || '') + ' ' + (it.l3 || '') + ' ' + (it.l4 || '') + ' ' + p.gender + ' ' + p.line + ' ' + it.c.map(c => colorInfo(c.k)[0]).join(' ')).toLowerCase();
+      p.grp = new Set(GRP.filter(g => g.f(Object.assign({}, it, {l4: p.l4}))).map(g => g.k));
+      p.nameL = String(it.n || '').toLowerCase();
+      const grpWords = [...p.grp].map(k => GRP_BY[k].t).join(' ');
+      p.search = (en + ' ' + syn + ' ' + (it.b || '') + ' ' + it.g + ' ' + (CAT[it.l3] || '') + ' ' + (it.l3 || '') + ' ' + (it.l4 || '') + ' ' + p.gender + ' ' + p.line + ' ' + grpWords + ' ' + it.c.map(c => colorInfo(c.k)[0]).join(' ')).toLowerCase();
       // per toko: warna (indeks) dan ukuran yang tersedia
       p.byStore = new Map();
       p.qty = 0;
@@ -1192,7 +1519,8 @@
   function matches(p, v, skip){
     if(skip !== 'cat' && S.cat !== 'ALL' && p.cat !== S.cat) return false;
     if(skip !== 'cat' && skip !== 'sub' && S.sub && p.l4 !== S.sub) return false;
-    if(S.q){ const words = S.q.split(/\s+/).filter(Boolean); if(!words.every(w => p.search.includes(w))) return false; }
+    if(S.grp && !p.grp.has(S.grp)) return false;
+    if(S.q && !qScore(p)) return false;
     // daftar kategori & sub-kategori (tab, tombol sub, dropdown) tidak ikut disaring Untuk/Ukuran,
     // supaya kategori lain tetap terlihat walau ukuran yang dipilih tidak ada di sana
     const nav = skip === 'cat' || skip === 'sub';
@@ -1203,7 +1531,7 @@
 
   // Hitung daftar produk dengan filter sementara diubah (untuk rekomendasi saat hasil kosong)
   function withState(mod, fn){
-    const keep = {disc: S.disc, size: S.size, gender: S.gender, sub: S.sub, cat: S.cat, store: S.store};
+    const keep = {disc: S.disc, size: S.size, gender: S.gender, sub: S.sub, cat: S.cat, store: S.store, grp: S.grp};
     Object.assign(S, mod);
     try{ return fn(); } finally { Object.assign(S, keep); }
   }
@@ -1224,37 +1552,41 @@
         res.forEach(x => { new Set(x.v.prs.map(pr => pr.d)).forEach(d => byD.set(d, (byD.get(d) || 0) + 1)); });
         const opts = [...byD.entries()].filter(([d]) => d !== S.disc).sort((a, b) => b[0] - a[0]);
         sg.push({key: 'disc', title: S.disc === -2 ? 'Ada dalam harga promo' : 'Ada dengan diskon lain', list: res, mod: {disc: 0},
-          btns: opts.map(([d, n]) => ({label: d === 0 ? `Koleksi Utama · ${n} produk` : `Diskon ${d}% · ${n} produk`, act: 'disc:' + (d === 0 ? -2 : d)}))});
+          btns: opts.map(([d, n]) => ({label: d === 0 ? 'Koleksi Utama' : `Diskon ${d}%`, act: 'disc:' + (d === 0 ? -2 : d)}))});
       }
     }
     if(S.size.size){
       const res = withState({size: new Set()}, () => currentList());
-      if(res.length) sg.push({key: 'size', title: 'Ada di ukuran lain', list: res, mod: {size: new Set()}, btns: [{label: `Semua ukuran · ${res.length} produk`, act: 'clear:size'}]});
+      if(res.length) sg.push({key: 'size', title: 'Ada di ukuran lain', list: res, mod: {size: new Set()}, btns: [{label: 'Semua ukuran', act: 'clear:size'}]});
     }
     if(S.gender.size){
       const res = withState({gender: new Set()}, () => currentList());
-      if(res.length) sg.push({key: 'gender', title: 'Ada untuk pilihan lain', list: res, mod: {gender: new Set()}, btns: [{label: `Untuk semua · ${res.length} produk`, act: 'clear:gender'}]});
+      if(res.length) sg.push({key: 'gender', title: 'Ada untuk pilihan lain', list: res, mod: {gender: new Set()}, btns: [{label: 'Untuk semua', act: 'clear:gender'}]});
     }
     if(S.sub){
       const res = withState({sub: ''}, () => currentList());
-      if(res.length) sg.push({key: 'sub', title: `Ada di sub-kategori ${CATL(S.cat)} lainnya`, list: res, mod: {sub: ''}, btns: [{label: `Semua ${CATL(S.cat)} · ${res.length} produk`, act: 'clear:sub'}]});
+      if(res.length) sg.push({key: 'sub', title: `Ada di sub-kategori ${CATL(S.cat)} lainnya`, list: res, mod: {sub: ''}, btns: [{label: `Semua ${CATL(S.cat)}`, act: 'clear:sub'}]});
+    }
+    if(S.grp){
+      const res = withState({grp: ''}, () => currentList());
+      if(res.length) sg.push({key: 'grp', title: `Ada di luar ${GRP_BY[S.grp].t}`, list: res, mod: {grp: ''}, btns: [{label: 'Lepas ' + GRP_BY[S.grp].t, act: 'clear:grp'}]});
     }
     if(S.cat !== 'ALL' && S.q){
       const res = withState({cat: 'ALL', sub: ''}, () => currentList());
-      if(res.length) sg.push({key: 'cat', title: 'Ada di kategori lain', list: res, mod: {cat: 'ALL', sub: ''}, btns: [{label: `Semua kategori · ${res.length} produk`, act: 'clear:cat'}]});
+      if(res.length) sg.push({key: 'cat', title: 'Ada di kategori lain', list: res, mod: {cat: 'ALL', sub: ''}, btns: [{label: 'Semua kategori', act: 'clear:cat'}]});
     }
     if(S.store >= 0){
       const res = withState({store: -1}, () => currentList());
       if(res.length){
         const stores = new Set(); res.forEach(x => x.p.byStore.forEach((e, si) => { if(si !== S.store) stores.add(si); }));
-        sg.push({key: 'store', title: `Tidak ada di ${storeName}, tapi ada di toko lain`, list: res, mod: {store: -1}, btns: [{label: `Lihat di ${stores.size} toko lain · ${res.length} produk`, act: 'store'}]});
+        sg.push({key: 'store', title: `Tidak ada di ${storeName}, tapi ada di toko lain`, list: res, mod: {store: -1}, btns: [{label: 'Lihat di toko lain', act: 'store'}]});
       }
     }
     // gabungan: lepas semua filter kecuali kata kunci & toko
-    if(!sg.length && (S.disc || S.size.size || S.gender.size || S.sub || S.cat !== 'ALL')){
-      const mod = {disc: 0, size: new Set(), gender: new Set(), sub: '', cat: 'ALL'};
+    if(!sg.length && (S.disc || S.size.size || S.gender.size || S.sub || S.grp || S.cat !== 'ALL')){
+      const mod = {disc: 0, size: new Set(), gender: new Set(), sub: '', cat: 'ALL', grp: ''};
       const res = withState(mod, () => currentList());
-      if(res.length) sg.push({key: 'all', title: 'Ada bila filter dilepas', list: res, mod, btns: [{label: `Lepas semua filter · ${res.length} produk`, act: 'reset'}]});
+      if(res.length) sg.push({key: 'all', title: 'Ada bila filter dilepas', list: res, mod, btns: [{label: 'Lepas semua filter', act: 'reset'}]});
     }
     return sg;
   }
@@ -1266,7 +1598,7 @@
       case 'high': return vb.minNet - va.minNet;
       case 'save': return vb.save - va.save;
       case 'name': return a.p.n.localeCompare(b.p.n);
-      default: return vb.maxD - va.maxD || a.p.idx - b.p.idx;
+      default: return (S.q ? qScore(b.p) - qScore(a.p) : 0) || vb.maxD - va.maxD || a.p.idx - b.p.idx;
     }
   }
 
@@ -1296,12 +1628,15 @@
     lastCount = list.length;
     syncUrl();
     const where = S.store >= 0 ? ` di toko <button type="button" class="store-pill" data-act="clearstore" aria-label="Hapus pilihan toko ${esc(storeLabel(S.store))}, tampilkan semua toko">${esc(storeLabel(S.store))} <b aria-hidden="true">&times;</b></button>` : ' di semua toko';
-    $('resultTxt').innerHTML = `<strong>${list.length.toLocaleString('id-ID')}</strong> produk${where}`;
-    $('resetBtn').hidden = !(S.q || S.gender.size || S.size.size || S.disc || S.cat !== 'ALL' || S.sub);
+    const grpPill = S.grp ? `<button type="button" class="store-pill grp-pill" data-act="cleargrp" aria-label="Lepas ${esc(GRP_BY[S.grp].t)}">${esc(GRP_BY[S.grp].t)} <b aria-hidden="true">&times;</b></button> ` : '';
+    const pq = S.q ? parseQ(S.q) : null;
+    const qfix = pq && pq.fixed && pq.shown && list.length ? `<span class="qfix">Hasil untuk <b>&ldquo;${esc(pq.shown)}&rdquo;</b></span>` : '';
+    $('resultTxt').innerHTML = `${grpPill}<strong>Produk</strong>${where}${qfix}`;
+    $('resetBtn').hidden = !(S.q || S.gender.size || S.size.size || S.disc || S.cat !== 'ALL' || S.sub || S.grp);
     const nf = S.gender.size + S.size.size + (S.disc ? 1 : 0) + (S.sort !== 'disc' ? 1 : 0);
     $('fbCount').textContent = nf ? nf : '';
     $('fbToggle').classList.toggle('on', nf > 0);
-    $('sheetApply').textContent = `Lihat ${list.length.toLocaleString('id-ID')} produk`;
+    $('sheetApply').textContent = list.length ? 'Lihat produk' : 'Tidak ada produk';
 
     const grid = $('grid');
     if(!list.length){
@@ -1311,6 +1646,7 @@
       if(S.size.size) chips.push(['size', 'Ukuran: ' + [...S.size].sort(sizeCmp).map(sizeLabel).join(', ')]);
       if(S.disc) chips.push(['disc', 'Harga: ' + (S.disc === -2 ? 'Koleksi Utama' : S.disc === -1 ? 'Promo' : S.disc + '%')]);
       if(S.sub) chips.push(['sub', 'Sub-kategori: ' + titleCase(S.sub)]);
+      if(S.grp) chips.push(['grp', GRP_BY[S.grp].t]);
       const chipHtml = chips.length ? `<div class="af"><span>Filter aktif:</span>${chips.map(([k, t]) => `<button type="button" class="af-chip" data-clear="${k}" aria-label="Lepas ${esc(t)}">${esc(t)} <b aria-hidden="true">&times;</b></button>`).join('')}</div>` : '';
       const sg = suggestions();
       let recHtml = '';
@@ -1318,7 +1654,7 @@
         const top = sg[0];
         const cards = withState(top.mod, () => top.list.slice(0, 8).map(cardHtml).join(''));
         const btns = sg.flatMap(s => s.btns).slice(0, 8);
-        recHtml = `<div class="rec" style="grid-column:1/-1"><div class="rec-h">Mungkin ini yang kamu cari</div><div class="rec-btns">${btns.map(b => `<button type="button" class="rec-btn" data-rec="${esc(b.act)}">${esc(b.label)} <span aria-hidden="true">&rarr;</span></button>`).join('')}</div><div class="rec-sub">${esc(top.title)}${top.list.length > 8 ? ` · menampilkan 8 dari ${top.list.length.toLocaleString('id-ID')}` : ''}</div></div>` + cards;
+        recHtml = `<div class="rec" style="grid-column:1/-1"><div class="rec-h">Mungkin ini yang kamu cari</div><div class="rec-btns">${btns.map(b => `<button type="button" class="rec-btn" data-rec="${esc(b.act)}">${esc(b.label)} <span aria-hidden="true">&rarr;</span></button>`).join('')}</div><div class="rec-sub">${esc(top.title)}</div></div>` + cards;
       }
       grid.innerHTML = `<div class="state" style="grid-column:1/-1"><div class="big">Produk tidak ditemukan</div><p>${S.store >= 0 ? 'Coba lepas salah satu filter di bawah, atau lihat produk di semua toko.' : 'Coba lepas salah satu filter di bawah, atau cari dengan kata lain.'}</p>${chipHtml}<button type="button" class="btn ghost" data-act="reset">Hapus semua filter</button>${S.store >= 0 ? ' <button type="button" class="btn ghost" data-act="allstores">Lihat semua toko</button>' : ''}</div>` + recHtml;
       $('moreWrap').hidden = true;
@@ -1329,7 +1665,7 @@
     grid.innerHTML = list.slice(0, S.shown).map(cardHtml).join('');
     const rest = list.length - Math.min(S.shown, list.length);
     $('moreWrap').hidden = rest <= 0;
-    $('moreTxt').textContent = rest > 0 ? `Menampilkan ${Math.min(S.shown, list.length)} dari ${list.length} produk` : '';
+    $('moreTxt').textContent = '';
   }
 
   function cardHtml({p, v}){
@@ -1344,7 +1680,7 @@
       const sizes = [...v.sizes].sort(sizeCmp);
       const e = p.byStore.get(S.store);
       avail = sizes.length === 1 && sizes[0] === 'NOS'
-        ? (e.qty <= 2 ? '<span class="low">Sisa sedikit</span> di toko ini' : '<b>Tersedia</b> di toko ini')
+        ? (e.qty === 1 ? '<span class="low">Sisa 1</span> di toko ini' : '<b>Tersedia</b> di toko ini')
         : 'Ukuran: <b>' + esc(sizes.map(sizeLabel).join(', ')) + '</b>';
     }else{
       avail = `Ada di <b>${v.nStore}</b> toko`;
@@ -1370,8 +1706,8 @@
     const all = [...groups.values()].reduce((a, g) => a + g.length, 0);
     const list = [...groups.entries()].sort((a, b) => b[1].length - a[1].length);
     box.hidden = false;
-    box.innerHTML = `<button type="button" class="sub" data-sub="" aria-pressed="${!S.sub}"><span class="sl">Semua ${esc(CATL(S.cat))}</span><span class="sc">${all.toLocaleString('id-ID')}</span></button>` +
-      list.map(([k, ps]) => `<button type="button" class="sub" data-sub="${esc(k)}" aria-pressed="${S.sub === k}"><span class="st">${imgTag(pickPhoto(ps), 80, '')}</span><span class="sl">${esc(titleCase(k))}</span><span class="sc">${ps.length.toLocaleString('id-ID')}</span></button>`).join('');
+    box.innerHTML = `<button type="button" class="sub" data-sub="" aria-pressed="${!S.sub}"><span class="sl">Semua ${esc(CATL(S.cat))}</span></button>` +
+      list.map(([k, ps]) => `<button type="button" class="sub" data-sub="${esc(k)}" aria-pressed="${S.sub === k}"><span class="st">${imgTag(pickPhoto(ps), 80, '')}</span><span class="sl">${esc(titleCase(k))}</span></button>`).join('');
   }
 
   function renderTabs(cnt){
@@ -1379,20 +1715,20 @@
     if(S.cat !== 'ALL' && !cnt[S.cat]) cats.splice(1, 0, S.cat);
     $('tabs').innerHTML = cats.map(c => {
       const label = c === 'ALL' ? 'Semua' : CATL(c);
-      return `<button type="button" class="tab" role="tab" data-cat="${c}" aria-selected="${S.cat === c}">${label}<span class="tab-badge">${(cnt[c] || 0).toLocaleString('id-ID')}</span></button>`;
+      return `<button type="button" class="tab" role="tab" data-cat="${c}" aria-selected="${S.cat === c}">${label}</button>`;
     }).join('');
   }
 
   function renderGender(cnt){
     const opts = GENDER_ORDER.filter(g => cnt[g] || S.gender.has(g));
     msRender('msGender', S.gender.size ? [...S.gender].join(', ') : 'Semua',
-      `<div class="ms-list">${opts.map(g => `<label class="ms-item"><input type="checkbox" value="${g}" ${S.gender.has(g) ? 'checked' : ''}>${g}<span class="cnt">${cnt[g] || 0}</span></label>`).join('')}</div>`,
+      `<div class="ms-list">${opts.map(g => `<label class="ms-item"><input type="checkbox" value="${g}" ${S.gender.has(g) ? 'checked' : ''}>${g}</label>`).join('')}</div>`,
       S.gender.size > 0);
   }
   function renderSizes(cnt){
     const sizes = Object.keys(cnt).concat([...S.size].filter(s => !cnt[s])).sort(sizeCmp);
     msRender('msSize', S.size.size ? [...S.size].sort(sizeCmp).map(sizeLabel).join(', ') : 'Semua',
-      `<div class="ms-sizes">${sizes.map(s => `<label title="${cnt[s] || 0} produk"><input type="checkbox" value="${esc(s)}" ${S.size.has(s) ? 'checked' : ''}><span>${esc(sizeLabel(s))}</span></label>`).join('')}</div>`,
+      `<div class="ms-sizes">${sizes.map(s => `<label><input type="checkbox" value="${esc(s)}" ${S.size.has(s) ? 'checked' : ''}><span>${esc(sizeLabel(s))}</span></label>`).join('')}</div>`,
       S.size.size > 0);
   }
   function msRender(id, txt, body, active){
@@ -1470,6 +1806,9 @@
     dlg.querySelector('.pd-left').scrollTop = 0;
     if(push !== false) history.replaceState(history.state, '', '#p=' + p.g + '-' + p.colors[ci].k);
     track('view', Object.assign({src: push === false ? 'link' : 'katalog'}, storeInfo(S.store), productInfo()));
+    recentAdd(p.g, p.colors[ci].k);
+    LIVE.soon();
+    paintPdLive();
   }
 
   function drawProduct(){
@@ -1595,13 +1934,15 @@
   }
   $('pd').addEventListener('close', () => {
     cur = null;
+    if(!S.browse) renderRails();
+    LIVE.soon();
     document.documentElement.classList.remove('lock');
     if(location.hash) history.replaceState(history.state, '', location.pathname + location.search);
   });
   $('pd').addEventListener('click', e => {
     if(e.target === $('pd')){ closeProduct(); return; }
     const cb = e.target.closest('[data-ci]');
-    if(cb){ cur.ci = Number(cb.dataset.ci); cur.img = 0; drawProduct(); history.replaceState(history.state, '', '#p=' + cur.p.g + '-' + cur.p.colors[cur.ci].k); return; }
+    if(cb){ cur.ci = Number(cb.dataset.ci); cur.img = 0; drawProduct(); recentAdd(cur.p.g, cur.p.colors[cur.ci].k); history.replaceState(history.state, '', '#p=' + cur.p.g + '-' + cur.p.colors[cur.ci].k); return; }
     const sb = e.target.closest('[data-size]');
     if(sb){ cur.size = cur.size === sb.dataset.size ? '' : sb.dataset.size; drawDetailStock(); return; }
     const nb = e.target.closest('[data-nav]');
@@ -1876,14 +2217,14 @@
     const nPromo = av.filter(p => p.colors.some(c => c.d > 0)).length;
     const maxD = Math.max(0, ...av.flatMap(p => p.colors.map(c => c.d)));
     const where = S.store >= 0 ? ' di ' + D.stores[S.store].name : '';
-    $('landSub').textContent = `Pilih kategori, atau lihat koleksi utama dan promo${where}.`;
+    $('landSub').textContent = `Cari produk, pilih kegiatan, atau lihat koleksi utama dan promo${where}.`;
     let feat = '';
     const used = new Set();
-    if(D.all && nNew) feat += `<button type="button" class="feat-card new" data-go="new"><span class="fi">${imgTag(pickPhoto(av.filter(p => p.colors.some(c => c.d === 0 && c.im.length)), /^jacket$|^backpack$/, used), 120, '')}</span><span class="ft"><b>Koleksi Utama</b><span>Produk pilihan dengan harga normal</span><small>${nNew.toLocaleString('id-ID')} produk</small></span><span class="fa" aria-hidden="true">&rarr;</span></button>`;
-    if(nPromo) feat += `<button type="button" class="feat-card promo" data-go="promo"><span class="fi">${imgTag(pickPhoto(av.filter(p => p.colors.some(c => c.d > 0 && c.im.length)), /^shoes$|^backpack$/, used), 120, '')}</span><span class="ft"><b>Promo s.d. ${maxD}%</b><span>${esc((D.promo && D.promo.title) || 'Produk pilihan diskon')}</span><small>${nPromo.toLocaleString('id-ID')} produk</small></span><span class="fa" aria-hidden="true">&rarr;</span></button>`;
+    if(D.all && nNew) feat += `<button type="button" class="feat-card new" data-go="new"><span class="fi">${imgTag(pickPhoto(av.filter(p => p.colors.some(c => c.d === 0 && c.im.length)), /^jacket$|^backpack$/, used), 120, '')}</span><span class="ft"><b>Koleksi Utama</b><span>Produk pilihan dengan harga normal</span></span><span class="fa" aria-hidden="true">&rarr;</span></button>`;
+    if(nPromo) feat += `<button type="button" class="feat-card promo" data-go="promo"><span class="fi">${imgTag(pickPhoto(av.filter(p => p.colors.some(c => c.d > 0 && c.im.length)), /^shoes$|^backpack$/, used), 120, '')}</span><span class="ft"><b>Promo s.d. ${maxD}%</b><span>${esc((D.promo && D.promo.title) || 'Produk pilihan diskon')}</span></span><span class="fa" aria-hidden="true">&rarr;</span></button>`;
     $('feat').innerHTML = feat;
     $('feat').style.gridTemplateColumns = (feat.match(/feat-card/g) || []).length < 2 ? '1fr' : '';
-    const tile = (cat, label, list, cls, pref) => `<button type="button" class="tile${cls ? ' ' + cls : ''}" data-go="${cat ? 'cat' : 'all'}"${cat ? ` data-cat="${cat}"` : ''}><span class="ti">${imgTag(pickPhoto(list, pref, used), 300, '')}</span><span class="tl"><b>${esc(label)}</b><small>${list.length.toLocaleString('id-ID')} produk</small></span></button>`;
+    const tile = (cat, label, list, cls, pref) => `<button type="button" class="tile${cls ? ' ' + cls : ''}" data-go="${cat ? 'cat' : 'all'}"${cat ? ` data-cat="${cat}"` : ''}><span class="ti">${imgTag(pickPhoto(list, pref, used), 300, '')}</span><span class="tl"><b>${esc(label)}</b></span></button>`;
     const other = av.filter(p => p.cat === 'OTHER');
     const extra = [...new Set(av.map(p => p.cat))].filter(c => c !== 'OTHER' && !L3_ORDER.includes(c)).sort();
     CAT_ORDER = L3_ORDER.concat(extra);
@@ -1894,6 +2235,68 @@
     const n = $('tiles').children.length;
     $('tiles').dataset.n = n;
     $('tiles').style.setProperty('--n', n);
+    // kegiatan
+    const used2 = new Set();
+    $('acts').innerHTML = GRP.filter(g => !g.series).map(g => {
+      const list = av.filter(p => p.grp.has(g.k));
+      if(list.length < 3) return '';
+      return `<button type="button" class="act" data-go="grp" data-grp="${g.k}"><span class="ai">${imgTag(pickPhoto(list, g.pref, used2), 240, '')}</span><span class="at"><b>${esc(g.t)}</b><small>${esc(g.s)}</small></span></button>`;
+    }).join('');
+    $('actSec').hidden = !$('acts').children.length;
+    $('series').innerHTML = GRP.filter(g => g.series).map(g => {
+      const list = av.filter(p => p.grp.has(g.k));
+      if(list.length < 3) return '';
+      return `<button type="button" class="ser ${g.k.split('-')[0]}" data-go="grp" data-grp="${g.k}"><span class="st"><small>Series</small><b>${esc(g.t.replace(/ Series$/, ''))}</b><span>${esc(g.s)}</span><br><i>Lihat koleksi &rarr;</i></span><span class="si">${imgTag(pickPhoto(list, g.pref, used2), 200, '')}</span></button>`;
+    }).join('');
+    $('series').hidden = !$('series').children.length;
+    $('series').style.gridTemplateColumns = $('series').children.length < 2 ? '1fr' : '';
+    renderRails();
+  }
+  // ---------- kartu kecil untuk deretan "baru dilihat" & "paling sering dilihat" ----------
+  function miniHtml(p, k){
+    const v = view(p); if(!v) return '';
+    const c = (k && v.cols.find(x => x.k === k && x.im.length)) || (v.cheapest.im.length ? v.cheapest : (v.cols.find(x => x.im.length) || v.cheapest));
+    const pr = priceAt(c, S.store);
+    const e = S.store >= 0 ? p.byStore.get(S.store) : null;
+    const one = e && e.qty === 1;
+    return `<button type="button" class="mini" data-i="${p.idx}" data-k="${esc(c.k)}" aria-label="${esc(p.n)}, ${rp(pr.net)}"><span class="mi">${imgTag(c.im[0], 240, '')}${pr.d ? `<span class="md">-${pr.d}%</span>` : ''}${one ? '<span class="mh">Sisa 1</span>' : ''}</span><span class="mb"><span class="mn">${esc(p.n)}</span><span class="mp">${rp(pr.net)}${pr.d ? `<s>${rp(c.p)}</s>` : ''}</span></span></button>`;
+  }
+  const RECENT_KEY = 'kp_recent';
+  function recentGet(){ try{ const a = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
+  function recentAdd(g, k){
+    try{
+      const a = recentGet().filter(x => x && x.g !== g);
+      a.unshift({g, k});
+      localStorage.setItem(RECENT_KEY, JSON.stringify(a.slice(0, 16)));
+    }catch(e){}
+  }
+  let POP = [];
+  function renderRails(){
+    if(!D) return;
+    const byG = new Map(P.map(p => [p.g, p]));
+    const rec = recentGet().map(x => byG.get(x.g) ? miniHtml(byG.get(x.g), x.k) : '').filter(Boolean).slice(0, 12);
+    $('recentRail').innerHTML = rec.join('');
+    $('recentSec').hidden = !rec.length;
+    const seen = new Set(recentGet().slice(0, 4).map(x => x.g));
+    const pop = POP.map(x => byG.get(x.g) && !seen.has(x.g) ? miniHtml(byG.get(x.g), x.k) : '').filter(Boolean).slice(0, 12);
+    $('popRail').innerHTML = pop.join('');
+    $('popSec').hidden = pop.length < 4;
+  }
+  async function loadPopular(){
+    if(!TRACK_URL || isPreview) return;
+    try{
+      const c = JSON.parse(sessionStorage.getItem('kp_pop') || 'null');
+      if(c && Date.now() - c.t < 30 * 60000 && Array.isArray(c.items)){ POP = c.items; renderRails(); return; }
+    }catch(e){}
+    try{
+      const r = await fetch(TRACK_URL + '?a=pop');
+      const j = await r.json();
+      if(j && j.ok && Array.isArray(j.items)){
+        POP = j.items;
+        try{ sessionStorage.setItem('kp_pop', JSON.stringify({t: Date.now(), items: POP})); }catch(e){}
+        renderRails();
+      }
+    }catch(e){}
   }
   function showMode(){
     $('landing').hidden = S.browse;
@@ -1903,6 +2306,7 @@
     o = o || {};
     S.cat = o.cat || 'ALL';
     S.sub = o.sub || '';
+    S.grp = o.grp || '';
     S.q = o.q || '';
     $('q').value = S.q;
     S.gender.clear(); S.size.clear();
@@ -1917,7 +2321,7 @@
   }
   function goLanding(){
     S.browse = false;
-    S.cat = 'ALL'; S.sub = ''; S.q = ''; $('q').value = ''; S.gender.clear(); S.size.clear();
+    S.cat = 'ALL'; S.sub = ''; S.grp = ''; S.q = ''; $('q').value = ''; S.gender.clear(); S.size.clear();
     S.disc = 0; $('promoBtn').setAttribute('aria-pressed', 'false');
     $('segDisc').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === '0'));
     showMode();
@@ -1926,9 +2330,15 @@
     $('landing').scrollIntoView({block: 'start'});
   }
   $('landing').addEventListener('click', e => {
+    const mi = e.target.closest('.mini');
+    if(mi){ openProduct(Number(mi.dataset.i), mi.dataset.k); return; }
+    const qc = e.target.closest('[data-qc]');
+    if(qc){ const q = qc.dataset.qc; enterBrowse({q}); lastQ = q; track('search', Object.assign({q, r: lastCount, src: 'chip'}, storeInfo(S.store))); return; }
+    if(e.target.closest('[data-act="clear-recent"]')){ try{ localStorage.removeItem(RECENT_KEY); }catch(err){} renderRails(); toast('Riwayat produk yang dilihat sudah dihapus'); return; }
     const b = e.target.closest('[data-go]'); if(!b) return;
     hideMenu(true);
     const go = b.dataset.go;
+    if(go === 'grp'){ enterBrowse({grp: b.dataset.grp}); track('search', {q: 'kegiatan: ' + GRP_BY[b.dataset.grp].t.toLowerCase(), r: lastCount, src: 'menu'}); return; }
     if(go === 'new'){ enterBrowse({disc: -2}); track('search', {q: 'menu: koleksi utama', r: lastCount, src: 'menu'}); }
     else if(go === 'promo'){ enterBrowse({disc: -1}); track('search', {q: 'menu: promo', r: lastCount, src: 'menu'}); }
     else if(go === 'all'){ enterBrowse({}); }
@@ -2123,7 +2533,7 @@
     STORE_SLUG = D.stores.map((s, i) => base.filter(b => b === base[i]).length > 1 ? slugify(s.name + ' ' + (s.city || s.code)) : base[i]);
   }
   function parseRoute(){
-    const r = {store: null, disc: 0, cat: '', sub: '', q: '', browse: false};
+    const r = {store: null, disc: 0, cat: '', sub: '', grp: '', q: '', browse: false};
     let path = location.pathname;
     path = path.startsWith(ROOT) ? path.slice(ROOT.length) : path.replace(/^\/+/, '');
     const seg = path.split('/').filter(Boolean).map(x => { try{ return decodeURIComponent(x).toLowerCase(); }catch(e){ return x.toLowerCase(); } }).filter(x => !/\.html?$/.test(x));
@@ -2141,6 +2551,8 @@
       if(t === 'koleksi-utama' || t === 'utama'){ r.disc = -2; r.browse = true; continue; }
       const m = /^diskon-(\d+)$/.exec(t); if(m){ r.disc = Number(m[1]); r.browse = true; continue; }
       if(t === 'semua'){ r.browse = true; continue; }
+      if(t === 'kegiatan' && seg[i + 1] && GRP_BY[seg[i + 1]]){ r.grp = seg[i + 1]; r.browse = true; i++; continue; }
+      if(GRP_BY[t] && GRP_BY[t].series){ r.grp = t; r.browse = true; continue; }
       const cat = cats.find(c => (c === 'OTHER' ? 'lainnya' : slugify(c)) === t);
       if(cat && !r.cat){ r.cat = cat; r.browse = true; continue; }
       if(r.cat){
@@ -2162,6 +2574,7 @@
     const parts = [];
     if(S.store >= 0 && STORE_SLUG[S.store]) parts.push('toko', STORE_SLUG[S.store]);
     if(S.browse){
+      if(S.grp) GRP_BY[S.grp].series ? parts.push(S.grp) : parts.push('kegiatan', S.grp);
       if(S.disc === -1) parts.push('promo'); else if(S.disc === -2) parts.push('koleksi-utama'); else if(S.disc > 0) parts.push('diskon-' + S.disc);
       if(S.cat !== 'ALL') parts.push(S.cat === 'OTHER' ? 'lainnya' : slugify(S.cat));
       if(S.sub) parts.push(slugify(S.sub));
@@ -2193,8 +2606,6 @@
     w.classList.toggle('show', !!wa);
     if(wa) w.href = waUrl(wa, waStoreText(si));
     try{ has ? localStorage.setItem('katalogStore', D.stores[si].code) : localStorage.removeItem('katalogStore'); }catch(e){}
-    let n = 0; P.forEach(p => { if(!has || p.byStore.has(si)) n++; });
-    $('fProd').textContent = n.toLocaleString('id-ID');
     render();
     if(!S.browse) renderLanding();
     if(scroll) $(S.browse ? 'controls' : 'landing').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
@@ -2216,8 +2627,8 @@
     toast(name ? `Menampilkan semua toko (sebelumnya ${name})` : 'Menampilkan semua toko');
   }
   $('pickerX').addEventListener('click', clearStore);
-  $('resultTxt').addEventListener('click', e => { if(e.target.closest('[data-act="clearstore"]')) clearStore(); });
-  $('storeSel').addEventListener('change', e => { setStore(Number(e.target.value), true); cartStore = S.store; if(S.store >= 0) track('store', storeInfo(S.store)); });
+  $('resultTxt').addEventListener('click', e => { if(e.target.closest('[data-act="clearstore"]')) clearStore(); else if(e.target.closest('[data-act="cleargrp"]')){ S.grp = ''; S.shown = PAGE; render(); } });
+  $('storeSel').addEventListener('change', e => { setStore(Number(e.target.value), true); cartStore = S.store; LIVE.soon(); if(S.store >= 0) track('store', storeInfo(S.store)); });
   $('storeChip').addEventListener('click', () => {
     $('picker').scrollIntoView({behavior: 'smooth', block: 'center'});
     setTimeout(() => $('storeSel').focus({preventScroll: true}), 350);
@@ -2277,7 +2688,7 @@
   $('moreBtn').addEventListener('click', () => { S.shown += PAGE; render(); });
   function resetFilters(){
     $('promoBtn').setAttribute('aria-pressed', 'false');
-    S.q = ''; S.gender.clear(); S.size.clear(); S.disc = 0; S.cat = 'ALL'; S.sub = ''; S.sort = 'disc'; $('sort').value = 'disc'; S.shown = PAGE;
+    S.q = ''; S.gender.clear(); S.size.clear(); S.disc = 0; S.cat = 'ALL'; S.sub = ''; S.grp = ''; S.sort = 'disc'; $('sort').value = 'disc'; S.shown = PAGE;
     $('q').value = '';
     $('segDisc').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === '0'));
     render();
@@ -2298,6 +2709,7 @@
         if(k === 'gender') S.gender.clear();
         if(k === 'sub') S.sub = '';
         if(k === 'cat'){ S.cat = 'ALL'; S.sub = ''; }
+        if(k === 'grp') S.grp = '';
         S.shown = PAGE; render();
       }
       $('controls').scrollIntoView({block: 'start'});
@@ -2310,6 +2722,7 @@
       if(k === 'gender') S.gender.clear();
       if(k === 'size') S.size.clear();
       if(k === 'sub') S.sub = '';
+      if(k === 'grp') S.grp = '';
       if(k === 'disc'){ setDisc(0); return; }
       S.shown = PAGE; render(); return;
     }
@@ -2379,15 +2792,13 @@
       return;
     }
     prepare();
+    buildVocab();
     const maxD = Math.max(...P.flatMap(p => p.colors.map(c => c.d)));
     $('heroBig').innerHTML = maxD + '<sup>%</sup>';
     if(!D.all){
       $('heroTitle').textContent = 'Produk promo, stoknya ada di toko dekat kamu';
     }
-    $('fStore').textContent = D.stores.length;
     $('fDate').textContent = fmtDateShort(D.stockDate);
-    $('footDate').textContent = 'Stok per ' + fmtDate(D.stockDate);
-    $('noteTxt').textContent = `Stok per ${fmtDate(D.stockDate)}, diperbarui setiap hari dan bisa berubah sewaktu-waktu. Harga promo sudah termasuk diskon dan berlaku selama persediaan masih ada, sesuai ketentuan promo di toko.`;
     fillStores();
     const discs = [...new Set(P.flatMap(p => p.colors.map(c => c.d)))].sort((a, b) => a - b);
     const promoDiscs = discs.filter(d => d > 0);
@@ -2398,18 +2809,21 @@
     const nPromo = P.filter(p => p.colors.some(c => c.d > 0)).length;
     $('promoCard').hidden = !nPromo;
     $('pcTitle').textContent = (D.promo && D.promo.title) || 'Produk promo';
-    $('pcSub').textContent = [D.promo && D.promo.period, nPromo.toLocaleString('id-ID') + ' produk promo'].filter(Boolean).join(' · ');
+    $('pcSub').textContent = (D.promo && D.promo.period) || '';
+    $('pcSub').hidden = !(D.promo && D.promo.period);
     buildStoreSlugs();
     const route = parseRoute();
     let si = -1;
     try{ const code = localStorage.getItem('katalogStore'); if(code) si = D.stores.findIndex(s => s.code === code); }catch(e){}
     if(route.store !== null) si = route.store;
     setStore(si, false);
-    if(route.browse) enterBrowse({disc: route.disc, cat: route.cat, sub: route.sub, q: route.q}, false);
+    if(route.browse) enterBrowse({disc: route.disc, cat: route.cat, sub: route.sub, grp: route.grp, q: route.q}, false);
     else { showMode(); renderLanding(); syncUrl(); }
     track('visit', storeInfo(si));
     cartLoad();
     openFromHash();
+    LIVE.start();
+    loadPopular();
   }
   window.addEventListener('hashchange', () => { if(D) openFromHash(); });
   load();
