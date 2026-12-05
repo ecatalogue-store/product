@@ -950,6 +950,23 @@
     .near-btn{flex:1;justify-content:center;}
     .near-btn.sm{flex:none;}
   }
+
+  .mapcard{position:relative;display:grid;grid-template-columns:1.1fr 1fr;gap:0;margin:0 0 26px;background:#fff;border-radius:var(--r-md);box-shadow:var(--shadow);overflow:hidden;min-height:200px;}
+  .mc-map{position:relative;background:linear-gradient(135deg,#E3EAF6,#F3F6FB);min-height:200px;z-index:0;}
+  .mc-map .leaflet-control-container{display:none;}
+  .mc-tx{position:relative;z-index:2;padding:20px 22px;display:flex;flex-direction:column;justify-content:center;gap:4px;pointer-events:none;}
+  .mc-tx small{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-deep);}
+  .mc-tx b{font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--navy-ink);}
+  .mc-tx span{font-size:13px;color:var(--ink-soft);line-height:1.45;}
+  .mc-act{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;pointer-events:auto;}
+  .mc-hit{position:absolute;inset:0;z-index:1;border:none;background:transparent;cursor:pointer;}
+  .mc-hit:focus-visible{outline:3px solid var(--orange);outline-offset:-3px;border-radius:var(--r-md);}
+  @media (max-width:760px){
+    .mapcard{grid-template-columns:1fr;margin-bottom:22px;}
+    .mc-map{min-height:150px;height:150px;}
+    .mc-tx{padding:16px 16px 18px;}
+    .mc-tx b{font-size:18px;}
+  }
 </style>
 </head>
 <body>
@@ -1052,6 +1069,16 @@
     </form>
     <div class="qchips" id="qchips"><span>Sering dicari:</span><button type="button" data-qc="carrier">Carrier</button><button type="button" data-qc="jaket">Jaket</button><button type="button" data-qc="sepatu gunung">Sepatu gunung</button><button type="button" data-qc="sandal">Sandal</button><button type="button" data-qc="tas laptop">Tas laptop</button><button type="button" data-qc="tas selempang">Tas selempang</button><button type="button" data-qc="topi">Topi</button><button type="button" data-qc="tenda">Tenda</button></div>
     <div class="feat" id="feat"></div>
+    <div class="mapcard" id="mapCard">
+      <div class="mc-map" id="miniMap" aria-hidden="true"></div>
+      <div class="mc-tx">
+        <small>Peta toko</small>
+        <b>Toko terdekat dari kamu</b>
+        <span>Lihat lokasi semua toko di Jogja, Solo Raya &amp; Kedu, lengkap dengan jaraknya.</span>
+        <div class="mc-act"><button type="button" class="near-btn" data-near data-openmap>Cari toko terdekat</button><button type="button" class="near-btn ghost" data-map>Buka peta</button></div>
+      </div>
+      <button type="button" class="mc-hit" data-map aria-label="Buka peta toko"></button>
+    </div>
     <div class="lsec" id="recentSec" hidden><div class="lsec-h"><h3>Baru saja kamu lihat</h3><button type="button" class="lk" data-act="clear-recent">Hapus</button></div><div class="rail" id="recentRail"></div></div>
     <div class="lsec" id="actSec"><div class="lsec-h"><h3>Belanja sesuai kegiatan</h3></div><div class="acts" id="acts"></div></div>
     <div class="series" id="series"></div>
@@ -3116,9 +3143,33 @@
     });
     return api;
   })();
+
+  // peta kecil di beranda (dimuat saat kartunya terlihat)
+  (function(){
+    const box = $('miniMap'); if(!box) return;
+    let done = false;
+    async function draw(){
+      if(done) return;
+      if(!D){ setTimeout(draw, 800); return; }
+      done = true;
+      try{
+        if(!window.L) await Promise.all([loadCss('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'), loadJs('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js')]);
+        if(!window.L) return;
+        const m = L.map(box, {zoomControl: false, attributionControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, touchZoom: false, tap: false});
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 18, subdomains: 'abc'}).addTo(m);
+        const pts = [];
+        D.stores.forEach((s, i) => { const g = storeGeo(i); if(!g) return; pts.push(g); L.marker(g, {interactive: false, icon: L.divIcon({className: '', html: '<div class="tk-pin" style="width:18px;height:18px;border-width:2px"></div>', iconSize: [18, 18], iconAnchor: [9, 18]})}).addTo(m); });
+        if(pts.length) m.fitBounds(L.latLngBounds(pts), {padding: [14, 14]});
+      }catch(e){}
+    }
+    if('IntersectionObserver' in window){
+      const io = new IntersectionObserver(es => { if(es.some(e => e.isIntersecting)){ io.disconnect(); draw(); } }, {rootMargin: '200px'});
+      io.observe(box);
+    }else setTimeout(draw, 1500);
+  })();
   document.addEventListener('click', e => {
     const nb = e.target.closest('[data-near]');
-    if(nb){ e.preventDefault(); findNearest(nb); return; }
+    if(nb){ e.preventDefault(); if(nb.hasAttribute('data-openmap')) MAP.open().then(() => findNearest(nb)); else findNearest(nb); return; }
     if(e.target.closest('[data-map]')){ e.preventDefault(); MAP.open(); return; }
     const pk = e.target.closest('[data-pick]');
     if(pk){
