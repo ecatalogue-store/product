@@ -2422,7 +2422,7 @@
     return true;
   }
   const SCAN = (function(){
-    let stream = null, timer = null, done = false;
+    let stream = null, timer = null, done = false, miss = 0;
     const dlg = $('scanDlg'), vid = $('scanVid'), msg = $('scanMsg');
     const say = (t, err) => { msg.textContent = t; msg.classList.toggle('err', !!err); };
     function stop(){
@@ -2433,11 +2433,32 @@
     function hit(text){
       if(done) return;
       const r = findCode(text);
-      if(!r){ say('Barcode terbaca, tapi bukan nomor artikel. Coba barcode lain di hangtag.', true); return; }
+      if(!r){
+        // bacaan yang bukan nomor artikel (sering terjadi saat gambar kurang tajam) diabaikan, scan jalan terus
+        miss++;
+        if(miss >= 4) say('Belum terbaca jelas. Dekatkan kamera sampai barcode memenuhi kotak, dan pastikan cukup terang.', true);
+        return;
+      }
       done = true;
       if(navigator.vibrate) try{ navigator.vibrate(80); }catch(e){}
       close();
       openCode(text, 'scan');
+    }
+    // ambil gambar dari kamera: area kotak bidik (diperbesar) atau seluruh gambar
+    function grab(cv, cx, full){
+      const w = vid.videoWidth, h = vid.videoHeight; if(!w || !h) return false;
+      let sx = 0, sy = 0, sw = w, sh = h;
+      if(!full){
+        // video tampil memakai object-fit: cover, jadi hitung posisi kotak di gambar asli
+        const ew = vid.clientWidth || w, eh = vid.clientHeight || h;
+        const sc = Math.max(ew / w, eh / h), ox = (w * sc - ew) / 2, oy = (h * sc - eh) / 2;
+        sx = Math.max(0, (ew * 0.04 + ox) / sc); sw = Math.min(w - sx, ew * 0.92 / sc);
+        sy = Math.max(0, (eh * 0.26 + oy) / sc); sh = Math.min(h - sy, eh * 0.48 / sc);
+      }
+      const k = Math.min(2, 1400 / sw);
+      cv.width = Math.round(sw * k); cv.height = Math.round(sh * k);
+      cx.drawImage(vid, sx, sy, sw, sh, 0, 0, cv.width, cv.height);
+      return true;
     }
     function loadZxing(){
       if(window.ZXing) return Promise.resolve(window.ZXing);
@@ -2449,11 +2470,27 @@
         document.head.appendChild(sc);
       });
     }
+    // zxing-cpp (WebAssembly): pembaca yang lebih kuat untuk iPhone/Safari
+    const ZW_VER = '2.2.4';
+    function loadZw(){
+      if(window.ZXingWASM) return Promise.resolve(window.ZXingWASM);
+      return new Promise((ok, no) => {
+        const sc = document.createElement('script');
+        sc.src = `https://cdn.jsdelivr.net/npm/zxing-wasm@${ZW_VER}/dist/iife/reader/index.js`;
+        sc.onload = () => {
+          const W = window.ZXingWASM; if(!W) return no(new Error('zw'));
+          try{ W.prepareZXingModule({overrides: {locateFile: (p, pre) => p.endsWith('.wasm') ? `https://cdn.jsdelivr.net/npm/zxing-wasm@${ZW_VER}/dist/reader/${p}` : pre + p}, fireImmediately: true}); }catch(e){}
+          ok(W);
+        };
+        sc.onerror = () => no(new Error('zw'));
+        document.head.appendChild(sc);
+      });
+    }
     async function start(){
-      done = false;
+      done = false; miss = 0;
       say('Membuka kamera…');
       if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ say('Kamera tidak bisa dibuka di browser ini. Ketik nomor artikel di bawah.', true); return; }
-      const cons = {video: {facingMode: {ideal: 'environment'}, width: {ideal: 1280}, height: {ideal: 720}}, audio: false};
+      const cons = {video: {facingMode: {ideal: 'environment'}, width: {ideal: 1920}, height: {ideal: 1080}}, audio: false};
       let native = false;
       try{
         if('BarcodeDetector' in window){
@@ -2462,23 +2499,36 @@
         }
       }catch(e){}
       try{
-        // mesin pembaca: bawaan browser (Chrome Android) atau ZXing (iPhone/Safari & lainnya)
-        let read;
+        // mesin pembaca: bawaan browser (Chrome Android), zxing-cpp WebAssembly (iPhone/Safari), cadangan ZXing JS
+        let read = null;
         if(native){
-          const det = new window.BarcodeDetector({formats: ['code_128', 'code_39', 'code_93', 'ean_13', 'ean_8', 'upc_a', 'itf', 'qr_code']});
+          const det = new window.BarcodeDetector({formats: ['code_128', 'code_39', 'ean_13']});
           read = async () => { const r = await det.detect(vid); return r && r.length ? (r.map(x => x.rawValue).find(v => findCode(v)) || r[0].rawValue) : ''; };
         }else{
+          let W = null;
+          try{ W = await loadZw(); }catch(e){ W = null; }
+          if(W){
+            const cv = document.createElement('canvas'), cx = cv.getContext('2d', {willReadFrequently: true});
+            let turn = 0;
+            const opt = {formats: ['Code128', 'Code39', 'EAN-13'], tryHarder: true, maxNumberOfSymbols: 1};
+            read = async () => {
+              const g = grab(cv, cx, turn++ % 3 === 2); if(!g) return '';
+              const r = await W.readBarcodes(cx.getImageData(0, 0, cv.width, cv.height), opt);
+              const t = r && r.find(x => x.isValid && x.text);
+              return t ? t.text : '';
+            };
+          }
+        }
+        if(!read){
           const Z = await loadZxing();
           const hints = new Map();
-          hints.set(Z.DecodeHintType.POSSIBLE_FORMATS, [Z.BarcodeFormat.CODE_128, Z.BarcodeFormat.CODE_39, Z.BarcodeFormat.CODE_93, Z.BarcodeFormat.EAN_13, Z.BarcodeFormat.EAN_8, Z.BarcodeFormat.UPC_A, Z.BarcodeFormat.ITF]);
+          hints.set(Z.DecodeHintType.POSSIBLE_FORMATS, [Z.BarcodeFormat.CODE_128, Z.BarcodeFormat.CODE_39, Z.BarcodeFormat.EAN_13]);
           hints.set(Z.DecodeHintType.TRY_HARDER, true);
           const mr = new Z.MultiFormatReader(); mr.setHints(hints);
           const cv = document.createElement('canvas'), cx = cv.getContext('2d', {willReadFrequently: true});
+          let turn = 0;
           read = async () => {
-            const w = vid.videoWidth, h = vid.videoHeight; if(!w || !h) return '';
-            const k = Math.min(1, 1280 / w);
-            cv.width = Math.round(w * k); cv.height = Math.round(h * k);
-            cx.drawImage(vid, 0, 0, cv.width, cv.height);
+            if(!grab(cv, cx, turn++ % 3 === 2)) return '';
             try{ return mr.decode(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(cv)))).getText(); }
             catch(e){ return ''; }
             finally{ try{ mr.reset(); }catch(e){} }
@@ -2495,8 +2545,8 @@
           busy = true;
           try{ const t = await read(); if(t) hit(t); }catch(e){}
           busy = false;
-        }, native ? 180 : 280);
-        say('Arahkan kamera ke barcode di hangtag produk');
+        }, native ? 180 : 220);
+        say('Arahkan barcode ke dalam kotak, dekatkan sampai memenuhi kotak');
       }catch(e){
         stop();
         const den = e && /NotAllowed|Permission|Security/i.test(e.name || e.message || '');
