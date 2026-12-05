@@ -850,6 +850,40 @@
   }
   @media (max-width:380px){ .live .lw{display:none;} }
   @media (prefers-reduced-motion:reduce){ .ldot::after{animation:none;} }
+
+  /* ===== scan barcode artikel ===== */
+  .scan-btn{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:16px;padding:0 14px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;box-shadow:var(--shadow);flex:none;}
+  .scan-btn:hover{border-color:var(--navy);background:var(--navy-tint);}
+  .scan-btn:focus-visible{outline:3px solid var(--orange);outline-offset:2px;}
+  .q-wrap{position:relative;display:flex;}
+  .q-wrap .search-input{padding-right:46px;}
+  .scan-btn.sm{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:38px;height:34px;padding:0;justify-content:center;border:none;box-shadow:none;background:var(--navy-tint);border-radius:10px;}
+  dialog.scan{border:none;padding:0;width:min(480px,100vw);max-width:100vw;max-height:100dvh;border-radius:24px;background:#0B1638;color:#fff;overflow:hidden;}
+  dialog.scan::backdrop{background:rgba(6,12,32,.7);}
+  .sc-top{display:flex;align-items:center;padding:14px 14px 10px 20px;}
+  .sc-top b{font-size:16px;}
+  .sc-x{margin-left:auto;width:38px;height:38px;border:none;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer;}
+  .sc-cam{position:relative;aspect-ratio:4/3;background:#000;overflow:hidden;}
+  .sc-cam video{width:100%;height:100%;object-fit:cover;display:block;}
+  .sc-frame{position:absolute;left:8%;right:8%;top:30%;bottom:30%;border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.38);border:2px solid rgba(255,255,255,.9);}
+  .sc-frame i{position:absolute;left:6%;right:6%;top:50%;height:2px;background:#FF5A36;box-shadow:0 0 10px #FF5A36;animation:scline 1.6s ease-in-out infinite alternate;}
+  @keyframes scline{from{top:18%}to{top:82%}}
+  .sc-msg{position:absolute;left:0;right:0;bottom:0;margin:0;padding:10px 16px;text-align:center;font-size:13.5px;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.65));}
+  .sc-msg.err{color:#FFD2C7;}
+  .sc-manual{padding:14px 18px 20px;}
+  .sc-manual label{display:block;font-size:12.5px;color:rgba(255,255,255,.75);margin-bottom:8px;}
+  .sc-manual div{display:flex;gap:8px;}
+  .sc-manual input{flex:1;min-width:0;border:none;border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;letter-spacing:.04em;}
+  .sc-manual .btn{border-radius:12px;}
+  @media (max-width:760px){
+    .land-search .scan-btn span{display:none;}
+    .land-search .scan-btn{padding:0 12px;}
+    dialog.scan{width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0;display:flex;flex-direction:column;}
+    dialog.scan:not([open]){display:none;}
+    .sc-cam{aspect-ratio:auto;flex:1;}
+    .sc-manual{padding-bottom:calc(20px + env(safe-area-inset-bottom));}
+  }
+  @media (prefers-reduced-motion:reduce){ .sc-frame i{animation:none;} }
 </style>
 </head>
 <body>
@@ -871,6 +905,18 @@
     </button>
   </div>
 </header>
+<dialog class="scan" id="scanDlg" aria-labelledby="scanH">
+  <div class="sc-top"><b id="scanH">Scan barcode artikel</b><button type="button" class="sc-x" id="scanClose" aria-label="Tutup">&times;</button></div>
+  <div class="sc-cam">
+    <video id="scanVid" playsinline muted></video>
+    <div class="sc-frame" aria-hidden="true"><i></i></div>
+    <p class="sc-msg" id="scanMsg">Arahkan kamera ke barcode di hangtag produk</p>
+  </div>
+  <form class="sc-manual" id="scanForm">
+    <label for="scanIn">Atau ketik nomor artikel (12 digit) / generic (9 digit)</label>
+    <div><input id="scanIn" inputmode="numeric" autocomplete="off" placeholder="mis. 910007160001" enterkeyhint="search"><button type="submit" class="btn">Cek</button></div>
+  </form>
+</dialog>
 <div class="lpanel" id="livePanel" role="dialog" aria-label="Pengunjung yang sedang online" hidden>
   <div class="lp-h"><b><span class="ldot" aria-hidden="true"></span><span id="lpTitle">Sedang online</span></b><button type="button" id="lpClose" aria-label="Tutup">&times;</button></div>
   <p class="lp-sub">Aktivitas pengunjung katalog dalam 3 menit terakhir. Ketuk untuk ikut melihat produknya.</p>
@@ -919,7 +965,8 @@
     <p class="land-sub" id="landSub">Cari produk, pilih kegiatan, atau lihat koleksi utama dan promo.</p>
     <form class="land-search" id="landSearch" role="search">
       <label for="landQ" class="sr-only">Cari produk</label>
-      <input id="landQ" type="search" placeholder="Cari produk, mis. jaket, sandal, carrier" autocomplete="off" enterkeyhint="search">
+      <input id="landQ" type="search" placeholder="Cari produk / no. artikel" autocomplete="off" enterkeyhint="search">
+      <button type="button" class="scan-btn" data-scan aria-label="Scan barcode artikel di hangtag"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13 8v8M16.5 8v8"/></svg><span>Scan</span></button>
       <button type="submit" class="btn">Cari</button>
     </form>
     <div class="qchips" id="qchips"><span>Sering dicari:</span><button type="button" data-qc="carrier">Carrier</button><button type="button" data-qc="jaket">Jaket</button><button type="button" data-qc="sepatu gunung">Sepatu gunung</button><button type="button" data-qc="sandal">Sandal</button><button type="button" data-qc="tas laptop">Tas laptop</button><button type="button" data-qc="tas selempang">Tas selempang</button><button type="button" data-qc="topi">Topi</button><button type="button" data-qc="tenda">Tenda</button></div>
@@ -937,7 +984,7 @@
   <div class="subs" id="subs" role="group" aria-label="Sub-kategori" hidden></div>
 
   <div class="filter-bar" id="filterBar">
-    <div class="fb-field fb-search"><label class="fb-label" for="q">Cari produk</label><input id="q" class="search-input" type="search" placeholder="Cari jaket, sandal, tas&hellip;" autocomplete="off" enterkeyhint="search"></div>
+    <div class="fb-field fb-search"><label class="fb-label" for="q">Cari produk</label><div class="q-wrap"><input id="q" class="search-input" type="search" placeholder="Cari produk / no. artikel&hellip;" autocomplete="off" enterkeyhint="search"><button type="button" class="scan-btn sm" data-scan aria-label="Scan barcode artikel di hangtag"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13 8v8M16.5 8v8"/></svg></button></div></div>
     <button type="button" class="fb-toggle" id="fbToggle" aria-controls="fbMore" aria-expanded="false">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
       <span class="lbl-t">Filter</span><span class="n" id="fbCount"></span>
@@ -1216,6 +1263,7 @@
     QPHRASE.forEach(([re, r]) => { t = t.replace(re, r); });
     const words = t.split(/[\s/]+/).map(w => w.replace(/^[.&-]+|[.&-]+$/g, '')).filter(w => w && !STOP.has(w));
     const groups = words.map(w => {
+      if(/^\d{10,13}$/.test(w)) w = w.slice(0, 9);
       const al = QALIAS[w] || QALIAS[w.replace(/-/g, '')] || w;
       const a = Array.isArray(al) ? al[0] : al;
       const alts = [...new Set(Array.isArray(al) ? al : [al, w])];
@@ -2344,10 +2392,145 @@
     else if(go === 'all'){ enterBrowse({}); }
     else if(go === 'cat'){ enterBrowse({cat: b.dataset.cat}); track('search', {q: 'kategori: ' + CATL(b.dataset.cat).toLowerCase(), r: lastCount, src: 'menu'}); }
   });
+
+  // ---------- nomor artikel (12 digit) / generic (9 digit) & scan barcode ----------
+  function findCode(text){
+    const d = String(text || '').replace(/[\s.\-]/g, '');
+    const m = /(\d{12})/.exec(d) || /(\d{9})/.exec(d);
+    if(!m) return null;
+    const code = m[1], g = code.slice(0, 9);
+    const p = P.find(x => x.g === g);
+    if(!p) return {code, g, p: null};
+    if(code.length === 9) return {code, g, p, exact: true};
+    for(let ci = 0; ci < p.colors.length; ci++){
+      const c = p.colors[ci];
+      const zi = (c.a || []).findIndex(v => String(v || '').split('/').some(x => (x.length < 9 ? g + x : x) === code));
+      if(zi >= 0) return {code, g, p, ci, size: c.sz[zi], exact: true};
+    }
+    return {code, g, p, exact: false};
+  }
+  // buka produk dari nomor artikel; true bila nomor dikenali (ketemu atau tidak)
+  function openCode(text, src){
+    const r = findCode(text);
+    if(!r) return false;
+    track('search', Object.assign({q: r.code, r: r.p ? 1 : 0, src: src || 'artikel'}, storeInfo(S.store)));
+    if(!r.p){ toast(`Artikel ${r.code} belum ada di katalog (stoknya sedang kosong di semua toko).`); return true; }
+    openProduct(r.p.idx, r.ci != null ? r.p.colors[r.ci].k : undefined);
+    if(r.size && cur){ cur.size = r.size; drawProduct(); }
+    if(!r.exact) toast(`Warna/ukuran artikel ${r.code} sedang kosong. Ini pilihan lain yang ada stoknya.`);
+    else if(r.size) toast(`Artikel ${r.code} · ukuran ${sizeLabel(r.size)}`);
+    return true;
+  }
+  const SCAN = (function(){
+    let stream = null, timer = null, done = false;
+    const dlg = $('scanDlg'), vid = $('scanVid'), msg = $('scanMsg');
+    const say = (t, err) => { msg.textContent = t; msg.classList.toggle('err', !!err); };
+    function stop(){
+      clearInterval(timer); timer = null;
+      if(stream){ stream.getTracks().forEach(t => t.stop()); stream = null; }
+      vid.srcObject = null;
+    }
+    function hit(text){
+      if(done) return;
+      const r = findCode(text);
+      if(!r){ say('Barcode terbaca, tapi bukan nomor artikel. Coba barcode lain di hangtag.', true); return; }
+      done = true;
+      if(navigator.vibrate) try{ navigator.vibrate(80); }catch(e){}
+      close();
+      openCode(text, 'scan');
+    }
+    function loadZxing(){
+      if(window.ZXing) return Promise.resolve(window.ZXing);
+      return new Promise((ok, no) => {
+        const sc = document.createElement('script');
+        sc.src = 'https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';
+        sc.onload = () => window.ZXing ? ok(window.ZXing) : no(new Error('zxing'));
+        sc.onerror = () => no(new Error('zxing'));
+        document.head.appendChild(sc);
+      });
+    }
+    async function start(){
+      done = false;
+      say('Membuka kamera…');
+      if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ say('Kamera tidak bisa dibuka di browser ini. Ketik nomor artikel di bawah.', true); return; }
+      const cons = {video: {facingMode: {ideal: 'environment'}, width: {ideal: 1280}, height: {ideal: 720}}, audio: false};
+      let native = false;
+      try{
+        if('BarcodeDetector' in window){
+          const f = await window.BarcodeDetector.getSupportedFormats();
+          native = ['code_128', 'ean_13', 'upc_a'].some(x => f.includes(x));
+        }
+      }catch(e){}
+      try{
+        // mesin pembaca: bawaan browser (Chrome Android) atau ZXing (iPhone/Safari & lainnya)
+        let read;
+        if(native){
+          const det = new window.BarcodeDetector({formats: ['code_128', 'code_39', 'code_93', 'ean_13', 'ean_8', 'upc_a', 'itf', 'qr_code']});
+          read = async () => { const r = await det.detect(vid); return r && r.length ? (r.map(x => x.rawValue).find(v => findCode(v)) || r[0].rawValue) : ''; };
+        }else{
+          const Z = await loadZxing();
+          const hints = new Map();
+          hints.set(Z.DecodeHintType.POSSIBLE_FORMATS, [Z.BarcodeFormat.CODE_128, Z.BarcodeFormat.CODE_39, Z.BarcodeFormat.CODE_93, Z.BarcodeFormat.EAN_13, Z.BarcodeFormat.EAN_8, Z.BarcodeFormat.UPC_A, Z.BarcodeFormat.ITF]);
+          hints.set(Z.DecodeHintType.TRY_HARDER, true);
+          const mr = new Z.MultiFormatReader(); mr.setHints(hints);
+          const cv = document.createElement('canvas'), cx = cv.getContext('2d', {willReadFrequently: true});
+          read = async () => {
+            const w = vid.videoWidth, h = vid.videoHeight; if(!w || !h) return '';
+            const k = Math.min(1, 1280 / w);
+            cv.width = Math.round(w * k); cv.height = Math.round(h * k);
+            cx.drawImage(vid, 0, 0, cv.width, cv.height);
+            try{ return mr.decode(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(cv)))).getText(); }
+            catch(e){ return ''; }
+            finally{ try{ mr.reset(); }catch(e){} }
+          };
+        }
+        if(!dlg.open) return;
+        stream = await navigator.mediaDevices.getUserMedia(cons);
+        if(!dlg.open){ stop(); return; }
+        vid.srcObject = stream;
+        await vid.play().catch(() => {});
+        let busy = false;
+        timer = setInterval(async () => {
+          if(busy || done || vid.readyState < 2) return;
+          busy = true;
+          try{ const t = await read(); if(t) hit(t); }catch(e){}
+          busy = false;
+        }, native ? 180 : 280);
+        say('Arahkan kamera ke barcode di hangtag produk');
+      }catch(e){
+        stop();
+        const den = e && /NotAllowed|Permission|Security/i.test(e.name || e.message || '');
+        say(den ? 'Akses kamera ditolak. Izinkan kamera di pengaturan browser, atau ketik nomor artikel di bawah.' : 'Kamera tidak bisa dibuka. Ketik nomor artikel di bawah.', true);
+      }
+    }
+    function open(){
+      if(!D) return;
+      $('scanIn').value = '';
+      if(!dlg.open){ dlg.showModal(); document.documentElement.classList.add('lock'); }
+      start();
+    }
+    function close(){ stop(); if(dlg.open) dlg.close(); }
+    dlg.addEventListener('close', () => { stop(); if(!$('pd').open && !$('cart').open) document.documentElement.classList.remove('lock'); });
+    $('scanClose').addEventListener('click', close);
+    dlg.addEventListener('click', e => { if(e.target === dlg) close(); });
+    $('scanForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const v = $('scanIn').value.trim();
+      if(!v) return;
+      if(!findCode(v)){ say('Nomor artikel 12 digit atau generic 9 digit, mis. 910007160001.', true); $('scanIn').focus(); return; }
+      done = true; close(); openCode(v, 'ketik');
+    });
+    document.addEventListener('click', e => { if(e.target.closest('[data-scan]')){ e.preventDefault(); open(); } });
+    return {open, close};
+  })();
+  $('q').addEventListener('keydown', e => {
+    if(e.key === 'Enter' && /^\s*\d{9,13}\s*$/.test(e.target.value) && openCode(e.target.value, 'ketik')) e.preventDefault();
+  });
   $('landSearch').addEventListener('submit', e => {
     e.preventDefault();
     const q = $('landQ').value.trim().toLowerCase();
     if(!q) return;
+    if(/^\d[\d\s.-]{7,}$/.test(q) && openCode(q, 'ketik')){ $('landQ').value = ''; return; }
     enterBrowse({q});
     $('landQ').value = '';
     lastQ = q; track('search', Object.assign({q, r: lastCount}, storeInfo(S.store)));
