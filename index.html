@@ -884,6 +884,72 @@
     .sc-manual{padding-bottom:calc(20px + env(safe-area-inset-bottom));}
   }
   @media (prefers-reduced-motion:reduce){ .sc-frame i{animation:none;} }
+
+  /* ===== peta toko & toko terdekat ===== */
+  .near{display:flex;gap:8px;margin:14px 0 0;flex-wrap:wrap;}
+  .near-btn{display:inline-flex;align-items:center;gap:7px;border:none;border-radius:12px;background:var(--navy);color:#fff;font:inherit;font-size:13.5px;font-weight:800;padding:10px 14px;cursor:pointer;}
+  .near-btn:hover{background:var(--navy-ink);}
+  .near-btn.ghost{background:var(--navy-tint);color:var(--navy);}
+  .near-btn.ghost:hover{background:#DCE4F5;}
+  .near-btn:focus-visible{outline:3px solid var(--orange);outline-offset:2px;}
+  .near-btn[aria-busy="true"]{opacity:.7;pointer-events:none;}
+  .near-btn.sm{padding:8px 12px;font-size:13px;margin-left:auto;}
+  .near-res{margin:12px 0 0;border:1.5px solid #CDEBDD;background:#EEF9F3;border-radius:14px;padding:11px 13px;font-size:13.5px;color:var(--ink);}
+  .near-res.err{border-color:#F5C9BD;background:#FFF3EF;color:#8A2E14;}
+  .near-res b{color:var(--navy-ink);}
+  .near-res .nr-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .near-res .nr-km{font-weight:800;color:#126B47;}
+  .near-res .nr-act{display:flex;gap:8px;margin-left:auto;}
+  .near-res button,.near-res a{border:none;border-radius:10px;padding:7px 11px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;text-decoration:none;}
+  .near-res .pick{background:var(--orange);color:#fff;}
+  .near-res .alt{background:#fff;color:var(--navy);border:1px solid var(--line);}
+  .near-res small{display:block;color:var(--ink-soft);font-size:11.5px;margin-top:6px;}
+  dialog.mapd{border:none;padding:0;width:min(1100px,calc(100vw - 32px));height:min(720px,calc(100dvh - 32px));max-width:none;max-height:none;border-radius:24px;background:#fff;overflow:hidden;}
+  dialog.mapd[open]{display:flex;flex-direction:column;}
+  dialog.mapd::backdrop{background:rgba(6,12,32,.55);}
+  .md-top{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 20px;border-bottom:1px solid var(--line);}
+  .md-top b{font-size:17px;color:var(--navy-ink);}
+  .md-top .near-btn.sm{margin-left:auto;}
+  .sc-x.dark{margin-left:0;background:var(--paper);color:var(--navy-ink);}
+  .md-body{flex:1;min-height:0;display:grid;grid-template-columns:1fr 360px;}
+  .md-map{min-height:0;background:#E8EDF4;}
+  .md-side{display:flex;flex-direction:column;min-height:0;border-left:1px solid var(--line);}
+  .md-hint{margin:0;padding:12px 16px;font-size:12.5px;color:var(--ink-soft);border-bottom:1px solid var(--line);}
+  .md-hint.err{color:#8A2E14;background:#FFF3EF;}
+  .md-list{list-style:none;margin:0;padding:8px;overflow-y:auto;flex:1;}
+  .md-it{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:14px;cursor:pointer;}
+  .md-it:hover,.md-it.on{background:var(--paper);}
+  .md-it.mine{background:var(--orange-tint);}
+  .md-n{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;flex:none;}
+  .md-it.mine .md-n{background:var(--orange);}
+  .md-tx{flex:1;min-width:0;}
+  .md-tx b{display:block;font-size:14px;color:var(--navy-ink);}
+  .md-tx small{display:block;font-size:12px;color:var(--ink-soft);margin-top:1px;}
+  .md-km{font-size:12.5px;font-weight:800;color:#126B47;white-space:nowrap;}
+  .md-act{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;}
+  .md-act button,.md-act a{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:9px;padding:5px 10px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;text-decoration:none;}
+  .md-act .pick{background:var(--orange);border-color:var(--orange);color:#fff;}
+  .md-reg{padding:10px 10px 4px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);}
+  .tk-pin{width:30px;height:30px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:var(--navy);border:2.5px solid #fff;box-shadow:0 4px 10px rgba(11,27,74,.35);display:grid;place-items:center;}
+  .tk-pin span{transform:rotate(45deg);color:#fff;font:800 11px/1 "Plus Jakarta Sans",system-ui,sans-serif;}
+  .tk-pin.mine{background:var(--orange);}
+  .tk-pin.near1{background:#22A06B;}
+  .me-dot{width:18px;height:18px;border-radius:50%;background:#2F7BF6;border:3px solid #fff;box-shadow:0 0 0 6px rgba(47,123,246,.25),0 2px 6px rgba(0,0,0,.3);}
+  .leaflet-container{font:inherit;}
+  .leaflet-popup-content{margin:12px 14px;font-size:13px;line-height:1.4;}
+  .leaflet-popup-content b{color:var(--navy-ink);font-size:14px;}
+  .leaflet-popup-content .pp-act{display:flex;gap:6px;margin-top:8px;}
+  .leaflet-popup-content .pp-act button,.leaflet-popup-content .pp-act a{border:none;border-radius:8px;padding:6px 10px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;text-decoration:none;background:var(--navy-tint);color:var(--navy);}
+  .leaflet-popup-content .pp-act .pick{background:var(--orange);color:#fff;}
+  .md-map .leaflet-tile-pane{filter:saturate(.75) brightness(1.03);}
+  @media (max-width:760px){
+    dialog.mapd{width:100vw;height:100dvh;border-radius:0;margin:0;}
+    .md-body{grid-template-columns:1fr;grid-template-rows:46% 54%;}
+    .md-side{border-left:none;border-top:1px solid var(--line);}
+    .md-list{padding-bottom:calc(10px + env(safe-area-inset-bottom));}
+    .near-btn{flex:1;justify-content:center;}
+    .near-btn.sm{flex:none;}
+  }
 </style>
 </head>
 <body>
@@ -905,6 +971,16 @@
     </button>
   </div>
 </header>
+<dialog class="mapd" id="mapDlg" aria-labelledby="mapH">
+  <div class="md-top"><b id="mapH">Peta toko</b><button type="button" class="near-btn sm" data-near><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Lokasiku</span></button><button type="button" class="sc-x dark" id="mapClose" aria-label="Tutup">&times;</button></div>
+  <div class="md-body">
+    <div class="md-map" id="mapBox" role="region" aria-label="Peta lokasi toko"></div>
+    <div class="md-side">
+      <p class="md-hint" id="mapHint">Ketuk <b>Lokasiku</b> untuk melihat toko terdekat dan jaraknya.</p>
+      <ul class="md-list" id="mapList"></ul>
+    </div>
+  </div>
+</dialog>
 <dialog class="scan" id="scanDlg" aria-labelledby="scanH">
   <div class="sc-top"><b id="scanH">Scan barcode artikel</b><button type="button" class="sc-x" id="scanClose" aria-label="Tutup">&times;</button></div>
   <div class="sc-cam">
@@ -954,6 +1030,11 @@
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
         Lihat lokasi di Google Maps</a>
       </div>
+      <div class="near">
+        <button type="button" class="near-btn" data-near><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Cari toko terdekat</span></button>
+        <button type="button" class="near-btn ghost" data-map><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span>Peta toko</span></button>
+      </div>
+      <div class="near-res" id="nearRes" hidden></div>
       <p class="upd"><span class="upd-dot" aria-hidden="true"></span>Stok diperbarui <b id="fDate">-</b></p>
     </div>
   </div>
@@ -1041,7 +1122,7 @@
     if(k === 'home'){ if(browsing() && $('backBtn')) $('backBtn').click(); else window.scrollTo({top: 0, behavior: 'smooth'}); }
     if(k === 'search'){ const i = browsing() ? $('q') : $('landQ'); if(i){ i.scrollIntoView({block: 'center', behavior: 'smooth'}); setTimeout(() => i.focus({preventScroll: true}), 250); } }
     if(k === 'promo'){ const p = $('promoBtn'); if(p && !$('promoCard').hidden){ if(p.getAttribute('aria-pressed') !== 'true') p.click(); } else window.scrollTo({top: 0, behavior: 'smooth'}); }
-    if(k === 'store'){ $('storeChip').click(); }
+    if(k === 'store'){ MAP.open(); }
     if(k === 'cart'){ $('cartBtn').click(); }
     setTimeout(mark, 300);
   });
@@ -1919,11 +2000,12 @@
     const si = row[0], s = D.stores[si];
     const wa = s.wa ? `<a class="wa-btn" data-tr="wa" data-si="${si}" data-src="${mine ? 'toko-pilihan' : 'daftar-toko'}" href="${esc(waUrl(s.wa, waProductText(si)))}" target="_blank" rel="noopener" aria-label="Chat WhatsApp ${esc(s.name)}">${WA_ICON}Chat</a>` : '';
     const spTag = c.r === 'DC' && s.sp ? `<div class="sp-tag">Promo toko ini: beli 1 -${SPC().d1}%, beli 2 -${SPC().d2}%</div>` : '';
-    return `<div class="srow${mine ? ' mine' : ''}"><div class="srow-h"><span><b>${esc(s.name)}</b> <small>${esc(s.city || '')}</small></span><span class="srow-act"><a data-tr="maps" data-si="${si}" data-src="daftar-toko" href="${mapsUrl(si)}" target="_blank" rel="noopener">Lokasi</a>${wa}</span></div>${spTag}<div class="sizes">${sizeChips(c, row)}</div></div>`;
+    return `<div class="srow${mine ? ' mine' : ''}"><div class="srow-h"><span><b>${esc(s.name)}</b> <small>${esc(s.city || '')}${GEO.pos && kmTo(si) != null ? ' · ' + fmtKm(kmTo(si)) : ''}</small></span><span class="srow-act"><a data-tr="maps" data-si="${si}" data-src="daftar-toko" href="${mapsUrl(si)}" target="_blank" rel="noopener">Lokasi</a>${wa}</span></div>${spTag}<div class="sizes">${sizeChips(c, row)}</div></div>`;
   }
   function drawStores(){
     const c = cur.p.colors[cur.ci];
     let rows = c.st.filter(r => r.slice(1).some(q => q > 0));
+    if(GEO.pos) rows = rows.slice().sort((a, b) => (kmTo(a[0]) ?? 1e9) - (kmTo(b[0]) ?? 1e9));
     if(cur.size){
       const k = c.sz.indexOf(cur.size);
       rows = rows.slice().sort((a, b) => (b[k + 1] > 0) - (a[k + 1] > 0));
@@ -2423,6 +2505,7 @@
   }
   const SCAN = (function(){
     let stream = null, timer = null, done = false, miss = 0;
+    const DBG = {on: /scandebug/.test(location.search + location.hash)};
     const dlg = $('scanDlg'), vid = $('scanVid'), msg = $('scanMsg');
     const say = (t, err) => { msg.textContent = t; msg.classList.toggle('err', !!err); };
     function stop(){
@@ -2436,7 +2519,7 @@
       if(!r){
         // bacaan yang bukan nomor artikel (sering terjadi saat gambar kurang tajam) diabaikan, scan jalan terus
         miss++;
-        if(miss >= 4) say('Belum terbaca jelas. Dekatkan kamera sampai barcode memenuhi kotak, dan pastikan cukup terang.', true);
+        if(miss >= 4 && !DBG.on) say('Belum terbaca jelas. Tahan HP ±15–20 cm dari hangtag sampai garis barcode tajam, dan pastikan cukup terang.', true);
         return;
       }
       done = true;
@@ -2505,48 +2588,66 @@
           const det = new window.BarcodeDetector({formats: ['code_128', 'code_39', 'ean_13']});
           read = async () => { const r = await det.detect(vid); return r && r.length ? (r.map(x => x.rawValue).find(v => findCode(v)) || r[0].rawValue) : ''; };
         }else{
-          let W = null;
-          try{ W = await loadZw(); }catch(e){ W = null; }
-          if(W){
-            const cv = document.createElement('canvas'), cx = cv.getContext('2d', {willReadFrequently: true});
-            let turn = 0;
-            const opt = {formats: ['Code128', 'Code39', 'EAN-13'], tryHarder: true, maxNumberOfSymbols: 1};
-            read = async () => {
-              const g = grab(cv, cx, turn++ % 3 === 2); if(!g) return '';
-              const r = await W.readBarcodes(cx.getImageData(0, 0, cv.width, cv.height), opt);
-              const t = r && r.find(x => x.isValid && x.text);
-              return t ? t.text : '';
-            };
-          }
-        }
-        if(!read){
-          const Z = await loadZxing();
-          const hints = new Map();
-          hints.set(Z.DecodeHintType.POSSIBLE_FORMATS, [Z.BarcodeFormat.CODE_128, Z.BarcodeFormat.CODE_39, Z.BarcodeFormat.EAN_13]);
-          hints.set(Z.DecodeHintType.TRY_HARDER, true);
-          const mr = new Z.MultiFormatReader(); mr.setHints(hints);
+          // iPhone/Safari: dua pembaca dipakai bergantian (zxing-cpp WebAssembly + ZXing JS),
+          // pada area kotak bidik yang diperbesar maupun seluruh gambar, dengan dua cara pembacaan kontras.
+          const [W, Z] = await Promise.all([loadZw().catch(() => null), loadZxing().catch(() => null)]);
+          if(!W && !Z) throw new Error('reader');
           const cv = document.createElement('canvas'), cx = cv.getContext('2d', {willReadFrequently: true});
-          let turn = 0;
+          let mr = null;
+          if(Z){
+            const hints = new Map();
+            hints.set(Z.DecodeHintType.POSSIBLE_FORMATS, [Z.BarcodeFormat.CODE_128, Z.BarcodeFormat.CODE_39, Z.BarcodeFormat.EAN_13]);
+            hints.set(Z.DecodeHintType.TRY_HARDER, true);
+            mr = new Z.MultiFormatReader(); mr.setHints(hints);
+          }
+          let wErr = 0, turn = 0;
+          const wOpt = b => ({formats: ['Code128', 'Code39', 'EAN-13'], tryHarder: true, maxNumberOfSymbols: 1, binarizer: b});
+          const plan = [['w', 0, 'LocalAverage'], ['z', 0, 'h'], ['w', 1, 'LocalAverage'], ['z', 0, 'g'], ['w', 0, 'GlobalHistogram'], ['z', 1, 'h']];
           read = async () => {
-            if(!grab(cv, cx, turn++ % 3 === 2)) return '';
-            try{ return mr.decode(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(cv)))).getText(); }
-            catch(e){ return ''; }
+            let step = plan[turn++ % plan.length];
+            if(step[0] === 'w' && (!W || wErr >= 3)) step = ['z', step[1], 'h'];
+            if(step[0] === 'z' && !mr) step = ['w', step[1], 'LocalAverage'];
+            if(step[0] === 'w' && (!W || wErr >= 3)) return '';
+            if(!grab(cv, cx, step[1] === 1)) return '';
+            if(step[0] === 'w'){
+              try{
+                const r = await W.readBarcodes(cx.getImageData(0, 0, cv.width, cv.height), wOpt(step[2]));
+                wErr = 0;
+                const t = r && r.find(x => x.isValid && x.text);
+                return t ? t.text : '';
+              }catch(e){ wErr++; DBG.err = 'w:' + (e && e.message || e); return ''; }
+            }
+            try{
+              const src = new Z.HTMLCanvasElementLuminanceSource(cv);
+              const bin = step[2] === 'g' ? new Z.GlobalHistogramBinarizer(src) : new Z.HybridBinarizer(src);
+              return mr.decode(new Z.BinaryBitmap(bin)).getText();
+            }catch(e){ return ''; }
             finally{ try{ mr.reset(); }catch(e){} }
           };
+          DBG.eng = (W ? 'wasm ' : '') + (Z ? 'js' : '');
         }
         if(!dlg.open) return;
         stream = await navigator.mediaDevices.getUserMedia(cons);
         if(!dlg.open){ stop(); return; }
         vid.srcObject = stream;
         await vid.play().catch(() => {});
+        try{
+          const tr = stream.getVideoTracks()[0];
+          const cap = tr.getCapabilities ? tr.getCapabilities() : {};
+          const adv = {};
+          if(cap.focusMode && cap.focusMode.includes('continuous')) adv.focusMode = 'continuous';
+          if(cap.zoom && cap.zoom.max >= 1.6) adv.zoom = Math.min(2, cap.zoom.max);
+          if(Object.keys(adv).length) await tr.applyConstraints({advanced: [adv]});
+        }catch(e){}
+        if(DBG.on){ clearInterval(DBG.t); DBG.t = setInterval(() => { if(dlg.open && !done) say(`[debug] ${DBG.eng || 'native'} · ${vid.videoWidth}x${vid.videoHeight} · baca ${DBG.n || 0}x ${DBG.err || ''} ${DBG.last || ''}`); }, 1000); }
         let busy = false;
         timer = setInterval(async () => {
           if(busy || done || vid.readyState < 2) return;
           busy = true;
-          try{ const t = await read(); if(t) hit(t); }catch(e){}
+          try{ DBG.n = (DBG.n || 0) + 1; const t = await read(); if(t){ DBG.last = 'terbaca: ' + t; hit(t); } }catch(e){ DBG.err = String(e && e.message || e); }
           busy = false;
         }, native ? 180 : 220);
-        say('Arahkan barcode ke dalam kotak, dekatkan sampai memenuhi kotak');
+        say('Arahkan barcode ke dalam kotak. Bila buram, jauhkan sedikit (±15–20 cm)');
       }catch(e){
         stop();
         const den = e && /NotAllowed|Permission|Security/i.test(e.name || e.message || '');
@@ -2823,6 +2924,214 @@
     if(url !== location.pathname + location.search + location.hash){ try{ history.replaceState(history.state, '', url); }catch(e){} }
   }
 
+
+  // ---------- lokasi toko, toko terdekat & peta ----------
+  // Titik lokasi toko (lintang, bujur). Untuk membetulkan: buka Google Maps, tekan lama / klik kanan di titik toko,
+  // salin angka koordinat (mis. -7.7695, 110.4095), lalu ganti angka toko yang sesuai di bawah ini.
+  // Bila katalog.json sudah membawa lat & lng untuk toko, angka dari katalog yang dipakai.
+  const STORE_GEO = {
+    '2278': [-7.8845, 110.3310],  // Jend. Sudirman, Bantul
+    '2319': [-7.7500, 110.3620],  // Jl. Magelang, Sleman
+    '2504': [-7.7695, 110.4095],  // Seturan, Sleman
+    '2342': [-7.9640, 110.6000],  // Brig. Katamso, Wonosari
+    '2070': [-7.7900, 110.3505],  // Cokroaminoto, Yogyakarta
+    '2494': [-7.7760, 110.3880],  // Factory Store Colombo, Yogyakarta
+    '7051': [-7.7770, 110.3310],  // Godean
+    '2038': [-7.7590, 110.3815],  // Kaliurang
+    '2410': [-7.8300, 110.3670],  // Parangtritis
+    '2039': [-7.7790, 110.3725],  // Simanjuntak (YAP Square)
+    '2118': [-7.8045, 110.3775],  // Taman Siswa
+    '7016': [-7.5340, 110.5985],  // Pandanaran, Boyolali
+    '2306': [-7.5975, 110.9445],  // Lawu Cerbonan, Karanganyar
+    '7005': [-7.7060, 110.6040],  // Pemuda, Klaten
+    '2053': [-7.5682, 110.8195],  // Slamet Riyadi, Solo
+    '2424': [-7.4275, 111.0180],  // Sukowati, Sragen
+    '2299': [-7.5560, 110.7440],  // A. Yani Kartasura
+    '7014': [-7.6020, 110.8140],  // Soekarno Solo Baru
+    '2327': [-7.8130, 110.9210],  // Sukorejo, Wonogiri
+    '2152': [-7.6705, 109.6555],  // Pemuda, Kebumen
+    '7047': [-7.4600, 110.2195],  // A. Yani, Magelang
+    '7017': [-7.7120, 110.0060],  // Ahmad Dahlan, Purworejo
+    '2259': [-7.3140, 110.1760]   // MT Haryono, Temanggung
+  };
+  const GEO = {pos: null};
+  function storeGeo(si){
+    const s = D && D.stores[si]; if(!s) return null;
+    const la = Number(s.lat), ln = Number(s.lng);
+    if(la && ln) return [la, ln];
+    return STORE_GEO[s.code] || null;
+  }
+  function kmTo(si){
+    const g = storeGeo(si); if(!g || !GEO.pos) return null;
+    const R = 6371, r = Math.PI / 180;
+    const dLa = (g[0] - GEO.pos[0]) * r, dLn = (g[1] - GEO.pos[1]) * r;
+    const a = Math.sin(dLa / 2) ** 2 + Math.cos(GEO.pos[0] * r) * Math.cos(g[0] * r) * Math.sin(dLn / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(a));
+  }
+  const fmtKm = km => km == null ? '' : km < 1 ? '± ' + Math.max(100, Math.round(km * 10) * 100) + ' m' : '± ' + (km < 10 ? km.toFixed(1).replace('.', ',') : Math.round(km)) + ' km';
+  function nearestStores(){
+    return D.stores.map((s, i) => ({i, km: kmTo(i)})).filter(x => x.km != null).sort((a, b) => a.km - b.km);
+  }
+  function locate(){
+    return new Promise((ok, no) => {
+      if(!navigator.geolocation) return no(new Error('nogeo'));
+      navigator.geolocation.getCurrentPosition(p => {
+        GEO.pos = [p.coords.latitude, p.coords.longitude];
+        try{ sessionStorage.setItem('kp_pos', JSON.stringify(GEO.pos)); }catch(e){}
+        ok(GEO.pos);
+      }, e => no(e), {enableHighAccuracy: false, timeout: 12000, maximumAge: 10 * 60000});
+    });
+  }
+  try{ const p = JSON.parse(sessionStorage.getItem('kp_pos') || 'null'); if(Array.isArray(p) && p.length === 2) GEO.pos = p; }catch(e){}
+  function geoErrText(e){
+    if(e && e.code === 1) return 'Izin lokasi ditolak. Aktifkan izin lokasi untuk browser ini, atau pilih toko lewat daftar / peta.';
+    if(e && e.message === 'nogeo') return 'Browser ini tidak bisa membaca lokasi. Pilih toko lewat daftar atau peta.';
+    return 'Lokasi belum terbaca. Pastikan GPS / layanan lokasi aktif lalu coba lagi.';
+  }
+  function paintNear(){
+    const box = $('nearRes');
+    if(!GEO.pos){ box.hidden = true; return; }
+    const list = nearestStores();
+    if(!list.length){ box.hidden = true; return; }
+    const top = list[0], far = top.km > 80;
+    const alt = list.slice(1, 3).map(x => `<a href="#" data-pick="${x.i}">${esc(D.stores[x.i].name)} · ${fmtKm(x.km)}</a>`).join(' ');
+    box.className = 'near-res';
+    box.hidden = false;
+    box.innerHTML = `<div class="nr-row"><span>${far ? 'Toko paling dekat' : 'Toko terdekat'}: <b>${esc(storeLabel(top.i))}</b> · <span class="nr-km">${fmtKm(top.km)}</span></span>
+      <span class="nr-act">${S.store === top.i ? '<span class="nr-km">&#10003; Dipilih</span>' : `<button type="button" class="pick" data-pick="${top.i}">Pilih toko ini</button>`}<a class="alt" href="${mapsUrl(top.i)}" target="_blank" rel="noopener" data-tr="maps" data-si="${top.i}" data-src="terdekat">Rute</a></span></div>
+      ${alt ? `<small>Lainnya: ${alt.replace(/<a /g, '<a style="padding:0;background:none;color:var(--navy);font-size:11.5px" ')}</small>` : ''}
+      <small>Jarak garis lurus dari lokasimu, jarak tempuh bisa sedikit lebih jauh.</small>`;
+  }
+  async function findNearest(btn){
+    const bs = document.querySelectorAll('[data-near]');
+    bs.forEach(b => b.setAttribute('aria-busy', 'true'));
+    try{
+      await locate();
+      paintNear();
+      if(MAP.on) MAP.paint(true);
+      if(cur && $('pd').open) drawStores();
+      track('search', {q: 'toko terdekat', r: 1, src: 'lokasi'});
+      return true;
+    }catch(e){
+      const t = geoErrText(e);
+      if(MAP.on){ $('mapHint').textContent = t; $('mapHint').classList.add('err'); }
+      else{ const box = $('nearRes'); box.hidden = false; box.className = 'near-res err'; box.textContent = t; }
+      return false;
+    }finally{
+      bs.forEach(b => b.removeAttribute('aria-busy'));
+    }
+  }
+  function loadCss(href){ return new Promise(ok => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; l.onload = ok; l.onerror = ok; document.head.appendChild(l); }); }
+  function loadJs(src){ return new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = () => no(new Error('js')); document.head.appendChild(sc); }); }
+  const MAP = (function(){
+    let map = null, layer = null, me = null, marks = {};
+    const api = {on: false};
+    async function ensure(){
+      if(map) return true;
+      if(!window.L){
+        await Promise.all([loadCss('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'), loadJs('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js')]);
+      }
+      if(!window.L) return false;
+      map = L.map('mapBox', {zoomControl: true, attributionControl: true, scrollWheelZoom: true});
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 18, subdomains: 'abc', attribution: '&copy; OpenStreetMap'}).addTo(map);
+      layer = L.layerGroup().addTo(map);
+      return true;
+    }
+    function popup(i, km){
+      const s = D.stores[i];
+      return `<b>${esc(s.name)}</b><br><small>${esc(s.city || '')}${km != null ? ' · ' + fmtKm(km) : ''}</small>
+        <div class="pp-act">${S.store === i ? '<span style="font-weight:800;color:#126B47">&#10003; Toko pilihan</span>' : `<button type="button" class="pick" data-pick="${i}">Pilih toko ini</button>`}<a href="${mapsUrl(i)}" target="_blank" rel="noopener" data-tr="maps" data-si="${i}" data-src="peta">Rute</a>${s.wa ? `<a href="${waUrl(s.wa, waStoreText(i))}" target="_blank" rel="noopener" data-tr="wa" data-si="${i}" data-src="peta">WhatsApp</a>` : ''}</div>`;
+    }
+    api.paint = function(fit){
+      if(!map) return;
+      layer.clearLayers(); marks = {};
+      const near = nearestStores();
+      const kmOf = {}; near.forEach((x, n) => { kmOf[x.i] = x; x.n = n + 1; });
+      const pts = [];
+      D.stores.forEach((s, i) => {
+        const g = storeGeo(i); if(!g) return;
+        const cls = S.store === i ? 'mine' : (near.length && near[0].i === i ? 'near1' : '');
+        const lbl = kmOf[i] ? kmOf[i].n : '';
+        const m = L.marker(g, {icon: L.divIcon({className: '', html: `<div class="tk-pin ${cls}"><span>${lbl}</span></div>`, iconSize: [30, 30], iconAnchor: [15, 30], popupAnchor: [0, -28]}), title: s.name, riseOnHover: true});
+        m.bindPopup(() => popup(i, kmTo(i)));
+        m.addTo(layer); marks[i] = m; pts.push(g);
+      });
+      if(GEO.pos){
+        L.marker(GEO.pos, {icon: L.divIcon({className: '', html: '<div class="me-dot"></div>', iconSize: [18, 18], iconAnchor: [9, 9]}), title: 'Lokasimu', zIndexOffset: 1000}).bindPopup('<b>Lokasimu</b>').addTo(layer);
+      }
+      if(fit){
+        if(GEO.pos && near.length && near[0].km < 80){
+          // tampilkan lokasimu + 3 toko terdekat
+          map.fitBounds(L.latLngBounds([GEO.pos].concat(near.slice(0, 3).map(x => storeGeo(x.i)))), {padding: [36, 36], maxZoom: 14});
+        }else if(pts.length){
+          map.fitBounds(L.latLngBounds(pts), {padding: [28, 28]});
+        }
+      }
+      list(near);
+    };
+    function list(near){
+      let html = '';
+      const item = (i, km, n) => {
+        const s = D.stores[i];
+        return `<li class="md-it${S.store === i ? ' mine' : ''}" data-mi="${i}"><span class="md-n">${n || '&bull;'}</span><span class="md-tx"><b>${esc(s.name)}</b><small>${esc(s.city || '')}${s.sp ? ' · Factory Store' : ''}</small>
+          <span class="md-act">${S.store === i ? '<span class="md-km">&#10003; Toko pilihan</span>' : `<button type="button" class="pick" data-pick="${i}">Pilih</button>`}<a href="${mapsUrl(i)}" target="_blank" rel="noopener" data-tr="maps" data-si="${i}" data-src="peta">Rute</a>${s.wa ? `<a href="${waUrl(s.wa, waStoreText(i))}" target="_blank" rel="noopener" data-tr="wa" data-si="${i}" data-src="peta">WA</a>` : ''}</span></span>${km != null ? `<span class="md-km">${fmtKm(km)}</span>` : ''}</li>`;
+      };
+      if(near.length){
+        html = near.map((x, n) => item(x.i, x.km, n + 1)).join('');
+        $('mapHint').innerHTML = 'Diurutkan dari yang <b>terdekat</b> dengan lokasimu (jarak garis lurus).';
+        $('mapHint').classList.remove('err');
+      }else{
+        const groups = {};
+        D.stores.forEach((s, i) => { (groups[s.region || 'Lainnya'] = groups[s.region || 'Lainnya'] || []).push(i); });
+        html = Object.keys(groups).map(r => `<li class="md-reg">${esc(r)}</li>` + groups[r].map(i => item(i, null, '')).join('')).join('');
+      }
+      $('mapList').innerHTML = html;
+    }
+    api.open = async function(){
+      const dlg = $('mapDlg');
+      if(!dlg.open){ dlg.showModal(); document.documentElement.classList.add('lock'); }
+      api.on = true;
+      $('mapList').innerHTML = '';
+      try{
+        if(!(await ensure())) throw new Error('leaflet');
+        setTimeout(() => { map.invalidateSize(); api.paint(true); }, 60);
+      }catch(e){
+        $('mapHint').textContent = 'Peta belum bisa dimuat. Periksa koneksi internet, daftar toko tetap bisa dipakai di bawah.';
+        $('mapHint').classList.add('err');
+        list(nearestStores());
+      }
+      track('visit', {src: 'peta-toko'});
+    };
+    api.focus = function(i){
+      const g = storeGeo(i); if(!map || !g) return;
+      map.setView(g, Math.max(map.getZoom(), 14), {animate: true});
+      marks[i] && marks[i].openPopup();
+      document.querySelectorAll('.md-it').forEach(el => el.classList.toggle('on', Number(el.dataset.mi) === i));
+    };
+    $('mapDlg').addEventListener('close', () => { api.on = false; if(!$('pd').open && !$('cart').open) document.documentElement.classList.remove('lock'); });
+    $('mapClose').addEventListener('click', () => $('mapDlg').close());
+    $('mapList').addEventListener('click', e => {
+      if(e.target.closest('a,button')) return;
+      const it = e.target.closest('[data-mi]'); if(it) api.focus(Number(it.dataset.mi));
+    });
+    return api;
+  })();
+  document.addEventListener('click', e => {
+    const nb = e.target.closest('[data-near]');
+    if(nb){ e.preventDefault(); findNearest(nb); return; }
+    if(e.target.closest('[data-map]')){ e.preventDefault(); MAP.open(); return; }
+    const pk = e.target.closest('[data-pick]');
+    if(pk){
+      e.preventDefault();
+      const i = Number(pk.dataset.pick);
+      if($('mapDlg').open) $('mapDlg').close();
+      if($('pd').open){ setStore(i, false); drawStores(); }
+      else setStore(i, true);
+      cartStore = S.store;
+      paintNear();
+      toast('Toko dipilih: ' + storeLabel(i));
+    }
+  });
   // ---------- toko ----------
   function setStore(si, scroll){
     S.store = si;
@@ -2841,6 +3150,7 @@
     try{ has ? localStorage.setItem('katalogStore', D.stores[si].code) : localStorage.removeItem('katalogStore'); }catch(e){}
     render();
     if(!S.browse) renderLanding();
+    paintNear();
     if(scroll) $(S.browse ? 'controls' : 'landing').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
   }
 
