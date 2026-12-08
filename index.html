@@ -967,6 +967,23 @@
     .mc-tx{padding:16px 16px 18px;}
     .mc-tx b{font-size:18px;}
   }
+
+  .pd-art{margin:14px 0 4px;border:1px dashed var(--line-strong);border-radius:14px;padding:10px 12px;background:#FAFBFD;}
+  .pa-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .pa-l{font-size:12.5px;color:var(--ink-soft);font-weight:700;}
+  .pa-n{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15.5px;letter-spacing:.06em;color:var(--navy-ink);}
+  .pa-x{color:var(--ink-soft);margin-left:2px;}
+  .pa-h{font-size:12px;color:var(--ink-soft);}
+  .pa-cp{margin-left:auto;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:9px;padding:4px 10px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;}
+  .pa-cp:hover{border-color:var(--navy);background:var(--navy-tint);}
+  .pa-all{margin-top:8px;}
+  .pa-all summary{cursor:pointer;font-size:12.5px;font-weight:800;color:var(--navy);}
+  .pa-all ul{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 14px;}
+  .pa-all li{display:flex;align-items:center;gap:10px;padding:4px 6px;border-radius:8px;}
+  .pa-all li.on{background:var(--orange-tint);}
+  .pa-all li span{min-width:42px;font-size:12.5px;font-weight:700;color:var(--ink-soft);}
+  .pa-all li b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;letter-spacing:.05em;color:var(--navy-ink);}
+  .pa-all li .pa-cp{padding:3px 8px;font-size:11.5px;}
 </style>
 </head>
 <body>
@@ -1188,6 +1205,7 @@
       <div class="lbl" id="pdColorLbl"></div>
       <div class="colors" id="pdColors"></div>
       <div id="pdSizeWrap"><div class="lbl" id="pdSizeLbl">Pilih ukuran</div><div class="szpick" id="pdSizes" role="group" aria-labelledby="pdSizeLbl"></div></div>
+      <div class="pd-art" id="pdArt"></div>
       <div class="lbl" id="pdStoreLbl">Ketersediaan di toko</div>
       <div id="pdStores"></div>
       <p class="pd-note" id="pdNote"></p>
@@ -1999,9 +2017,33 @@
       $('pdSizeLbl').innerHTML = cur.size ? `Ukuran: <b>${esc(sizeLabel(cur.size))}</b>` : 'Pilih ukuran untuk ditanyakan ke toko';
       $('pdSizes').innerHTML = c.sz.map(s => `<button type="button" data-size="${esc(s)}" aria-pressed="${cur.size === s}">${esc(sizeLabel(s))}</button>`).join('');
     }
+    drawArt();
     drawStores();
     drawCta();
   }
+  // nomor artikel lengkap 12 digit, untuk dicek tim toko
+  function drawArt(){
+    const p = cur.p, c = p.colors[cur.ci];
+    const one = c.sz.length === 1;
+    const sel = one ? c.sz[0] : cur.size;
+    const main = sel ? artOf(c, sel) : '';
+    const all = c.sz.map(z => [z, artOf(c, z)]).filter(x => x[1]);
+    let h = `<div class="pa-row"><span class="pa-l">No. artikel${sel && !one ? ' (' + esc(sizeLabel(sel)) + ')' : ''}</span>`;
+    h += main ? `<b class="pa-n">${esc(main)}</b><button type="button" class="pa-cp" data-copy="${esc(main)}" aria-label="Salin nomor artikel ${esc(main)}">Salin</button>`
+              : `<b class="pa-n">${esc(p.g)}<span class="pa-x">···</span></b><small class="pa-h">pilih ukuran untuk nomor lengkap</small>`;
+    h += '</div>';
+    if(!one && all.length) h += `<details class="pa-all"><summary>Nomor artikel semua ukuran</summary><ul>${all.map(([z, a]) => `<li class="${z === cur.size ? 'on' : ''}"><span>${esc(sizeLabel(z))}</span><b>${esc(a)}</b><button type="button" class="pa-cp" data-copy="${esc(a)}" aria-label="Salin ${esc(a)}">Salin</button></li>`).join('')}</ul></details>`;
+    const wasOpen = $('pdArt').querySelector('details[open]');
+    $('pdArt').innerHTML = h;
+    if(wasOpen){ const d = $('pdArt').querySelector('details'); if(d) d.open = true; }
+  }
+  $('pdArt').addEventListener('click', async e => {
+    const b = e.target.closest('[data-copy]'); if(!b) return;
+    const t = b.dataset.copy;
+    try{ await navigator.clipboard.writeText(t); }
+    catch(err){ const i = document.createElement('textarea'); i.value = t; document.body.appendChild(i); i.select(); try{ document.execCommand('copy'); }catch(x){} i.remove(); }
+    toast('Nomor artikel ' + t + ' disalin');
+  });
 
   function drawGallery(){
     const c = cur.p.colors[cur.ci];
