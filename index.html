@@ -1059,12 +1059,24 @@
   }
 
   /* ===== adaptasi fitur (Des 2026): info produk, panduan ukuran, zoom, serupa, kabari, ukuranku, bandingkan, warna, saran ===== */
-  .pd-tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;}
+  .pd-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 0;}
   .pd-tools:empty{display:none;}
-  .tl-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:10px;padding:7px 11px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;}
+  .tl-btn{display:flex;align-items:center;gap:10px;min-width:0;text-align:left;border:1px solid var(--line);background:#fff;color:var(--navy-ink);border-radius:14px;padding:10px 12px;font:inherit;cursor:pointer;transition:border-color .15s,background .15s,transform .15s;}
   .tl-btn:hover{border-color:var(--navy);background:var(--navy-tint);}
+  .tl-btn:active{transform:scale(.98);}
+  .tl-btn .ti{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--navy-tint);color:var(--navy);}
+  .tl-btn .ti svg{width:18px;height:18px;}
+  .tl-btn .tt{display:flex;flex-direction:column;min-width:0;line-height:1.2;}
+  .tl-btn .tt b{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .tl-btn .tt small{font-size:11.5px;color:var(--ink-soft);font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .tl-btn[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff;}
-  .tl-btn.kb{color:var(--orange-deep);border-color:#F5CDBB;background:#FFF6F1;}
+  .tl-btn[aria-pressed="true"] .ti{background:rgba(255,255,255,.16);color:#fff;}
+  .tl-btn[aria-pressed="true"] .tt small{color:rgba(255,255,255,.75);}
+  .tl-btn.kb{grid-column:1/-1;background:linear-gradient(100deg,#FFF3EC,#FFF9F5);border-color:#F6D3C2;}
+  .tl-btn.kb .ti{background:var(--orange);color:#fff;}
+  .tl-btn.kb .tt b{color:var(--orange-deep);}
+  .tl-btn.kb .go{margin-left:auto;flex:none;font-size:12.5px;font-weight:800;color:#fff;background:var(--orange);border-radius:999px;padding:6px 12px;}
+  .pd-tools .tl-btn.cmpb:nth-child(3){grid-column:1/-1;}
   .szpick button.mine{box-shadow:inset 0 0 0 2px #22A06B;}
   .szpick button.mine::after{content:"ukuranmu";display:block;font-size:9.5px;font-weight:800;color:#1E8A55;line-height:1;margin-top:2px;}
   .szpick button.mine[aria-pressed="true"]::after{color:#fff;}
@@ -1088,33 +1100,58 @@
   .pd-more .lsec{margin:20px 0 0;}
   .pd-more .lsec-h h3{font-size:15px;}
   .pd-more .rail{grid-auto-columns:138px;}
-  .mini-dlg{border:none;padding:0;border-radius:20px;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 32px);background:#fff;box-shadow:0 24px 60px rgba(11,27,74,.3);}
+  .mini-dlg{border:none;padding:0;border-radius:22px;width:min(520px,calc(100vw - 24px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);background:#fff;color:var(--ink);box-shadow:0 30px 80px rgba(11,27,74,.35);}
+  .mini-dlg[open]{animation:mdIn .22s ease-out;}
+  @keyframes mdUp{from{transform:translateY(40%);opacity:.4;}to{transform:none;opacity:1;}}
+  @keyframes mdIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
   .mini-dlg.wide{width:min(980px,calc(100vw - 24px));}
   .mini-dlg::backdrop{background:rgba(6,12,32,.55);}
-  .mini-dlg[open]{display:flex;flex-direction:column;}
-  .md-head{display:flex;align-items:center;gap:10px;padding:14px 14px 10px 20px;border-bottom:1px solid var(--line);}
-  .md-head b{font-size:16px;color:var(--navy-ink);}
+  .mini-dlg[open]{display:block;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}
+  .md-head{position:sticky;top:0;z-index:3;background:#fff;display:flex;align-items:center;gap:12px;padding:16px 14px 14px 18px;border-bottom:1px solid var(--line);}
+  .md-ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--navy-tint);color:var(--navy);}
+  .md-ic svg{width:20px;height:20px;}
+  .md-ic.or{background:var(--orange);color:#fff;}
+  .md-ht{display:flex;flex-direction:column;min-width:0;line-height:1.25;}
+  .md-head b{font-size:16.5px;font-weight:800;color:var(--navy-ink);}
+  .md-ht small{font-size:12px;color:var(--ink-soft);margin-top:2px;}
+  .md-prod{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--paper);margin:0 0 14px;}
+  .md-prod .im{flex:none;width:54px;height:54px;border-radius:10px;background:#fff;overflow:hidden;display:grid;place-items:center;}
+  .md-prod .im img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;}
+  .md-prod b{display:block;font-size:13.5px;color:var(--navy-ink);}
+  .md-prod span{font-size:12.5px;color:var(--ink-soft);}
+  .md-foot{position:sticky;bottom:0;z-index:2;display:flex;gap:8px;justify-content:flex-end;background:linear-gradient(rgba(255,255,255,0),#fff 30%);padding:18px 0 0;margin-top:4px;}
+  .md-foot .btn{flex:1 1 0;justify-content:center;}
   .md-x{margin-left:auto;width:36px;height:36px;border:none;border-radius:12px;background:var(--paper);color:var(--navy-ink);font-size:22px;cursor:pointer;}
-  .md-body{padding:16px 20px 20px;overflow:auto;}
-  .md-body img.sg{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);}
+  .mdl-body{padding:16px 18px 20px;}
+  .sg-card{border:1px solid var(--line);border-radius:16px;padding:10px;background:#fff;}
+  .sg-tip{display:flex;gap:10px;align-items:flex-start;background:var(--navy-tint);border-radius:12px;padding:10px 12px;font-size:12.5px;color:var(--navy-ink);margin:12px 0 0;line-height:1.45;}
+  .mdl-body img.sg{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);}
   .md-note{font-size:12.5px;color:var(--ink-soft);margin:0 0 10px;}
-  .uk-grp{margin:0 0 14px;}
-  .uk-grp b{display:block;font-size:13.5px;color:var(--navy-ink);margin:0 0 8px;}
+  .uk-grp{margin:0 0 12px;border:1px solid var(--line);border-radius:16px;padding:12px 12px 14px;}
+  .uk-grp .gh{display:flex;align-items:center;gap:8px;margin:0 0 10px;}
+  .uk-grp .gh b{font-size:13.5px;color:var(--navy-ink);}
+  .uk-grp .gh em{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:800;color:#126B47;background:#E7F6EE;border-radius:999px;padding:3px 8px;}
+  .uk-grp .gh em:empty{display:none;}
   .uk-chips{display:flex;flex-wrap:wrap;gap:6px;}
-  .uk-chips button{min-width:44px;border:1px solid var(--line-strong);background:#fff;border-radius:10px;padding:7px 10px;font:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;}
-  .uk-chips button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff;}
-  .uk-foot{display:flex;gap:8px;justify-content:flex-end;margin-top:6px;}
+  .uk-chips button{min-width:46px;border:1px solid var(--line-strong);background:#fff;border-radius:999px;padding:8px 12px;font:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;transition:all .12s;}
+  .uk-chips button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 4px 10px rgba(15,49,146,.25);}
   .uk-row{display:flex;gap:6px;}
   .uk-tog,.uk-set{border:1px solid var(--line-strong);background:#fff;border-radius:12px;padding:9px 12px;font:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;white-space:nowrap;}
   .uk-tog[aria-pressed="true"]{background:#EEF9F3;border-color:#22A06B;color:#126B47;}
   .uk-set{color:var(--navy);}
   .kb-form label{display:block;font-size:12.5px;font-weight:700;color:var(--ink-soft);margin:0 0 4px;}
-  .kb-form input,.kb-form select{width:100%;border:1px solid var(--line-strong);border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;margin:0 0 12px;background:#fff;}
+  .kb-form input,.kb-form select{width:100%;border:1px solid var(--line-strong);border-radius:12px;padding:11px 12px;font:inherit;font-size:16px;margin:0 0 12px;background:#fff;color:var(--ink);-webkit-appearance:none;appearance:none;}
+  .kb-form select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235A6482' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;}
+  .kb-form input:focus,.kb-form select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px var(--navy-tint);}
+  .kb-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 14px;}
+  .kb-steps div{background:var(--paper);border-radius:12px;padding:8px;font-size:11.5px;color:var(--ink-soft);line-height:1.35;text-align:center;}
+  .kb-steps i{display:grid;place-items:center;width:22px;height:22px;margin:0 auto 4px;border-radius:50%;background:var(--orange);color:#fff;font-style:normal;font-weight:800;font-size:12px;}
+  .btn.wa{background:#1FA855;border-color:#1FA855;}
   .kb-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
   .kb-msg{font-size:13px;margin:4px 0 0;}
   .kb-msg.ok{color:#126B47;} .kb-msg.err{color:#B3261E;}
   .kb-trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;}
-  .cmp-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:60;display:flex;align-items:center;gap:10px;background:#0B1B4A;color:#fff;border-radius:18px;padding:8px 8px 8px 12px;box-shadow:0 16px 40px rgba(11,27,74,.35);}
+  .cmp-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 24px);z-index:60;display:flex;align-items:center;gap:10px;background:#0B1B4A;color:#fff;border-radius:18px;padding:8px 8px 8px 12px;box-shadow:0 16px 40px rgba(11,27,74,.35);}
   .cmp-bar[hidden]{display:none;}
   .cmp-bar .ct{display:flex;gap:6px;}
   .cmp-bar .ct span{width:38px;height:38px;border-radius:10px;background:#fff;overflow:hidden;display:grid;place-items:center;}
@@ -1123,14 +1160,17 @@
   .cmp-bar button{border:none;border-radius:12px;font:inherit;font-weight:800;cursor:pointer;}
   .cmp-bar .go{background:var(--orange);color:#fff;padding:10px 14px;font-size:13.5px;}
   .cmp-bar .clr{background:rgba(255,255,255,.12);color:#fff;width:36px;height:36px;font-size:18px;}
-  .cmp-tbl{width:100%;border-collapse:collapse;font-size:13px;}
-  .cmp-tbl th{text-align:left;font-size:12px;color:var(--ink-soft);font-weight:700;padding:10px 8px;vertical-align:top;width:120px;border-top:1px solid var(--line);}
-  .cmp-tbl td{padding:10px 8px;vertical-align:top;border-top:1px solid var(--line);min-width:180px;}
-  .cmp-tbl td .ci{width:120px;height:120px;border-radius:12px;background:#F4F6FA;overflow:hidden;display:grid;place-items:center;}
+  .cmp-tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;}
+  .cmp-tbl th{position:sticky;left:0;z-index:1;background:#fff;text-align:left;font-size:11.5px;letter-spacing:.02em;text-transform:uppercase;color:var(--ink-soft);font-weight:800;padding:12px 10px 12px 0;vertical-align:top;width:110px;border-top:1px solid var(--line);}
+  .cmp-tbl td{padding:12px 10px;vertical-align:top;border-top:1px solid var(--line);min-width:170px;line-height:1.45;}
+  .cmp-tbl tr:first-child th,.cmp-tbl tr:first-child td{border-top:none;}
+  .cmp-tbl tr:nth-child(even) td{background:#FAFBFD;}
+  .cmp-tbl td .ci{width:100%;max-width:200px;aspect-ratio:1;border-radius:14px;background:#F4F6FA;overflow:hidden;display:grid;place-items:center;}
   .cmp-tbl td .ci img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;}
   .cmp-tbl td b.n{display:block;color:var(--navy-ink);font-size:13.5px;margin:8px 0 2px;}
-  .cmp-tbl .rm{border:none;background:none;color:#B3261E;font:inherit;font-size:12px;font-weight:700;cursor:pointer;padding:0;}
-  .cmp-tbl .op{border:none;background:none;color:var(--navy);font:inherit;font-size:12px;font-weight:800;cursor:pointer;padding:0;margin-right:10px;}
+  .cmp-tbl .rm{border:1px solid #F1C9C4;background:#fff;color:#B3261E;font:inherit;font-size:12px;font-weight:700;cursor:pointer;padding:5px 10px;border-radius:999px;}
+  .cmp-tbl .op{border:none;background:var(--navy);color:#fff;font:inherit;font-size:12px;font-weight:800;cursor:pointer;padding:6px 12px;border-radius:999px;margin-right:6px;}
+  .cmp-tbl .pr{font-size:15px;color:var(--navy);font-weight:800;}
   .cmp-wrap{overflow-x:auto;}
   dialog.zoom{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:none;background:#0B0F1E;}
   dialog.zoom::backdrop{background:transparent;}
@@ -1171,9 +1211,13 @@
   .ms-colors i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.12);flex:none;}
   @media (max-width:760px){
     .cmp-bar{bottom:calc(86px + env(safe-area-inset-bottom));}
-    .mini-dlg{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:20px 20px 0 0;max-height:88dvh;}
+    .mini-dlg{position:fixed;inset:auto 0 0 0;top:auto;bottom:0;margin:0;width:100vw;max-width:100vw;height:auto;border-radius:20px 20px 0 0;max-height:88vh;max-height:88dvh;}
     .mini-dlg.wide{width:100vw;}
-    .md-body{padding-bottom:calc(20px + env(safe-area-inset-bottom));}
+    .mini-dlg[open]{animation:mdUp .26s ease-out;}
+    .mdl-body{padding-bottom:calc(20px + env(safe-area-inset-bottom));}
+    .md-head::before{content:"";position:absolute;top:6px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:var(--line-strong);}
+    .cmp-tbl td{min-width:150px;}
+    .cmp-tbl th{width:84px;}
     .zm-nav{display:none;}
     .kb-two{grid-template-columns:1fr;gap:0;}
     .ms-colors{min-width:0;}
@@ -1424,20 +1468,20 @@
   <p class="zm-hint">Cubit, gulir, atau ketuk dua kali untuk memperbesar</p>
 </dialog>
 <dialog class="mini-dlg" id="sgDlg" aria-labelledby="sgH">
-  <div class="md-head"><b id="sgH">Panduan ukuran</b><button type="button" class="md-x" data-close aria-label="Tutup">&times;</button></div>
-  <div class="md-body" id="sgBody"></div>
+  <div class="md-head"><span class="md-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15 15 3l6 6L9 21Z"/><path d="m7 11 2 2M10 8l2 2M13 5l2 2"/></svg></span><span class="md-ht"><b id="sgH">Panduan ukuran</b><small id="sgSub">Cocokkan ukuran badanmu dengan tabel</small></span><button type="button" class="md-x" data-close aria-label="Tutup">&times;</button></div>
+  <div class="mdl-body" id="sgBody"></div>
 </dialog>
 <dialog class="mini-dlg" id="ukDlg" aria-labelledby="ukH">
-  <div class="md-head"><b id="ukH">Ukuranku</b><button type="button" class="md-x" data-close aria-label="Tutup">&times;</button></div>
-  <div class="md-body" id="ukBody"></div>
+  <div class="md-head"><span class="md-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span class="md-ht"><b id="ukH">Ukuranku</b><small id="ukSub">Simpan sekali, katalog menandai yang pas</small></span><button type="button" class="md-x" data-close aria-label="Tutup">&times;</button></div>
+  <div class="mdl-body" id="ukBody"></div>
 </dialog>
 <dialog class="mini-dlg" id="kbDlg" aria-labelledby="kbH">
-  <div class="md-head"><b id="kbH">Kabari saya saat tersedia</b><button type="button" class="md-x" data-close aria-label="Tutup">&times;</button></div>
-  <div class="md-body" id="kbBody"></div>
+  <div class="md-head"><span class="md-ic or" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><span class="md-ht"><b id="kbH">Kabari saya saat tersedia</b><small id="kbSub">Toko mengabari lewat WhatsApp</small></span><button type="button" class="md-x" data-close aria-label="Tutup">&times;</button></div>
+  <div class="mdl-body" id="kbBody"></div>
 </dialog>
 <dialog class="mini-dlg wide" id="cmpDlg" aria-labelledby="cmpH">
-  <div class="md-head"><b id="cmpH">Bandingkan barang</b><button type="button" class="md-x" data-close aria-label="Tutup">&times;</button></div>
-  <div class="md-body" id="cmpBody"></div>
+  <div class="md-head"><span class="md-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></svg></span><span class="md-ht"><b id="cmpH">Bandingkan barang</b><small id="cmpSub">Lihat perbedaannya berdampingan</small></span><button type="button" class="md-x" data-close aria-label="Tutup">&times;</button></div>
+  <div class="mdl-body" id="cmpBody"></div>
 </dialog>
 <div class="cmp-bar" id="cmpBar" hidden></div>
 <dialog class="pd" id="pd" aria-labelledby="pdTitle">
@@ -3782,14 +3826,14 @@
     return [...v.sizes].some(z => mine.includes(normSz(z)));
   }
   function openUk(){
-    const body = Object.keys(UK_OPT).map(k => `<div class="uk-grp"><b>${UK_LBL[k]}</b><div class="uk-chips">${UK_OPT[k].map(z => `<button type="button" data-ukk="${k}" data-ukz="${z}" aria-pressed="${(UK[k] || []).includes(z)}">${z}</button>`).join('')}</div></div>`).join('');
-    $('ukBody').innerHTML = `<p class="md-note">Simpan ukuranmu sekali, lalu nyalakan <b>Tersedia di ukuranku</b> di filter. Ukuranmu juga ditandai hijau di halaman produk. Tersimpan di HP/laptop ini saja.</p>${body}
-      <div class="uk-foot"><button type="button" class="btn ghost" data-ukclear>Hapus ukuranku</button><button type="button" class="btn" data-ukok>Simpan</button></div>`;
+    const body = Object.keys(UK_OPT).map(k => `<div class="uk-grp" data-ukg="${k}"><div class="gh"><b>${UK_LBL[k]}</b><em>${(UK[k] || []).length ? (UK[k] || []).length + ' dipilih' : ''}</em></div><div class="uk-chips">${UK_OPT[k].map(z => `<button type="button" data-ukk="${k}" data-ukz="${z}" aria-pressed="${(UK[k] || []).includes(z)}">${z}</button>`).join('')}</div></div>`).join('');
+    $('ukBody').innerHTML = `<p class="md-note">Pilih ukuran yang biasa kamu pakai (boleh lebih dari satu). Setelah disimpan, nyalakan <b>Tersedia di ukuranku</b> di filter, dan ukuranmu ditandai hijau di halaman produk. Tersimpan di perangkat ini saja.</p>${body}
+      <div class="md-foot"><button type="button" class="btn ghost" data-ukclear>Hapus</button><button type="button" class="btn" data-ukok>Simpan ukuranku</button></div>`;
     showDlg('ukDlg');
   }
   $('ukBody').addEventListener('click', e => {
     const b = e.target.closest('[data-ukz]');
-    if(b){ const k = b.dataset.ukk, z = b.dataset.ukz, arr = UK[k] = (UK[k] || []).slice(); const i = arr.indexOf(z); if(i >= 0) arr.splice(i, 1); else arr.push(z); b.setAttribute('aria-pressed', i < 0); return; }
+    if(b){ const k = b.dataset.ukk, z = b.dataset.ukz, arr = UK[k] = (UK[k] || []).slice(); const i = arr.indexOf(z); if(i >= 0) arr.splice(i, 1); else arr.push(z); b.setAttribute('aria-pressed', i < 0); const em = b.closest('.uk-grp').querySelector('.gh em'); em.textContent = arr.length ? arr.length + ' dipilih' : ''; return; }
     if(e.target.closest('[data-ukclear]')){ UK = {a: [], c: [], s: []}; lsSet('kp_uk', UK); S.myUk = false; $('ukDlg').close(); afterUk(); toast('Ukuranku dihapus'); return; }
     if(e.target.closest('[data-ukok]')){ lsSet('kp_uk', UK); if(ukAny() && S.browse) S.myUk = true; $('ukDlg').close(); afterUk(); toast(ukAny() ? 'Ukuranku disimpan' : 'Belum ada ukuran yang dipilih'); }
   });
@@ -3800,7 +3844,12 @@
   });
   document.addEventListener('click', e => { if(e.target.closest('[data-uk-open]')){ e.preventDefault(); openUk(); } });
 
+  // berat dari situs resmi tercatat dalam gram
+  function fmtBerat(v){ const n = parseFloat(String(v || '').replace(',', '.')); if(!(n > 10)) return ''; return n >= 1000 ? (Math.round(n / 100) / 10).toString().replace('.', ',') + ' kg' : Math.round(n) + ' gram'; }
   // ---------- dialog kecil ----------
+  function mdProd(p, c, extra){
+    return `<div class="md-prod"><span class="im">${imgTag(c.im[0], 160, '')}</span><span><b>${esc(p.n)}</b><span>${esc(colorInfo(c.k)[0])}${extra ? ' · ' + extra : ''}</span></span></div>`;
+  }
   function showDlg(id){ const d = $(id); if(!d.open) d.showModal(); }
   document.querySelectorAll('.mini-dlg').forEach(d => {
     d.addEventListener('click', e => { if(e.target === d || e.target.closest('[data-close]')) d.close(); });
@@ -3836,7 +3885,8 @@
   }
   function openSg(){
     const g = cur && sgOf(cur.p); if(!g) return;
-    $('sgBody').innerHTML = `${g.umum ? `<p class="md-note">Panduan umum untuk ${esc(titleCase(cur.p.l4 || CATL(cur.p.cat)).toLowerCase())}. Ukuran tiap model bisa sedikit berbeda, tanyakan ke toko bila ragu.</p>` : ''}<img class="sg" src="${esc(g.u)}" alt="Tabel panduan ukuran ${esc(cur.p.n)}" referrerpolicy="no-referrer">`;
+    $('sgBody').innerHTML = `${mdProd(cur.p, cur.p.colors[cur.ci], g.umum ? 'panduan umum' : 'panduan resmi')}<div class="sg-card"><img class="sg" src="${esc(g.u)}" alt="Tabel panduan ukuran ${esc(cur.p.n)}" referrerpolicy="no-referrer"></div>
+      <div class="sg-tip"><span aria-hidden="true">💡</span><span>${g.umum ? `Ini panduan umum untuk ${esc(titleCase(cur.p.l4 || CATL(cur.p.cat)).toLowerCase())}; ukuran tiap model bisa sedikit berbeda. ` : ''}Ragu di antara dua ukuran? Tekan <b>Chat</b> di toko tujuan, tim toko bisa bantu cek langsung.</span></div>`;
     showDlg('sgDlg');
     track('search', {q: 'panduan ukuran', src: 'detail'});
   }
@@ -3849,11 +3899,13 @@
   function drawTools(){
     if(!cur) return;
     const p = cur.p, sg = sgOf(p), kind = ukKind(p), inCmp = CMP.some(x => x.g === p.g);
+    const tile = (attr, ic, t, sub, cls) => `<button type="button" class="tl-btn${cls ? ' ' + cls : ''}" ${attr}><span class="ti">${ic}</span><span class="tt"><b>${t}</b><small>${sub}</small></span>${cls === 'kb' ? '<span class="go">Kabari</span>' : ''}</button>`;
+    const mine = myUkFor(p);
     $('pdTools').innerHTML = [
-      sg ? `<button type="button" class="tl-btn" data-tl="sg">${IC_RULER}Panduan ukuran</button>` : '',
-      kind ? `<button type="button" class="tl-btn" data-uk-open>${IC_ME}${myUkFor(p).length ? 'Ukuranku: ' + esc(myUkFor(p).join(', ')) : 'Atur ukuranku'}</button>` : '',
-      `<button type="button" class="tl-btn" data-tl="cmp" aria-pressed="${inCmp}">${IC_CMP}${inCmp ? 'Dibandingkan' : 'Bandingkan'}</button>`,
-      `<button type="button" class="tl-btn kb" data-tl="kb">${IC_BELL}Ukuran/toko kosong? Kabari saya</button>`
+      sg ? tile('data-tl="sg"', IC_RULER, 'Panduan ukuran', 'Lihat tabel ukuran') : '',
+      kind ? tile('data-uk-open', IC_ME, 'Ukuranku', mine.length ? esc(mine.join(', ')) : 'Simpan ukuranmu') : '',
+      tile(`data-tl="cmp" aria-pressed="${inCmp}"`, IC_CMP, inCmp ? 'Dibandingkan' : 'Bandingkan', inCmp ? 'Ketuk untuk batal' : 'Maks. 3 barang', 'cmpb'),
+      tile('data-tl="kb"', IC_BELL, 'Ukuran/toko kosong?', 'Kami kabari lewat WhatsApp', 'kb')
     ].join('');
   }
   $('pdTools').addEventListener('click', e => {
@@ -3892,7 +3944,7 @@
     if(I.w) h += `<span class="pi-war"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg>Garansi seumur hidup</span>`;
     if(I.t && I.t.length) h += `<div class="pi-h">Teknologi</div><div class="pi-tech">${I.t.map(t => `<details><summary>${t.i ? `<img src="${esc(t.i)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<span class="ti0">&#9670;</span>'}<span>${nl(t.t)}</span></summary>${t.d ? `<p>${nl(t.d)}</p>` : ''}</details>`).join('')}</div>`;
     if(I.d) h += `<div class="pi-h">Deskripsi</div><p class="pi-desc" id="piDesc">${nl(I.d)}</p>${I.d.length > 220 ? '<button type="button" class="pi-more" data-pimore>Baca selengkapnya</button>' : ''}`;
-    const acc = [['Fitur & keunggulan', I.f], ['Material', I.m], ['Dimensi', I.dm], ['Berat', I.b ? I.b + ' kg' : ''], ['Cara perawatan', I.p]].filter(x => x[1]);
+    const acc = [['Fitur & keunggulan', I.f], ['Material', I.m], ['Dimensi', I.dm], ['Berat', fmtBerat(I.b)], ['Cara perawatan', I.p]].filter(x => x[1]);
     if(acc.length) h += `<div class="pi-acc">${acc.map(([t, v]) => `<details><summary>${t}</summary><p>${nl(v)}</p></details>`).join('')}</div>`;
     box.innerHTML = h;
   }
@@ -3941,13 +3993,14 @@
     const p = cur.p, c = p.colors[cur.ci], kontak = lsGet('kp_kontak', {});
     const sizes = c.sz.filter(z => z !== 'NOS');
     $('kbBody').innerHTML = `<form class="kb-form" id="kbForm">
-      <p class="md-note"><b>${esc(p.n)}</b> &middot; ${esc(colorInfo(c.k)[0])}<br>Ukuran atau toko yang kamu mau sedang kosong? Tinggalkan nama &amp; nomor WhatsApp, tim toko akan mengabari saat barangnya ada.</p>
+      ${mdProd(p, c)}
+      <div class="kb-steps"><div><i>1</i>Isi nama &amp; nomor WA</div><div><i>2</i>Pilih ukuran &amp; toko</div><div><i>3</i>Toko mengabari saat ada</div></div>
       <div class="kb-two"><div><label for="kbNama">Nama</label><input id="kbNama" autocomplete="name" maxlength="40" value="${esc(kontak.nama || '')}"></div>
       <div><label for="kbWa">Nomor WhatsApp</label><input id="kbWa" inputmode="tel" autocomplete="tel" placeholder="0812xxxxxxxx" maxlength="18" value="${esc(kontak.wa || '')}"></div></div>
       <div class="kb-two"><div><label for="kbUk">Ukuran</label><select id="kbUk">${sizes.length ? sizes.map(z => `<option${z === cur.size ? ' selected' : ''}>${esc(z)}</option>`).join('') : '<option value="All size">All size</option>'}<option value="lain">Ukuran lain…</option></select><input id="kbUkLain" placeholder="Tulis ukuran, mis. 42 atau XXL" hidden maxlength="15"></div>
       <div><label for="kbToko">Toko</label><select id="kbToko"><option value="">Toko mana saja</option>${D.stores.map((st, i) => `<option value="${i}"${i === S.store ? ' selected' : ''}>${esc(storeLabel(i))}</option>`).join('')}</select></div></div>
       <input class="kb-trap" id="kbTrap" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button type="submit" class="btn" id="kbBtn" style="width:100%">Kabari saya</button>
+      <button type="submit" class="btn wa" id="kbBtn" style="width:100%">Kabari saya lewat WhatsApp</button>
       <p class="kb-msg" id="kbMsg" aria-live="polite"></p>
       <p class="md-note" style="margin:8px 0 0">Nomor hanya dipakai toko untuk mengabari barang ini.</p></form>`;
     showDlg('kbDlg');
@@ -3975,7 +4028,7 @@
       track('cart', Object.assign({src: 'kabari', z: uk}, storeInfo(S.store), productInfo()));
     }catch(err){
       msg.className = 'kb-msg err'; msg.textContent = err.message || 'Gagal mengirim. Coba lagi.';
-      btn.disabled = false; btn.textContent = 'Kabari saya';
+      btn.disabled = false; btn.textContent = 'Kabari saya lewat WhatsApp';
     }
   });
 
@@ -4054,8 +4107,8 @@
     });
     const row = (t, f) => `<tr><th>${t}</th>${col.map(x => `<td>${f(x)}</td>`).join('')}</tr>`;
     $('cmpBody').innerHTML = `<div class="cmp-wrap"><table class="cmp-tbl">
-      <tr><th></th>${col.map(x => `<td><div class="ci">${imgTag(x.c.im[0], 300, '')}</div><b class="n">${esc(x.p.n)}</b><button type="button" class="op" data-cmpopen="${x.p.idx}" data-k="${esc(x.c.k)}">Lihat</button><button type="button" class="rm" data-cmprm="${x.p.g}">Hapus</button></td>`).join('')}</tr>
-      ${row('Harga', x => `<b>${rp(x.pr.net)}</b>${x.pr.d ? ` <s style="color:var(--ink-soft)">${rp(x.c.p)}</s> <span style="color:var(--orange-deep);font-weight:800">-${x.pr.d}%</span>` : ''}`)}
+      <tr><th></th>${col.map(x => `<td><div class="ci">${imgTag(x.c.im[0], 300, '')}</div><b class="n">${esc(x.p.n)}</b><button type="button" class="op" data-cmpopen="${x.p.idx}" data-k="${esc(x.c.k)}">Lihat detail</button><button type="button" class="rm" data-cmprm="${x.p.g}">Hapus</button></td>`).join('')}</tr>
+      ${row('Harga', x => `<b class="pr">${rp(x.pr.net)}</b>${x.pr.d ? ` <s style="color:var(--ink-soft)">${rp(x.c.p)}</s> <span style="color:var(--orange-deep);font-weight:800">-${x.pr.d}%</span>` : ''}`)}
       ${row('Kategori', x => esc([x.p.gender, x.p.l4 ? titleCase(x.p.l4) : CATL(x.p.cat)].filter(Boolean).join(' · ')))}
       ${row('Warna', x => esc(x.p.colors.map(c => colorInfo(c.k)[0]).join(', ')))}
       ${row('Ukuran tersedia', x => esc(x.sizes || '-'))}
@@ -4063,7 +4116,7 @@
       ${col.some(x => x.I.t && x.I.t.length) ? row('Teknologi', x => esc((x.I.t || []).map(t => t.t).join(', ') || '-')) : ''}
       ${col.some(x => x.I.m) ? row('Material', x => esc(x.I.m || '-')) : ''}
       ${col.some(x => x.I.dm) ? row('Dimensi', x => esc(x.I.dm || '-')) : ''}
-      ${col.some(x => x.I.b) ? row('Berat', x => x.I.b ? esc(x.I.b) + ' kg' : '-') : ''}
+      ${col.some(x => fmtBerat(x.I.b)) ? row('Berat', x => fmtBerat(x.I.b) || '-') : ''}
       ${col.some(x => x.I.w) ? row('Garansi', x => x.I.w ? 'Seumur hidup' : '-') : ''}
     </table></div>`;
     showDlg('cmpDlg');
