@@ -300,6 +300,36 @@
     .pv-m{margin:0 auto;}
     footer .wrap{font-size:11.5px;}
   }
+
+  /* ===== atur tampilan katalog ===== */
+  .ks-sec{border-top:1px solid var(--line);padding:14px 0 4px;}
+  .ks-sec:first-child{border-top:none;padding-top:4px;}
+  .ks-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;}
+  .ks-h b{font-size:14.5px;color:var(--navy-ink);}
+  .ks-h small{color:var(--ink-soft);font-size:12.5px;}
+  .ks-h .ks-act{margin-left:auto;display:flex;gap:6px;}
+  .ks-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 14px;}
+  .ks-it{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;padding:5px 4px;border-radius:8px;cursor:pointer;}
+  .ks-it:hover{background:var(--navy-tint);}
+  .ks-it input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--navy);flex:none;}
+  .ks-it .m{color:var(--ink-soft);}
+  .ks-it small{display:block;color:var(--ink-soft);font-size:11.5px;}
+  .ks-it.off{opacity:.5;}
+  .ks-sabo{display:flex;align-items:center;gap:14px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:#FAFBFD;}
+  .ks-sabo.on{border-color:#BFE3CF;background:#F0FAF4;}
+  .ks-sabo div{flex:1;font-size:13px;color:var(--ink-soft);}
+  .ks-sabo div b{color:var(--navy-ink);}
+  .ks-sabo div > b:first-child{display:block;font-size:14px;}
+  .ks-sw{display:flex;align-items:center;gap:8px;border:none;background:none;font:inherit;font-size:13px;font-weight:800;cursor:pointer;color:var(--ink-soft);}
+  .ks-sw i{width:44px;height:26px;border-radius:999px;background:#C9D1DE;position:relative;transition:background .15s;}
+  .ks-sw i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
+  .ks-sw[aria-checked="true"]{color:#1E8A55;}
+  .ks-sw[aria-checked="true"] i{background:#22A06B;}
+  .ks-sw[aria-checked="true"] i::after{left:21px;}
+  .ks-two{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .ks-note{font-size:12.5px;color:var(--ink-soft);margin:10px 0 0;}
+  .ks-btn{border:1px solid var(--line-strong);background:#fff;color:var(--navy);border-radius:8px;padding:5px 11px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;}
+  @media (max-width:760px){ .ks-two{grid-template-columns:1fr;} .ks-grid{grid-template-columns:1fr;} .ks-sabo{flex-wrap:wrap;} }
 </style>
 </head>
 <body class="locked">
@@ -343,6 +373,7 @@
 
   <div class="tabs" role="tablist">
     <button type="button" class="tab" role="tab" id="tabUpd" aria-selected="true" aria-controls="panelUpdate"><span class="t-d">Update katalog</span><span class="t-m">Katalog</span></button>
+    <button type="button" class="tab" role="tab" id="tabSet" aria-selected="false" aria-controls="panelSet"><span class="t-d">Atur tampilan katalog</span><span class="t-m">Atur</span></button>
     <button type="button" class="tab" role="tab" id="tabBn" aria-selected="false" aria-controls="panelBanner"><span class="t-d">Banner promo</span><span class="t-m">Banner</span></button>
     <button type="button" class="tab" role="tab" id="tabAn" aria-selected="false" aria-controls="panelAnalisa"><span class="t-d">Analisa pengunjung</span><span class="t-m">Analisa</span></button>
   </div>
@@ -513,6 +544,15 @@
   </section>
   </div>
 
+  <div id="panelSet" role="tabpanel" aria-labelledby="tabSet" hidden>
+    <section class="card">
+      <h3>Toko, brand &amp; lokasi stok yang tampil di katalog</h3>
+      <p class="sub">Sama dengan pengaturan di Integrated Hub. Yang berlaku adalah perubahan paling akhir, dari sini maupun dari Hub. Perubahan tersimpan otomatis.</p>
+      <div class="status" id="ksStatus">Memuat pengaturan&hellip;</div>
+      <div id="ksBody"></div>
+    </section>
+  </div>
+
   <div id="panelBanner" role="tabpanel" aria-labelledby="tabBn" hidden>
     <section class="card">
       <h3>Banner di halaman customer</h3>
@@ -599,7 +639,7 @@
   // ===== Nama toko untuk customer. Tambah/ubah di sini bila ada toko baru. =====
   // region dipakai untuk mengelompokkan pilihan toko di halaman customer.
   // Naikkan setiap kali admin.html diperbarui. Dipakai untuk mendeteksi halaman admin lama di cache browser.
-  const ADMIN_VERSION = '2026-12-01a';
+  const ADMIN_VERSION = '2026-12-09a';
   let curTab = 'upd';
 
   // ===================== KUNCI PASSWORD =====================
@@ -1311,6 +1351,7 @@
     $('manualWrap').hidden = on;
     $('ghNudge').hidden = on;
     $('katPub').hidden = !on;
+    try{ if(curTab === 'set' && on && !KS.cfg) ksInit(); }catch(e){}
     $('promoPub').hidden = !on;
     $('masterPub').hidden = !on;
     $('fotoPub').hidden = !on;
@@ -1582,6 +1623,7 @@
   if(GH.token) ghConnect(true);
   if(location.hash === '#analisa') showTab('an');
   else if(location.hash === '#banner') showTab('bn');
+  else if(location.hash === '#atur') showTab('set');
   };
   if(!document.body.classList.contains('locked')) startAdmin();
 
@@ -1591,20 +1633,131 @@
     curTab = t;
     $('tabUpd').setAttribute('aria-selected', t === 'upd');
     $('tabBn').setAttribute('aria-selected', t === 'bn');
+    $('tabSet').setAttribute('aria-selected', t === 'set');
+    $('panelSet').hidden = t !== 'set';
     $('tabAn').setAttribute('aria-selected', t === 'an');
     $('panelUpdate').hidden = t !== 'upd';
     $('panelBanner').hidden = t !== 'bn';
     $('panelAnalisa').hidden = t !== 'an';
-    $('heroH').textContent = t === 'an' ? 'Analisa pengunjung' : t === 'bn' ? 'Banner promo' : 'Perbarui katalog promo';
+    $('heroH').textContent = t === 'an' ? 'Analisa pengunjung' : t === 'bn' ? 'Banner promo' : t === 'set' ? 'Atur tampilan katalog' : 'Perbarui katalog promo';
+    if(t === 'set') $('heroP').innerHTML = 'Pilih toko, brand, zone, bin category, dan stok SA-BO yang ikut tampil di katalog customer.';
     if(t === 'an') $('heroP').innerHTML = 'Berapa customer yang membuka katalog, produk apa yang paling banyak dilihat, dan berapa kali tombol chat WhatsApp toko ditekan. Data dicatat anonim, tanpa nama atau nomor HP customer.';
     if(t === 'bn') $('heroP').innerHTML = 'Upload gambar campaign yang tampil di bagian atas katalog customer. Setiap ada promo baru, cukup tambahkan gambarnya di sini lalu terbitkan.';
     $('heroFlow').hidden = t !== 'upd';
-    try{ history.replaceState(null, '', t === 'upd' ? location.pathname : '#' + (t === 'an' ? 'analisa' : 'banner')); }catch(e){}
-    if(t === 'an') anInit(); else if(t === 'bn') bnInit(); else ghRender();
+    try{ history.replaceState(null, '', t === 'upd' ? location.pathname : '#' + (t === 'an' ? 'analisa' : t === 'set' ? 'atur' : 'banner')); }catch(e){}
+    if(t === 'an') anInit(); else if(t === 'bn') bnInit(); else if(t === 'set') ksInit(); else ghRender();
   }
   $('tabUpd').addEventListener('click', () => showTab('upd'));
   $('tabBn').addEventListener('click', () => showTab('bn'));
+  $('tabSet').addEventListener('click', () => showTab('set'));
   $('tabAn').addEventListener('click', () => showTab('an'));
+
+
+  // ===================== ATUR TAMPILAN KATALOG =====================
+  // Pilihan (toko, brand, zone, bin category, SA-BO) dibaca dari katalog.json (bagian meta, dibuat Integrated Hub).
+  // Pengaturan disimpan ke katalog-cfg.json di repo. Hub memakai pengaturan ini saat menerbitkan katalog berikutnya bila lebih baru
+  // dari pengaturan di Hub; toko & brand yang disembunyikan juga langsung disembunyikan di halaman customer.
+  const KS = {meta: null, cfg: null, gen: '', saveT: null, busy: false};
+  const KS_DEF = {ex: [], noBz: false, exBr: [], loc: ['wh', 'sa'], z: ['W', 'S', 'P'], c: ['s', 'n'], sabo: false};
+  async function ksInit(){
+    const st = $('ksStatus');
+    if(!ghReady()){
+      setStatus(st, 'warn', 'Hubungkan GitHub dulu (tab <b>Update katalog</b>, bagian <b>Hubungkan GitHub</b> paling atas) supaya pengaturan bisa disimpan ke repo. Pakai token GitHub yang sama dengan untuk banner.');
+      $('ksBody').innerHTML = '';
+      return;
+    }
+    setStatus(st, '', 'Memuat pengaturan&hellip;');
+    try{
+      const k = await (await fetch('katalog.json?t=' + Date.now(), {cache: 'no-store'})).json();
+      KS.meta = k.meta || null; KS.gen = k.generated || '';
+      let R = null;
+      try{
+        const r = await fetch(`${GH_API}/repos/${GH.owner}/${GH.repo}/contents/katalog-cfg.json?ref=${encodeURIComponent(GH.branch)}&t=${Date.now()}`,
+          {headers: {'Authorization': 'Bearer ' + GH.token, 'Accept': 'application/vnd.github.raw+json'}, cache: 'no-store'});
+        if(r.ok) R = await r.json();
+      }catch(e){}
+      if(!KS.meta){
+        setStatus(st, 'warn', 'Daftar pilihan belum tersedia. Terbitkan katalog sekali dari Integrated Hub versi terbaru (Kelola data &rarr; <b>Terbitkan katalog sekarang</b>), lalu buka tab ini lagi.');
+        $('ksBody').innerHTML = '';
+        return;
+      }
+      const base = R && R.at && R.at > KS.gen ? R : Object.assign({}, KS.meta.cfg || {});
+      KS.cfg = Object.assign({}, KS_DEF, base);
+      ['ex', 'exBr', 'loc', 'z', 'c'].forEach(x => { KS.cfg[x] = Array.isArray(KS.cfg[x]) ? KS.cfg[x].slice() : KS_DEF[x].slice(); });
+      const src = R && R.at && R.at > KS.gen ? `admin katalog, ${fmtWhen(R.at)}` : `Integrated Hub (katalog terbit ${fmtWhen(KS.gen)})`;
+      setStatus(st, 'ok', `Pengaturan yang berlaku sekarang: <b>${esc(src)}</b>.`);
+      ksPaint();
+    }catch(e){
+      setStatus(st, 'err', 'Pengaturan belum bisa dimuat: ' + esc(e.message || String(e)));
+    }
+  }
+  function fmtWhen(iso){ const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('id-ID', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}); }
+  const fmtQ = n => Number(n || 0).toLocaleString('id-ID');
+  function ksPaint(){
+    const M = KS.meta, C = KS.cfg;
+    const box = (attr, val, label, meta, on, sub, off) => `<label class="ks-it${off ? ' off' : ''}"><input type="checkbox" ${attr}="${esc(val)}" ${on ? 'checked' : ''} ${off ? 'disabled' : ''}><span><b>${esc(label)}</b> <span class="m">${meta}</span>${sub ? `<small>${esc(sub)}</small>` : ''}</span></label>`;
+    const stores = (M.stores || []).slice();
+    const shownN = stores.filter(([c, , , bz]) => !(C.noBz && bz) && !C.ex.includes(String(c))).length;
+    const brOn = (M.brands || []).filter(([b]) => !C.exBr.includes(b)).length;
+    let html = `<div class="ks-sec"><div class="ks-h"><b>Toko yang ditampilkan</b><small>${shownN} dari ${stores.length} toko tampil</small></div>
+      <label class="ks-it" style="margin-bottom:6px"><input type="checkbox" data-ksnobz="1" ${C.noBz ? 'checked' : ''}><span><b>Sembunyikan semua bazaar</b> <span class="m">(termasuk bazaar baru)</span></span></label>
+      <div class="ks-grid">${stores.map(([c, n, city, bz, wa]) => box('data-ksst', c, n, `${esc(c)}${city ? ' · ' + esc(city) : ''}${wa ? '' : ' · tanpa WA'}`, !C.ex.includes(String(c)) && !(C.noBz && bz), '', C.noBz && bz)).join('')}</div></div>`;
+    html += `<div class="ks-sec"><div class="ks-sabo ${C.sabo ? 'on' : ''}"><div><b>Stok di bin SA-BO-01-00</b>${M.hasBk ? fmtQ(M.sabo) + ' pcs · ' : ''}bin booking yang sering dipakai menyimpan barang best seller. Sekarang <b>${C.sabo ? 'ditampilkan' : 'disembunyikan'}</b> di katalog.</div>
+      <button type="button" class="ks-sw" data-kssabo="1" role="switch" aria-checked="${C.sabo}"><i></i><span>${C.sabo ? 'Ditampilkan' : 'Disembunyikan'}</span></button></div></div>`;
+    html += `<div class="ks-sec"><div class="ks-two">`;
+    if(M.hasBk){
+      html += `<div><div class="ks-h"><b>Zone (lokasi bin)</b></div>${(M.zones || []).map(([k, l, q, d]) => box('data-ksz', k, l, fmtQ(q) + ' pcs', C.z.includes(k), d)).join('')}
+        <div class="ks-h" style="margin-top:12px"><b>Bin Category</b></div>${(M.cats || []).map(([k, l, q]) => box('data-ksc', k, l, fmtQ(q) + ' pcs', C.c.includes(k))).join('')}</div>`;
+    }else{
+      html += `<div><div class="ks-h"><b>Lokasi stok yang dihitung</b></div>${(M.locs || []).map(([k, l, q, d]) => box('data-ksloc', k, l, fmtQ(q) + ' pcs', C.loc.includes(k), d)).join('')}
+        <p class="ks-note">Ceklis Zone &amp; Bin Category muncul setelah Export by Bin versi baru diupload di Hub.</p></div>`;
+    }
+    html += `<div><div class="ks-h"><b>Brand</b><small>${brOn} dari ${(M.brands || []).length} brand</small><span class="ks-act"><button type="button" class="ks-btn" data-ksbrall="1">Semua</button><button type="button" class="ks-btn" data-ksbrall="0">Kosongkan</button></span></div>
+      ${(M.brands || []).map(([b, q]) => box('data-ksbr', b, b === '-' ? 'Tanpa info brand' : b, fmtQ(q) + ' pcs', !C.exBr.includes(b))).join('')}</div></div></div>`;
+    html += `<p class="ks-note"><b>Toko &amp; brand</b> berlaku langsung di halaman customer (1&ndash;2 menit setelah tersimpan). <b>Zone, bin category, lokasi stok &amp; SA-BO</b> berlaku saat katalog terbit berikutnya dari Integrated Hub: otomatis saat data diupload, atau klik <b>Terbitkan katalog sekarang</b> di Hub. Angka = Available Qty saat katalog terakhir terbit.</p>
+      <div class="status" id="ksSave" hidden style="margin-top:10px"></div>`;
+    $('ksBody').innerHTML = html;
+  }
+  function ksQueue(){
+    ksPaint();
+    const el = $('ksSave'); setStatus(el, '', 'Menyimpan&hellip;');
+    clearTimeout(KS.saveT);
+    KS.saveT = setTimeout(ksSave, 700);
+  }
+  async function ksSave(){
+    if(KS.busy){ KS.saveT = setTimeout(ksSave, 600); return; }
+    KS.busy = true;
+    const el = $('ksSave');
+    try{
+      const out = Object.assign({}, KS.cfg, {at: new Date().toISOString(), by: 'admin katalog'}); delete out.from;
+      await ghPut('katalog-cfg.json', out, 'Atur tampilan katalog dari admin');
+      KS.cfg.at = out.at;
+      setStatus(el, 'ok', 'Tersimpan. Toko &amp; brand berubah di halaman customer dalam 1&ndash;2 menit. Zone, bin category &amp; SA-BO berlaku saat katalog terbit berikutnya dari Hub.');
+      setStatus($('ksStatus'), 'ok', `Pengaturan yang berlaku sekarang: <b>admin katalog, ${esc(fmtWhen(out.at))}</b>.`);
+    }catch(e){
+      setStatus(el, 'err', 'Gagal menyimpan: ' + ghErrText(e));
+    }finally{ KS.busy = false; }
+  }
+  $('ksBody').addEventListener('change', e => {
+    const t = e.target, C = KS.cfg; if(!C || !t.dataset) return;
+    const tog = (arr, v, on) => { const i = arr.indexOf(v); if(on && i < 0) arr.push(v); if(!on && i >= 0) arr.splice(i, 1); };
+    if(t.dataset.ksnobz){ C.noBz = t.checked; }
+    else if(t.dataset.ksst){ tog(C.ex, t.dataset.ksst, !t.checked); }
+    else if(t.dataset.ksbr){ tog(C.exBr, t.dataset.ksbr, !t.checked); }
+    else if(t.dataset.ksz || t.dataset.ksc || t.dataset.ksloc){
+      const key = t.dataset.ksz ? 'z' : t.dataset.ksc ? 'c' : 'loc', v = t.dataset.ksz || t.dataset.ksc || t.dataset.ksloc;
+      tog(C[key], v, t.checked);
+      if(!C[key].length){ C[key].push(v); t.checked = true; alert('Minimal satu dicentang.'); return; }
+    }else return;
+    ksQueue();
+  });
+  $('ksBody').addEventListener('click', e => {
+    const C = KS.cfg; if(!C) return;
+    const sw = e.target.closest('[data-kssabo]');
+    if(sw){ C.sabo = !C.sabo; ksQueue(); return; }
+    const all = e.target.closest('[data-ksbrall]');
+    if(all){ C.exBr = all.dataset.ksbrall === '1' ? [] : (KS.meta.brands || []).map(x => x[0]); ksQueue(); }
+  });
 
   // ===================== BANNER =====================
   const BN = {items: [], pending: new Map(), removed: [], cats: [], draft: {d: null, m: null}, loaded: false};
