@@ -1,0 +1,260 @@
+#!/usr/bin/env python3
+"""
+Robot katalog (dijalankan GitHub Actions, lihat .github/workflows/info-produk.yml).
+
+1. Info resmi produk dari eigeradventure.com (deskripsi, fitur, teknologi, material, dimensi,
+   perawatan, garansi, panduan ukuran) -> info/<generic>.json + info/index.json.
+   Diambil bertahap & sopan (beberapa ratus artikel per putaran), artikel yang sudah ada tidak diambil ulang.
+2. Tanggal pertama artikel muncul di katalog -> info/pertama.json (untuk "Baru di toko").
+3. Halaman pratinjau per produk p/<generic>/index.html (judul, harga & foto saat link dibagikan di WhatsApp)
+   + sitemap.xml. Halaman ini langsung membuka produknya di katalog.
+Tidak memakai pustaka tambahan (hanya Python standar).
+"""
+import json, os, re, sys, time, html, shutil, datetime, urllib.request, urllib.parse
+from concurrent.futures import ThreadPoolExecutor
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.chdir(ROOT)
+REPO = os.environ.get('GITHUB_REPOSITORY', 'ecatalogue-store/product')
+OWNER, NAME = REPO.split('/')
+SITE = f'https://{OWNER}.github.io/{NAME}/' if NAME.lower() != f'{OWNER}.github.io'.lower() else f'https://{OWNER}.github.io/'
+WEB = os.environ.get('EIGER_WEB', 'https://www.eigeradventure.com')
+UA = {'User-Agent': 'Mozilla/5.0 (katalog toko; robot info produk)', 'Accept': 'application/json,text/html'}
+MAKS_ARTIKEL = int(os.environ.get('MAKS_ARTIKEL', '300'))   # artikel baru dicari per putaran
+BATAS_DETIK = int(os.environ.get('BATAS_DETIK', '1500'))     # batas waktu pencarian satu putaran
+ULANG_HARI = 14                                              # artikel yang belum ketemu dicoba lagi setelah 14 hari
+SEJALAN = 4                                                  # permintaan bersamaan (dibuat kecil supaya sopan)
+WIB = datetime.timezone(datetime.timedelta(hours=7))
+HARI_INI = datetime.datetime.now(WIB).strftime('%Y-%m-%d')
+MULAI = time.time()
+
+def baca(path, bawaan):
+    try:
+        with open(path, encoding='utf-8') as f: return json.load(f)
+    except Exception: return bawaan
+
+def tulis(path, obj, rapi=False):
+    os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
+    teks = json.dumps(obj, ensure_ascii=False, separators=(',', ':') if not rapi else None, indent=1 if rapi else None)
+    lama = None
+    if os.path.exists(path):
+        with open(path, encoding='utf-8') as f: lama = f.read()
+    if lama != teks:
+        with open(path, 'w', encoding='utf-8') as f: f.write(teks)
+
+def ambil(url, json_=True, coba=2):
+    for i in range(coba):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=25) as r:
+                t = r.read().decode('utf-8', 'replace')
+                return (r.status, json.loads(t) if json_ else t)
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 429): return (e.code, None)
+            if e.code == 404: return (404, None)
+        except Exception:
+            pass
+        time.sleep(1.5 * (i + 1))
+    return (0, None)
+
+# ---------- nama artikel toko -> kata pencarian di eigeradventure ----------
+def nama_eiger(n):
+    s = ' ' + re.sub(r'[^A-Z0-9.]+', ' ', str(n or '').upper()) + ' '
+    for a, b in [(' JR ', ' JUNIOR '), (' WS ', ' WOMEN '), (' MENS ', ' MEN '), (' MS ', ' MEN '), (' JKT ', ' JACKET '), (' TEES ', ' TEE '), (' T SHIRT ', ' TEE ')]:
+        s = s.replace(a, b)
+    return re.sub(r'\s+', ' ', s).strip()
+def nama_inti(n): return re.sub(r' \d+\.\d+$', '', nama_eiger(n)).strip()
+def kata_cari(n):
+    n = re.sub(r'\s+', ' ', re.sub(r'["\']', ' ', str(n or ''))).strip()
+    inti = nama_inti(n)
+    pendek = ' '.join([w for w in inti.split(' ') if len(w) > 1 and w not in ('JUNIOR', 'WOMEN', 'MEN', 'EIGER')][:3])
+    w = [x for x in re.sub(r'^(EIGER|WS)\s+', '', n, flags=re.I).split(' ') if len(x) > 1]
+    dua = ' '.join(w[:2])
+    out = []
+    for q in [n, nama_eiger(n), inti, pendek, dua]:
+        if q and len(q) > 2 and q not in out: out.append(q)
+    return out[:5]
+
+def teks_bersih(h):
+    s = str(h or '')
+    s = re.sub(r'<\s*(br|/p|/li|/div|/h\d)\s*/?>', '\n', s, flags=re.I)
+    s = re.sub(r'<li[^>]*>', '\n• ', s, flags=re.I)
+    s = re.sub(r'<[^>]+>', '', s)
+    s = html.unescape(s)
+    baris = [re.sub(r'[ \t]+', ' ', b).strip() for b in s.split('\n')]
+    return '\n'.join([b for b in baris if b])[:3000]
+
+BID = None
+def build_id(baru=False):
+    global BID
+    if BID and not baru: return BID
+    st, t = ambil(WEB + '/', json_=False)
+    m = re.search(r'"buildId":"([^"]+)"', t or '')
+    if not m: raise RuntimeError('buildId eigeradventure tidak ditemukan (status %s)' % st)
+    BID = m.group(1)
+    return BID
+
+def data_list(j):
+    out = []
+    for q in (((j or {}).get('pageProps') or {}).get('dehydratedState') or {}).get('queries') or []:
+        d = (q.get('state') or {}).get('data') or {}
+        if isinstance(d.get('data'), list): out += [x.get('attributes') or {} for x in d['data']]
+    return out
+
+def cari(q):
+    url = f'{WEB}/_next/data/{build_id()}/id/products.json?search=' + urllib.parse.quote(q)
+    st, j = ambil(url)
+    if st == 404:
+        url = f'{WEB}/_next/data/{build_id(True)}/id/products.json?search=' + urllib.parse.quote(q)
+        st, j = ambil(url)
+    return st, data_list(j) if j else []
+
+def detail(slug):
+    url = f'{WEB}/_next/data/{build_id()}/id/d/' + urllib.parse.quote(slug) + '.json'
+    st, t = ambil(url, json_=False)
+    if st == 404:
+        url = f'{WEB}/_next/data/{build_id(True)}/id/d/' + urllib.parse.quote(slug) + '.json'
+        st, t = ambil(url, json_=False)
+    if not t: return st, None, ''
+    sg = re.search(r'"sizeGuide"\s*:\s*"(https://d1yutv2xslo29o\.cloudfront\.net/[^"?]+\.(?:jpe?g|png|webp))"', t, re.I)
+    a = None
+    try:
+        for q in ((json.loads(t).get('pageProps') or {}).get('dehydratedState') or {}).get('queries') or []:
+            d = ((q.get('state') or {}).get('data') or {}).get('data')
+            if isinstance(d, dict) and d.get('attributes'):
+                x = d['attributes']
+                if x.get('description') or x.get('features') or x.get('material'): a = x; break
+    except Exception: a = None
+    sgu = sg.group(1) if sg else ''
+    if not sgu and a and re.match(r'^https://d1yutv2xslo29o\.cloudfront\.net/\S+\.(jpe?g|png|webp)$', str(a.get('sizeGuide') or ''), re.I): sgu = a['sizeGuide']
+    return st, a, sgu
+
+def info_dari(a, sg, slug):
+    tek = []
+    for t in (a.get('technology') or [])[:8]:
+        if not t or not t.get('title'): continue
+        ic = str(t.get('iconUrl') or '')
+        tek.append({'t': str(t['title'])[:60], 'd': teks_bersih(t.get('description'))[:300], 'i': ic if ic.startswith('https://d1yutv2xslo29o.cloudfront.net/') else ''})
+    o = {'d': teks_bersih(a.get('description') or a.get('shortDescription')), 'f': teks_bersih(a.get('features')), 'm': teks_bersih(a.get('material')),
+         'dm': teks_bersih(a.get('dimension')), 'b': re.sub(r'[^\d.]', '', str(a.get('weight') or ''))[:8], 'p': teks_bersih(a.get('careInstruction')),
+         't': tek, 'w': 1 if a.get('isLifetimeWarranty') else 0, 'a': ((a.get('activity') or {}).get('name') or '') if isinstance(a.get('activity'), dict) else '',
+         'y': ((a.get('type') or {}).get('name') or '') if isinstance(a.get('type'), dict) else '', 'sg': sg, 'u': WEB + '/d/' + slug}
+    return {k: v for k, v in o.items() if v not in ('', [], 0, None)}
+
+def cari_artikel(item):
+    """Cari 1 artikel di eigeradventure: cocok bila kode generic sama dengan skuProduct."""
+    g, n = item['g'], item['n']
+    blokir = 0
+    for q in kata_cari(n):
+        if time.time() - MULAI > BATAS_DETIK: break
+        st, produk = cari(q)
+        if st in (403, 429): blokir += 1; break
+        p = next((x for x in produk if str(x.get('skuProduct') or '')[:9] == g and x.get('slug')), None)
+        if p:
+            st2, a, sg = detail(p['slug'])
+            if st2 in (403, 429): return g, None, True
+            if a: return g, info_dari(a, sg, p['slug']), False
+            return g, {'sg': sg, 'u': WEB + '/d/' + p['slug']} if sg else None, False
+        time.sleep(0.4)
+    return g, None, blokir > 0
+
+def utama():
+    K = baca('katalog.json', None)
+    if not K or not K.get('items'): print('katalog.json belum ada'); return
+    items = K['items']
+    gens = [it['g'] for it in items]
+    os.makedirs('info', exist_ok=True)
+
+    # ---- 1. tanggal pertama muncul (Baru di toko) ----
+    pertama = baca('info/pertama.json', None)
+    if pertama is None:
+        pertama = {g: '' for g in gens}          # putaran pertama = stok awal, tidak dianggap baru
+    for g in gens:
+        if g not in pertama: pertama[g] = HARI_INI
+    tulis('info/pertama.json', pertama)
+
+    # ---- 2. info resmi eigeradventure ----
+    status = baca('info/status.json', {})
+    batas = (datetime.datetime.now(WIB) - datetime.timedelta(days=ULANG_HARI)).strftime('%Y-%m-%d')
+    antre = [it for it in items if it['g'] not in status or (status[it['g']][0] == 'no' and status[it['g']][1] < batas)]
+    antre = antre[:MAKS_ARTIKEL]
+    ketemu = blok = 0
+    if antre:
+        try:
+            build_id()
+            with ThreadPoolExecutor(SEJALAN) as ex:
+                for g, info, blokir in ex.map(cari_artikel, antre):
+                    if blokir: blok += 1; continue
+                    if info:
+                        tulis(f'info/{g}.json', info); status[g] = ['ok', HARI_INI]; ketemu += 1
+                    else:
+                        status[g] = ['no', HARI_INI]
+                    if blok >= SEJALAN * 3: break
+        except Exception as e:
+            print('Pencarian info dihentikan:', e)
+    tulis('info/status.json', status)
+    idx = {}
+    for g in gens:
+        if status.get(g, [''])[0] == 'ok' and os.path.exists(f'info/{g}.json'):
+            sg = baca(f'info/{g}.json', {}).get('sg', '')
+            idx[g] = sg
+    tulis('info/index.json', idx)
+    print(f'Info produk: {len(antre)} dicek, {ketemu} ketemu, {blok} ditolak situs; total punya info: {len(idx)} dari {len(gens)}')
+
+    # ---- 3. halaman pratinjau per produk + sitemap ----
+    bases = K.get('bases') or ['https://id-live.slatic.net/p/']
+    def foto(code):
+        m = re.match(r'^(?:(\d+):)?([0-9a-f]{32})$', str(code or ''))
+        if m:
+            b = bases[int(m.group(1) or 0)] if int(m.group(1) or 0) < len(bases) else None
+            return (b + m.group(2) + '.jpg') if b else ''
+        return code if str(code).startswith('https://') else ''
+    rp = lambda n: 'Rp' + f'{int(round(n)):,}'.replace(',', '.')
+    os.makedirs('p', exist_ok=True)
+    ada = set()
+    for it in items:
+        g = it['g']; cols = it.get('c') or []
+        if not cols: continue
+        c = next((x for x in cols if x.get('im')), cols[0])
+        net = min(round(x['p'] * (100 - (x.get('d') or 0)) / 100) for x in cols)
+        dmax = max((x.get('d') or 0) for x in cols)
+        nama = re.sub(r'\s+', ' ', str(it.get('n') or g)).strip().title()
+        judul = f'{nama} · {rp(net)}' + (f' (diskon {dmax}%)' if dmax else '')
+        ket = 'Cek warna, ukuran & stok di toko terdekat area Jogja, Solo Raya & Kedu. Tanya langsung lewat WhatsApp.'
+        img = foto((c.get('im') or [''])[0])
+        url = f'{SITE}p/{g}/'
+        tujuan = f'{SITE}#p={g}-{c["k"]}'
+        e = html.escape
+        hal = f'''<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(judul)} | Katalog Produk</title>
+<meta name="description" content="{e(ket)}">
+<link rel="canonical" href="{e(url)}">
+<meta property="og:type" content="product"><meta property="og:site_name" content="Katalog Produk">
+<meta property="og:locale" content="id_ID"><meta property="og:url" content="{e(url)}">
+<meta property="og:title" content="{e(judul)}"><meta property="og:description" content="{e(ket)}">
+{f'<meta property="og:image" content="{e(img)}"><meta property="og:image:width" content="800"><meta property="og:image:height" content="800">' if img else ''}
+<meta name="twitter:card" content="summary_large_image">
+<script>(function(){{var k=(location.hash||"").slice(1);location.replace({json.dumps(SITE)}+"#p={g}-"+(/^[A-Z0-9]+$/.test(k)?k:{json.dumps(c["k"])}));}})();</script>
+<style>body{{font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:90vh;color:#0B1B4A}}a{{color:#0F3192}}</style>
+</head><body><p>Membuka produk&hellip; <a href="{e(tujuan)}">Klik di sini bila tidak terbuka</a></p></body></html>
+'''
+        p = f'p/{g}/index.html'
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        lama = open(p, encoding='utf-8').read() if os.path.exists(p) else None
+        if lama != hal:
+            with open(p, 'w', encoding='utf-8') as f: f.write(hal)
+        ada.add(g)
+    for d in os.listdir('p'):
+        if d not in ada and os.path.isdir(os.path.join('p', d)): shutil.rmtree(os.path.join('p', d))
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', f'<url><loc>{SITE}</loc></url>']
+    sm += [f'<url><loc>{SITE}p/{g}/</loc></url>' for g in sorted(ada)]
+    sm.append('</urlset>')
+    teks = '\n'.join(sm) + '\n'
+    if not os.path.exists('sitemap.xml') or open('sitemap.xml', encoding='utf-8').read() != teks:
+        with open('sitemap.xml', 'w', encoding='utf-8') as f: f.write(teks)
+    print(f'Halaman pratinjau: {len(ada)} produk')
+
+if __name__ == '__main__':
+    utama()
