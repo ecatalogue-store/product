@@ -984,6 +984,25 @@
   .pa-all li span{min-width:42px;font-size:12.5px;font-weight:700;color:var(--ink-soft);}
   .pa-all li b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;letter-spacing:.05em;color:var(--navy-ink);}
   .pa-all li .pa-cp{padding:3px 8px;font-size:11.5px;}
+
+  /* ===== highlight brand Outlive ===== */
+  .brandhl{margin:0 0 26px;border-radius:var(--r-md);overflow:hidden;background:radial-gradient(120% 140% at 100% 0%,#3A4A2A 0%,rgba(58,74,42,0) 55%),linear-gradient(135deg,#14171B,#262B22);box-shadow:var(--shadow-lg);display:grid;grid-template-columns:minmax(260px,1fr) 2fr;}
+  .brandhl[hidden]{display:none;}
+  .bh-main{border:none;background:none;color:#fff;text-align:left;cursor:pointer;font:inherit;padding:24px 24px;}
+  .bh-main:focus-visible{outline:3px solid var(--orange);outline-offset:-3px;}
+  .bh-tx small{display:block;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#C9D88A;}
+  .bh-tx b{display:block;font-size:34px;font-weight:800;letter-spacing:.06em;margin:4px 0 6px;}
+  .bh-tx span{display:block;font-size:13.5px;opacity:.85;line-height:1.45;max-width:30ch;}
+  .bh-tx i{display:inline-block;margin-top:14px;font-style:normal;font-size:13px;font-weight:800;background:#C9D88A;color:#14171B;border-radius:999px;padding:7px 14px;}
+  .bh-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:16px 16px 16px 0;}
+  .bh-row .mini{box-shadow:none;}
+  @media (max-width:760px){
+    .brandhl{grid-template-columns:1fr;margin-bottom:22px;}
+    .bh-main{padding:20px 18px 10px;}
+    .bh-tx b{font-size:28px;}
+    .bh-row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:142px;overflow-x:auto;padding:8px 16px 16px;scrollbar-width:none;}
+    .bh-row::-webkit-scrollbar{display:none;}
+  }
 </style>
 </head>
 <body>
@@ -1084,8 +1103,9 @@
       <button type="button" class="scan-btn" data-scan aria-label="Scan barcode artikel di hangtag"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13 8v8M16.5 8v8"/></svg><span>Scan</span></button>
       <button type="submit" class="btn">Cari</button>
     </form>
-    <div class="qchips" id="qchips"><span>Sering dicari:</span><button type="button" data-qc="carrier">Carrier</button><button type="button" data-qc="jaket">Jaket</button><button type="button" data-qc="sepatu gunung">Sepatu gunung</button><button type="button" data-qc="sandal">Sandal</button><button type="button" data-qc="tas laptop">Tas laptop</button><button type="button" data-qc="tas selempang">Tas selempang</button><button type="button" data-qc="topi">Topi</button><button type="button" data-qc="tenda">Tenda</button></div>
+    <div class="qchips" id="qchips"><span>Sering dicari:</span><button type="button" data-qc="carrier">Carrier</button><button type="button" data-qc="jaket">Jaket</button><button type="button" data-qc="sepatu gunung">Sepatu gunung</button><button type="button" data-qc="sandal">Sandal</button><button type="button" data-qc="tas laptop">Tas laptop</button><button type="button" data-qc="tas selempang">Tas selempang</button><button type="button" data-qc="topi">Topi</button><button type="button" data-qc="tenda">Tenda</button><button type="button" data-qc="outlive" id="qcOutlive" hidden>Outlive</button></div>
     <div class="feat" id="feat"></div>
+    <div class="brandhl" id="brandHl" hidden></div>
     <div class="mapcard" id="mapCard">
       <div class="mc-map" id="miniMap" aria-hidden="true"></div>
       <div class="mc-tx">
@@ -1326,6 +1346,7 @@
     {k: 'traveling', t: 'Traveling', s: 'Tas travel, duffle & pouch', pref: /^duffle$|^luggage$/, f: it => ['DUFFLE','LUGGAGE','TRAVEL ACCESSORIES'].includes(it.l4) || /travel|cabin|duffle|passport/i.test((it.pt || '') + ' ' + it.n)},
     {k: 'harian', t: 'Harian & Kerja', s: 'Tas laptop, kemeja & sneakers', pref: /^backpack$|^shirt$/, f: it => it.l2 === 'LIFESTYLE' || it.l2 === 'TACTICAL' || /laptop/i.test(it.pt || '')},
     {k: 'olahraga', t: 'Olahraga', s: 'Kaos, celana & tas training', pref: /^top$|^pants$/, f: it => it.l2 === 'ACTIVE' || it.l4 === 'CYCLING BAG' || /sport bra|running|cycling/i.test(it.pt || '')},
+    {k: 'outlive', t: 'Outlive', s: 'Koleksi brand Outlive', brand: true, pref: /^backpack$|^jacket$/, f: it => /OUTLIVE/i.test(it.b || '')},
     {k: 'women-series', t: 'Women Series', s: 'Koleksi khusus wanita', series: true, pref: /^backpack$|^jacket$/, f: it => it.gd === 'Female' || /\bWS\b|WOMEN|LADIES|\bWMN\b/i.test(it.n) || it.l4 === 'HIJAB'},
     {k: 'junior-series', t: 'Junior Series', s: 'Koleksi anak & remaja', series: true, pref: /^backpack$|^jacket$/, f: it => /^(Kids Unisex|Boys|Girls)$/.test(it.gd || '') || /^JR\b|\bJR\b|\bKIDS?\b|JUNIOR/i.test(it.n)}
   ];
@@ -1636,7 +1657,7 @@
   function prepare(){
     BASES = Array.isArray(D.bases) && D.bases.length ? D.bases : BASES;
     P = D.items.map((it, idx) => {
-      const p = {idx, g: it.g, n: it.n, brand: it.b || '', l3: it.l3, cat: catOf(it), l4: String(it.l4 || '').trim().toUpperCase(), line: LINE[it.l2] || '', gender: GENDER[it.gd] || 'Unisex', pt: it.pt, colors: it.c};
+      const p = {idx, g: it.g, n: it.n, brand: /^(EIGER|-)?$/i.test(String(it.b || '').trim()) ? '' : titleCase(it.b), brandU: String(it.b || '').toUpperCase(), l3: it.l3, cat: catOf(it), l4: String(it.l4 || '').trim().toUpperCase(), line: LINE[it.l2] || '', gender: GENDER[it.gd] || 'Unisex', pt: it.pt, colors: it.c};
       const en = (it.n + ' ' + (it.pt || '') + ' ' + (it.l4 || '')).toLowerCase();
       const syn = SYN.filter(([re]) => re.test(en)).map(([, w]) => w).join(' ');
       p.grp = new Set(GRP.filter(g => g.f(Object.assign({}, it, {l4: p.l4}))).map(g => g.k));
@@ -2436,7 +2457,7 @@
     $('tiles').style.setProperty('--n', n);
     // kegiatan
     const used2 = new Set();
-    $('acts').innerHTML = GRP.filter(g => !g.series).map(g => {
+    $('acts').innerHTML = GRP.filter(g => !g.series && !g.brand).map(g => {
       const list = av.filter(p => p.grp.has(g.k));
       if(list.length < 3) return '';
       return `<button type="button" class="act" data-go="grp" data-grp="${g.k}"><span class="ai">${imgTag(pickPhoto(list, g.pref, used2), 240, '')}</span><span class="at"><b>${esc(g.t)}</b><small>${esc(g.s)}</small></span></button>`;
@@ -2448,6 +2469,16 @@
       return `<button type="button" class="ser ${g.k.split('-')[0]}" data-go="grp" data-grp="${g.k}"><span class="st"><small>Series</small><b>${esc(g.t.replace(/ Series$/, ''))}</b><span>${esc(g.s)}</span><br><i>Lihat koleksi &rarr;</i></span><span class="si">${imgTag(pickPhoto(list, g.pref, used2), 200, '')}</span></button>`;
     }).join('');
     $('series').hidden = !$('series').children.length;
+    // highlight brand Outlive
+    const ol = av.filter(p => p.grp.has('outlive'));
+    $('qcOutlive').hidden = !ol.length;
+    $('brandHl').hidden = !ol.length;
+    if(ol.length){
+      const pick = []; const seenG = new Set();
+      ol.slice().sort((a, b) => (view(b).maxD - view(a).maxD) || 0).forEach(p => { if(pick.length < 4 && !seenG.has(p.g)){ const v = view(p); const c = v && (v.cols.find(x => x.im.length)); if(c){ pick.push([p, c]); seenG.add(p.g); } } });
+      $('brandHl').innerHTML = `<button type="button" class="bh-main" data-go="grp" data-grp="outlive"><span class="bh-tx"><small>Brand pilihan</small><b>OUTLIVE</b><span>Koleksi Outlive yang ada di toko kami. Cek stok &amp; promonya di sini.</span><i>Lihat koleksi Outlive &rarr;</i></span></button>
+        ${pick.length ? `<div class="bh-row">${pick.map(([p, c]) => miniHtml(p, c.k)).join('')}</div>` : ''}`;
+    }
     $('series').style.gridTemplateColumns = $('series').children.length < 2 ? '1fr' : '';
     renderRails();
   }
@@ -2955,7 +2986,7 @@
       const m = /^diskon-(\d+)$/.exec(t); if(m){ r.disc = Number(m[1]); r.browse = true; continue; }
       if(t === 'semua'){ r.browse = true; continue; }
       if(t === 'kegiatan' && seg[i + 1] && GRP_BY[seg[i + 1]]){ r.grp = seg[i + 1]; r.browse = true; i++; continue; }
-      if(GRP_BY[t] && GRP_BY[t].series){ r.grp = t; r.browse = true; continue; }
+      if(GRP_BY[t] && (GRP_BY[t].series || GRP_BY[t].brand)){ r.grp = t; r.browse = true; continue; }
       const cat = cats.find(c => (c === 'OTHER' ? 'lainnya' : slugify(c)) === t);
       if(cat && !r.cat){ r.cat = cat; r.browse = true; continue; }
       if(r.cat){
@@ -2977,7 +3008,7 @@
     const parts = [];
     if(S.store >= 0 && STORE_SLUG[S.store]) parts.push('toko', STORE_SLUG[S.store]);
     if(S.browse){
-      if(S.grp) GRP_BY[S.grp].series ? parts.push(S.grp) : parts.push('kegiatan', S.grp);
+      if(S.grp) (GRP_BY[S.grp].series || GRP_BY[S.grp].brand) ? parts.push(S.grp) : parts.push('kegiatan', S.grp);
       if(S.disc === -1) parts.push('promo'); else if(S.disc === -2) parts.push('koleksi-utama'); else if(S.disc > 0) parts.push('diskon-' + S.disc);
       if(S.cat !== 'ALL') parts.push(S.cat === 'OTHER' ? 'lainnya' : slugify(S.cat));
       if(S.sub) parts.push(slugify(S.sub));
@@ -3407,6 +3438,25 @@
     if(p) openProduct(p.idx, m[2], false);
   }
 
+  // pengaturan katalog dari admin (katalog-cfg.json): bila lebih baru dari katalog.json, toko & brand yang disembunyikan langsung tidak tampil
+  async function applyAdminCfg(){
+    let C = null;
+    try{ const r = await fetch(ROOT + 'katalog-cfg.json?t=' + Math.floor(Date.now() / 60000), {cache: 'no-cache'}); if(r.ok) C = await r.json(); }catch(e){}
+    if(!C || !C.at || !(C.at > (D.generated || ''))) return;
+    const exS = new Set((C.ex || []).map(String)), exB = new Set((C.exBr || []).map(x => String(x).toUpperCase()));
+    const keep = D.stores.map((s, i) => !(exS.has(String(s.code)) || (C.noBz && s.region === 'Bazaar')));
+    if(keep.every(Boolean) && !exB.size) return;
+    const map = new Map(); const stores = [];
+    D.stores.forEach((s, i) => { if(keep[i]){ map.set(i, stores.length); stores.push(s); } });
+    const items = [];
+    D.items.forEach(it => {
+      const b = String(it.b || '-').toUpperCase();
+      if(exB.has(b)) return;
+      const cols = it.c.map(c => Object.assign({}, c, {st: c.st.filter(r => map.has(r[0])).map(r => [map.get(r[0])].concat(r.slice(1)))})).filter(c => c.st.length);
+      if(cols.length) items.push(Object.assign({}, it, {c: cols}));
+    });
+    D.stores = stores; D.items = items;
+  }
   // ---------- load ----------
   async function load(){
     $('grid').innerHTML = Array.from({length: 8}, () => '<div class="skel"></div>').join('');
@@ -3421,6 +3471,7 @@
         D = await res.json();
       }
       if(!D || !Array.isArray(D.items) || !Array.isArray(D.stores)) throw new Error('Format katalog tidak dikenali');
+      if(!isPreview) await applyAdminCfg();
     }catch(e){
       $('grid').innerHTML = `<div class="state" style="grid-column:1/-1"><div class="big">Katalog belum bisa ditampilkan</div><p>Data promo sedang diperbarui. Coba muat ulang halaman ini beberapa saat lagi.</p><button type="button" class="btn" onclick="location.reload()">Muat ulang</button></div>`;
       $('resultTxt').textContent = '';
