@@ -251,6 +251,13 @@
   .ph{position:relative;aspect-ratio:1/1;background:#fff;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);}
   .ph img{width:100%;height:100%;object-fit:contain;display:block;}
   .ph .noimg{color:#9AA6C9;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;}
+  .badge.tier{display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden;background:none;box-shadow:0 6px 14px rgba(232,99,44,.35);border-radius:10px;}
+  .badge.tier > span{display:flex;align-items:baseline;gap:5px;padding:3px 8px;background:var(--orange);font-size:13px;line-height:1.2;}
+  .badge.tier > span + span{background:#C2410C;}
+  .badge.tier small{font-size:10px;font-weight:700;opacity:.9;}
+  .b2line{margin-top:3px;font-size:12px;color:#C2410C;font-weight:700;}
+  .b2line b{font-weight:800;}
+  .mini .md.tier{background:#C2410C;}
   .badge.sp{background:var(--navy);box-shadow:0 6px 14px rgba(15,49,146,.3);}
   .badge.sp small{display:block;font-size:10px;font-weight:700;opacity:.85;}
   .badge small.b2{margin-top:3px;padding-top:3px;border-top:1px solid rgba(255,255,255,.45);font-weight:800;font-size:10.5px;}
@@ -647,6 +654,72 @@
   .cart-btn{border-radius:14px !important;padding:9px 14px !important;background:var(--navy-ink) !important;box-shadow:0 6px 16px rgba(11,27,74,.18);}
   .cart-btn .n{background:var(--orange) !important;}
 
+
+  /* ===== brand & grup promo di beranda ===== */
+  .brands{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:4px 0 26px;}
+  .brands.one{grid-template-columns:1fr;}
+  .brand-card{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:12px;min-height:150px;border:none;border-radius:22px;padding:22px 20px 22px 26px;text-align:left;cursor:pointer;color:#fff;font:inherit;box-shadow:0 14px 34px rgba(11,27,74,.18);transition:transform .18s ease,box-shadow .18s ease;}
+  .brand-card:hover{transform:translateY(-2px);box-shadow:0 20px 40px rgba(11,27,74,.26);}
+  .brand-card.eiger{background:linear-gradient(120deg,#0B1F5C 0%,#1739A6 60%,#2D5BD8 100%);}
+  .brand-card.outlive{background:linear-gradient(120deg,#151A14 0%,#2C3A22 60%,#5B6B33 100%);}
+  .brand-card::before{content:"";position:absolute;z-index:-1;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%);}
+  .brand-card .bt{flex:1;min-width:0;display:flex;flex-direction:column;}
+  .brand-card .bt small{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;opacity:.7;}
+  .brand-card .bt b{font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:.04em;line-height:1.05;margin:4px 0 4px;}
+  .brand-card.outlive .bt small{color:#C9DA8A;opacity:1;}
+  .brand-card .bt span{font-size:13.5px;opacity:.85;}
+  .brand-card .bt i{font-style:normal;margin-top:14px;align-self:flex-start;font-size:12.5px;font-weight:800;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 12px;}
+  .brand-card .bi{flex:none;width:118px;height:118px;border-radius:18px;background:#fff;display:grid;place-items:center;overflow:hidden;transform:rotate(-4deg);box-shadow:0 10px 24px rgba(0,0,0,.25);}
+  .brand-card .bi img{width:100%;height:100%;object-fit:contain;}
+  .promo-sec{margin-top:-4px;}
+  .pgrps{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .pgrps > :only-child{grid-column:1/-1;}
+  .pgrp{border-radius:20px;overflow:hidden;font:inherit;text-align:left;color:#fff;}
+  .pgrp.tier{display:flex;align-items:center;gap:10px;border:none;cursor:pointer;padding:18px 18px 18px 18px;background:linear-gradient(115deg,#F26F2C 0%,#E2531B 55%,#B93A0E 100%);box-shadow:0 14px 30px rgba(226,83,27,.3);transition:transform .18s;}
+  .pgrp.tier:hover{transform:translateY(-2px);}
+  .pg-b{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:70px;height:70px;border-radius:16px;background:#fff;color:#E2531B;line-height:1;}
+  .pg-b.two{background:#FFE7DA;color:#B93A0E;margin-left:-4px;}
+  .pg-b b{font-size:11.5px;font-weight:800;color:inherit;opacity:.85;}
+  .pg-b em{font-style:normal;font-size:22px;font-weight:800;letter-spacing:-.03em;margin-top:4px;}
+  .pg-t{flex:1;min-width:0;display:flex;flex-direction:column;margin-left:6px;}
+  .pg-t b{font-size:16px;font-weight:800;line-height:1.25;}
+  .pg-t span{font-size:12.5px;opacity:.88;margin-top:4px;}
+  .pg-a{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);font-weight:800;}
+  .pgrp.flat{background:linear-gradient(115deg,#0B1F5C 0%,#1A2F7A 60%,#7A1E3A 120%);box-shadow:0 14px 30px rgba(11,27,74,.22);display:flex;flex-direction:column;}
+  .pg-main{display:flex;align-items:center;gap:12px;border:none;background:none;color:#fff;font:inherit;text-align:left;cursor:pointer;padding:16px 18px 10px;}
+  .pg-big{flex:none;font-size:46px;font-weight:800;letter-spacing:-.05em;line-height:.9;display:flex;flex-direction:column;}
+  .pg-big small{font-size:11px;font-weight:700;letter-spacing:0;opacity:.75;margin-bottom:2px;}
+  .pg-big > span{display:flex;align-items:flex-start;}
+  .pg-big sup{font-size:.45em;color:#FFB48A;margin:2px 0 0 2px;line-height:1;}
+  .pg-chips{display:flex;gap:6px;overflow-x:auto;padding:0 18px 16px;scrollbar-width:none;}
+  .pg-chips::-webkit-scrollbar{display:none;}
+  .pg-chips button{flex:none;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:13px;font-weight:800;border-radius:999px;padding:6px 13px;cursor:pointer;}
+  .pg-chips button:hover{background:#fff;color:var(--navy);}
+  .tierbox{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:10px 0 4px;border-radius:14px;overflow:hidden;border:1px solid #F6CBB4;}
+  .tierbox > div{position:relative;padding:10px 12px;background:#FFF6F1;display:flex;flex-direction:column;}
+  .tierbox > div.two{background:linear-gradient(115deg,#F26F2C,#C2410C);color:#fff;}
+  .tierbox small{font-size:11.5px;font-weight:700;opacity:.8;}
+  .tierbox b{font-size:17px;font-weight:800;color:var(--navy-ink);}
+  .tierbox .two b{color:#fff;}
+  .tierbox b span{font-size:11.5px;font-weight:700;opacity:.85;color:inherit !important;}
+  .tierbox em{position:absolute;top:8px;right:10px;font-style:normal;font-size:12px;font-weight:800;background:var(--orange);color:#fff;border-radius:999px;padding:2px 8px;}
+  .tierbox .two em{background:#fff;color:#C2410C;}
+  @media (max-width:760px){
+    .brands{gap:10px;margin-bottom:20px;}
+    .brand-card{min-height:124px;padding:16px 12px 16px 16px;border-radius:18px;flex-direction:column;align-items:flex-start;gap:8px;}
+    .brand-card .bi{display:none;}
+    .brand-card .bt{position:relative;z-index:1;}
+    .brand-card .bt b{font-size:24px;}
+    .brand-card .bt span{font-size:12px;}
+    .brand-card .bt i{margin-top:10px;font-size:11.5px;padding:5px 10px;}
+    .pgrps{grid-template-columns:1fr;gap:10px;}
+    .pg-b{width:60px;height:60px;}
+    .pg-b em{font-size:19px;}
+    .pg-t b{font-size:14.5px;}
+    .pg-big{font-size:40px;}
+    .hero-ben span{font-size:12px;padding:5px 11px 5px 5px;}
+    .hero-ben i{width:22px;height:22px;}
+  }
   /* banner campaign */
   .campaign{background:transparent;padding:16px 0 0;}
   .cb{border-radius:var(--r-md);box-shadow:var(--shadow-lg);}
@@ -661,6 +734,14 @@
   .hero p{color:rgba(255,255,255,.82);font-size:15px;max-width:560px;}
   .promo-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:var(--r-md);padding:14px 16px 14px 20px;box-shadow:none;max-width:620px;}
   .promo-card .hero-disc .big{font-size:56px;letter-spacing:-.04em;}
+  .promo-card[hidden]{display:none !important;}
+  .hero h1 .hl{position:relative;-webkit-box-decoration-break:clone;box-decoration-break:clone;color:#fff;background:linear-gradient(transparent 62%,rgba(242,111,44,.85) 62%,rgba(242,111,44,.85) 90%,transparent 90%);padding:0 2px;}
+  .hero-ben{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
+  .hero-ben span{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 14px 6px 6px;font-size:13px;font-weight:700;color:#fff;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);}
+  .hero-ben i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--orange);color:#fff;}
+  .hero-ben i svg{width:14px;height:14px;}
+  .hero-mt{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;z-index:-1;pointer-events:none;}
+  .hero .wrap::after{content:"";position:absolute;z-index:-1;width:360px;height:360px;left:-120px;top:-160px;border-radius:50%;background:radial-gradient(circle,rgba(242,111,44,.35),transparent 70%);}
   .promo-card .hero-disc .big sup{color:var(--gold);}
   .promo-card .hero-disc .cap{color:rgba(255,255,255,.75);}
   .pc-txt b{font-size:16px;}
@@ -1307,14 +1388,19 @@
   <div class="wrap">
     <div>
       <span class="hero-eyebrow">Katalog online · Stok toko hari ini</span>
-      <h1 id="heroTitle">Cek stok di toko terdekat</h1>
+      <h1 id="heroTitle">Cek stok di <span class="hl">toko terdekat</span>, langsung dari HP</h1>
       <p id="heroSub">Semua produk di katalog ini ada stoknya di toko area Jogja, Solo Raya, dan Kedu. Pilih toko untuk melihat ukuran yang ready, lalu tanya langsung lewat WhatsApp.</p>
-      <div class="promo-card" id="promoCard">
+      <div class="hero-ben">
+        <span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg></i><b id="heroNS">20+</b>&nbsp;toko</span>
+        <span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg></i>Tanya via WhatsApp</span>
+        <span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7 9 18l-5-5"/></svg></i>Bayar di kasir toko</span>
+      </div>
+      <svg class="hero-mt" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 220V150l120-70 90 50 150-110 120 90 80-40 160 120 110-70 140 60 110-90 120 80v130Z" fill="rgba(255,255,255,.05)"/><path d="M0 220v-40l160-60 120 50 170-90 130 80 140-50 150 70 120-40 210 60v20Z" fill="rgba(255,255,255,.06)"/></svg>
+      <div class="promo-card" id="promoCard" hidden>
         <div class="hero-disc" aria-hidden="true"><span class="cap">Diskon<br>hingga</span><span class="big" id="heroBig">50<sup>%</sup></span></div>
         <div class="pc-txt"><b id="pcTitle">Produk promo</b><span id="pcSub"></span></div>
         <button type="button" class="pc-btn" id="promoBtn" aria-pressed="false">Lihat produk promo <span aria-hidden="true">&rarr;</span></button>
       </div>
-      <div class="flow"><span class="hl">Pilih toko</span><i>&rarr;</i><span>Cek warna &amp; ukuran</span><i>&rarr;</i><span>Datang ke toko</span></div>
     </div>
     <div class="picker" id="picker">
       <h2>Mau belanja di toko mana?</h2>
@@ -1351,7 +1437,9 @@
       <button type="submit" class="btn">Cari</button>
     </form>
     <div class="qchips" id="qchips"><span>Sering dicari:</span><button type="button" data-qc="carrier">Carrier</button><button type="button" data-qc="jaket">Jaket</button><button type="button" data-qc="sepatu gunung">Sepatu gunung</button><button type="button" data-qc="sandal">Sandal</button><button type="button" data-qc="tas laptop">Tas laptop</button><button type="button" data-qc="tas selempang">Tas selempang</button><button type="button" data-qc="topi">Topi</button><button type="button" data-qc="tenda">Tenda</button><button type="button" data-qc="outlive" id="qcOutlive" hidden>Outlive</button></div>
-    <div class="feat" id="feat"></div>
+    <div class="brands" id="brands" hidden></div>
+    <div class="lsec promo-sec" id="promoSec" hidden><div class="lsec-h"><h3>Promo bulan ini</h3><small id="promoEnd"></small></div><div class="pgrps" id="promoGrp"></div></div>
+    <div class="feat" id="feat" hidden></div>
     <div class="brandhl" id="brandHl" hidden></div>
     <div class="mapcard" id="mapCard">
       <div class="mc-map" id="miniMap" aria-hidden="true"></div>
@@ -1626,6 +1714,7 @@
     {k: 'traveling', t: 'Traveling', s: 'Tas travel, duffle & pouch', pref: /^duffle$|^luggage$/, f: it => ['DUFFLE','LUGGAGE','TRAVEL ACCESSORIES'].includes(it.l4) || /travel|cabin|duffle|passport/i.test((it.pt || '') + ' ' + it.n)},
     {k: 'harian', t: 'Harian & Kerja', s: 'Tas laptop, kemeja & sneakers', pref: /^backpack$|^shirt$/, f: it => it.l2 === 'LIFESTYLE' || it.l2 === 'TACTICAL' || /laptop/i.test(it.pt || '')},
     {k: 'olahraga', t: 'Olahraga', s: 'Kaos, celana & tas training', pref: /^top$|^pants$/, f: it => it.l2 === 'ACTIVE' || it.l4 === 'CYCLING BAG' || /sport bra|running|cycling/i.test(it.pt || '')},
+    {k: 'eiger', t: 'EIGER', s: 'Koleksi brand EIGER', brand: true, pref: /^backpack$|^jacket$/, f: it => !it.b || /^(EIGER|-)$/i.test(String(it.b).trim())},
     {k: 'outlive', t: 'Outlive', s: 'Koleksi brand Outlive', brand: true, pref: /^backpack$|^jacket$/, f: it => /OUTLIVE/i.test(it.b || '')},
     {k: 'baru', t: 'Baru di toko', s: 'Artikel yang baru masuk', brand: true, f: () => false},
     {k: 'terlaris', t: 'Terlaris di toko', s: '30 hari terakhir', brand: true, f: () => false},
@@ -1762,6 +1851,10 @@
   const SPC = () => (D && D.sp) || {d1: 30, d2: 50};
   const spOnly = c => c.t === 2 || (c.r === 'DC' && c.t !== 1);
   const tierAt = (c, si) => c.t === 1 || (spOnly(c) && spStore(si));
+  // produk masuk grup promo bertingkat / diskon langsung (dipakai di beranda & filter Harga)
+  const isTier = c => c.t === 1 || spOnly(c);
+  const isFlat = c => !c.t && c.d > 0;
+  const tierBadge = cls => `<span class="badge tier${cls ? ' ' + cls : ''}"><span><small>Beli 1</small>-${SPC().d1}%</span><span><small>Beli 2</small>-${SPC().d2}%</span></span>`;
   function priceAt(c, si, buy2){
     if(tierAt(c, si)){
       const sp = SPC(), d = buy2 ? sp.d2 : sp.d1;
@@ -1994,7 +2087,14 @@
       cols = p.colors; sizes = p.allSizes;
     }
     if(S.disc){
-      cols = cols.filter(c => { const d = priceAt(c, S.store).d; return S.disc === -2 ? c.d === 0 : S.disc < 0 ? d > 0 : d === S.disc; });
+      cols = cols.filter(c => {
+        const pr = priceAt(c, S.store);
+        if(S.disc === -2) return pr.d === 0 && !(S.store < 0 && spOnly(c));
+        if(S.disc === -3) return pr.b2 || (S.store < 0 && spOnly(c));
+        if(S.disc === -4) return !pr.b2 && pr.d > 0;
+        if(S.disc === -1) return pr.d > 0 || (S.store < 0 && spOnly(c));
+        return !pr.b2 && pr.d === S.disc;
+      });
       if(!cols.length) return null;
       // ukuran dihitung ulang hanya dari warna yang lolos filter diskon
       sizes = new Set();
@@ -2050,8 +2150,8 @@
         const byD = new Map();
         res.forEach(x => { new Set(x.v.prs.map(pr => pr.d)).forEach(d => byD.set(d, (byD.get(d) || 0) + 1)); });
         const opts = [...byD.entries()].filter(([d]) => d !== S.disc).sort((a, b) => b[0] - a[0]);
-        sg.push({key: 'disc', title: S.disc === -2 ? 'Ada dalam harga promo' : 'Ada dengan diskon lain', list: res, mod: {disc: 0},
-          btns: opts.map(([d, n]) => ({label: d === 0 ? 'Koleksi Utama' : `Diskon ${d}%`, act: 'disc:' + (d === 0 ? -2 : d)}))});
+        sg.push({key: 'disc', title: S.disc === -2 ? 'Ada dalam harga promo' : 'Ada dengan harga lain', list: res, mod: {disc: 0},
+          btns: opts.map(([d, n]) => ({label: d === 0 ? 'Harga normal' : `Diskon ${d}%`, act: 'disc:' + (d === 0 ? -2 : d)}))});
       }
     }
     if(S.size.size){
@@ -2149,7 +2249,7 @@
       if(S.q) chips.push(['q', 'Cari: ' + S.q]);
       if(S.gender.size) chips.push(['gender', 'Untuk: ' + [...S.gender].join(', ')]);
       if(S.size.size) chips.push(['size', 'Ukuran: ' + [...S.size].sort(sizeCmp).map(sizeLabel).join(', ')]);
-      if(S.disc) chips.push(['disc', 'Harga: ' + (S.disc === -2 ? 'Koleksi Utama' : S.disc === -1 ? 'Promo' : S.disc + '%')]);
+      if(S.disc) chips.push(['disc', 'Harga: ' + (S.disc === -2 ? 'Harga normal' : S.disc === -1 ? 'Promo' : S.disc === -3 ? `Beli 1 -${SPC().d1}%, Beli 2 -${SPC().d2}%` : S.disc === -4 ? 'Diskon langsung' : 'Diskon ' + S.disc + '%')]);
       if(S.sub) chips.push(['sub', 'Sub-kategori: ' + titleCase(S.sub)]);
       if(S.grp) chips.push(['grp', GRP_BY[S.grp].t]);
       const chipHtml = chips.length ? `<div class="af"><span>Filter aktif:</span>${chips.map(([k, t]) => `<button type="button" class="af-chip" data-clear="${k}" aria-label="Lepas ${esc(t)}">${esc(t)} <b aria-hidden="true">&times;</b></button>`).join('')}</div>` : '';
@@ -2175,8 +2275,9 @@
 
   function cardHtml({p, v}){
     const c0 = v.cheapest.im.length ? v.cheapest : (v.cols.find(c => c.im.length) || v.cheapest);
-    const b2txt = v.b2 ? `<small class="b2">Beli 2: -${SPC().d2}%</small>` : '';
-    const badge = !v.maxD ? (v.spPromo ? `<span class="badge sp"><small>Bazaar &amp; FS</small>Beli 2 -${SPC().d2}%</span>` : '') : v.maxD !== v.minD ? `<span class="badge"><small>hingga</small>-${v.maxD}%${b2txt}</span>` : `<span class="badge">-${v.maxD}%${b2txt}</span>`;
+    const b2txt = v.b2 && !(v.prs.every(x => x.b2 || !x.d)) ? `<small class="b2">Beli 2: -${SPC().d2}%</small>` : '';
+    const allTier = v.b2 && v.prs.every(x => x.b2 || !x.d);
+    const badge = allTier ? tierBadge() : !v.maxD ? (v.spPromo ? `<span class="badge sp"><small>Bazaar &amp; FS</small>Beli 2 -${SPC().d2}%</span>` : '') : v.maxD !== v.minD ? `<span class="badge"><small>hingga</small>-${v.maxD}%${b2txt}</span>` : `<span class="badge">-${v.maxD}%${b2txt}</span>`;
     const multiPrice = v.multi;
     const dots = v.cols.slice(0, 5).map(c => { const [nm, hex] = colorInfo(c.k); return `<span class="dot" title="${esc(nm)}" style="background:${hex || 'repeating-linear-gradient(45deg,#e1e6f0 0 3px,#fff 3px 6px)'}"></span>`; }).join('');
     const more = v.cols.length > 5 ? `<small>+${v.cols.length - 5}</small>` : '';
@@ -2196,6 +2297,7 @@
         <div class="cname">${esc(p.n)}</div>
         <div class="cmeta">${esc([p.brand, p.gender, p.l4 ? titleCase(p.l4) : CATL(p.cat)].filter(Boolean).join(' · '))}</div>
         <div class="price">${multiPrice ? '<span class="from">mulai</span>' : ''}<b class="num">${rp(v.minNet)}</b>${multiPrice || !v.cheapPr.d ? '' : `<s class="num">${rp(v.cheapest.p)}</s>`}</div>
+        ${v.cheapPr.b2 ? `<div class="b2line">Beli 2: <b class="num">${rp(v.cheapPr.net2)}</b>/pcs</div>` : ''}
         <div class="dots">${dots}${more}<small>${v.cols.length} warna</small></div>
         <div class="avail">${avail}</div>
       </div>
@@ -2332,7 +2434,7 @@
     const pr = priceAt(c, S.store);
     $('pdPrice').innerHTML = `<b class="num">${rp(pr.net)}</b>` + (pr.d ? `<span class="pill">-${pr.d}%</span>` : '');
     $('pdSave').innerHTML = (pr.d ? `<s class="num">${rp(c.p)}</s><span>Hemat ${rp(c.p - pr.net)}</span>` : '') +
-      (pr.b2 ? `<div class="b2note">${c.t === 1 ? 'Promo' : 'Promo khusus ' + esc(D.stores[S.store].name)}: <b>beli 2 atau lebih diskon ${pr.d2}%</b>, jadi ${rp(pr.net2)}/pcs</div>` : '') +
+      (pr.b2 ? `<div class="tierbox"><div><small>Beli 1</small><b class="num">${rp(pr.net)}</b><em>-${pr.d}%</em></div><div class="two"><small>Beli 2 atau lebih</small><b class="num">${rp(pr.net2)}<span>/pcs</span></b><em>-${pr.d2}%</em></div></div>${c.t === 1 ? '' : `<div class="b2note">Promo khusus ${esc(D.stores[S.store].name)}.</div>`}` : '') +
       (!pr.b2 && spOnly(c) ? `<div class="b2note">Di Factory Store &amp; Bazaar: <b>beli 1 diskon ${SPC().d1}%, beli 2 atau lebih diskon ${SPC().d2}%</b>${S.store < 0 ? '' : '. Pilih toko Factory Store / Bazaar untuk harga promonya.'}</div>` : '');
     $('pdSave').hidden = !pr.d && !(spOnly(c) && !pr.b2);
     $('pdColorLbl').innerHTML = `Warna: <b>${esc(cname)}</b>`;
@@ -2760,10 +2862,25 @@
     $('landSub').textContent = `Cari produk, pilih kegiatan, atau lihat koleksi utama dan promo${where}.`;
     let feat = '';
     const used = new Set();
+    const eig = av.filter(p => p.grp.has('eiger')), olv0 = av.filter(p => p.grp.has('outlive'));
+    const bcard = (k, list, cls, title, sub) => `<button type="button" class="brand-card ${cls}" data-go="grp" data-grp="${k}"><span class="bt"><small>Brand</small><b>${title}</b><span>${sub}</span><i>Lihat koleksi &rarr;</i></span><span class="bi">${imgTag(pickPhoto(list.filter(p => p.colors.some(c => c.im.length)), /^backpack$|^jacket$/, used), 240, '')}</span></button>`;
+    let brands = '';
+    if(eig.length) brands += bcard('eiger', eig, 'eiger', 'EIGER', 'Adventure gear &amp; apparel');
+    if(olv0.length) brands += bcard('outlive', olv0, 'outlive', 'OUTLIVE', 'Everyday outdoor style');
+    $('brands').innerHTML = brands; $('brands').hidden = !brands; $('brands').classList.toggle('one', (brands.match(/brand-card/g) || []).length === 1);
+    // grup promo
+    const tierN = av.filter(p => p.colors.some(c => isTier(c))).length, flat = av.filter(p => p.colors.some(c => isFlat(c)));
+    const flatD = [...new Set(flat.flatMap(p => p.colors.filter(isFlat).map(c => c.d)))].sort((a, b) => a - b), flatMax = flatD.length ? flatD[flatD.length - 1] : 0;
+    let pg = '';
+    if(tierN) pg += `<button type="button" class="pgrp tier" data-pdisc="-3"><span class="pg-b"><b>Beli 1</b><em>-${SPC().d1}%</em></span><span class="pg-b two"><b>Beli 2</b><em>-${SPC().d2}%</em></span><span class="pg-t"><b>Promo Beli 1 &amp; Beli 2</b><span>Beli 2 atau lebih diskon ${SPC().d2}% &middot; ${tierN} produk</span></span><span class="pg-a" aria-hidden="true">&rarr;</span></button>`;
+    if(flat.length) pg += `<div class="pgrp flat"><button type="button" class="pg-main" data-pdisc="-4"><span class="pg-big"><small>hingga</small><span>${flatMax}<sup>%</sup></span></span><span class="pg-t"><b>Promo diskon hingga ${flatMax}%</b><span>${flat.length} produk pilihan</span></span><span class="pg-a" aria-hidden="true">&rarr;</span></button><div class="pg-chips">${flatD.map(d => `<button type="button" data-pdisc="${d}">${d}%</button>`).join('')}</div></div>`;
+    $('promoGrp').innerHTML = pg; $('promoSec').hidden = !pg;
+    $('promoEnd').textContent = D.promo && D.promo.end ? 'berlaku s/d ' + fmtDate(D.promo.end) : '';
     if(D.all && nNew) feat += `<button type="button" class="feat-card new" data-go="new"><span class="fi">${imgTag(pickPhoto(av.filter(p => p.colors.some(c => c.d === 0 && c.im.length)), /^jacket$|^backpack$/, used), 120, '')}</span><span class="ft"><b>Koleksi Utama</b><span>Produk pilihan dengan harga normal</span></span><span class="fa" aria-hidden="true">&rarr;</span></button>`;
     if(nPromo) feat += `<button type="button" class="feat-card promo" data-go="promo"><span class="fi">${imgTag(pickPhoto(av.filter(p => p.colors.some(c => c.d > 0 && c.im.length)), /^shoes$|^backpack$/, used), 120, '')}</span><span class="ft"><b>Promo s.d. ${maxD}%</b><span>${esc((D.promo && D.promo.title) || 'Produk pilihan diskon')}</span></span><span class="fa" aria-hidden="true">&rarr;</span></button>`;
     const olv = av.filter(p => p.grp.has('outlive'));
     if(olv.length) feat += `<button type="button" class="feat-card outlive" data-go="grp" data-grp="outlive"><span class="fi">${imgTag(pickPhoto(olv.filter(p => p.colors.some(c => c.im.length)), /^backpack$|^jacket$/, used), 120, '')}</span><span class="ft"><small class="fk">Brand pilihan</small><b>OUTLIVE</b><span>Koleksi Outlive di toko kami</span></span><span class="fa" aria-hidden="true">&rarr;</span></button>`;
+    feat = '';
     $('feat').innerHTML = feat;
     const nf = (feat.match(/feat-card/g) || []).length;
     $('feat').style.gridTemplateColumns = nf < 2 ? '1fr' : '';
@@ -2814,7 +2931,7 @@
     const pr = priceAt(c, S.store);
     const e = S.store >= 0 ? p.byStore.get(S.store) : null;
     const one = e && e.qty === 1;
-    return `<button type="button" class="mini" data-i="${p.idx}" data-k="${esc(c.k)}" aria-label="${esc(p.n)}, ${rp(pr.net)}"><span class="mi">${imgTag(c.im[0], 240, '')}${pr.d ? `<span class="md">-${pr.d}%</span>` : ''}${one ? '<span class="mh">Sisa 1</span>' : ''}</span><span class="mb"><span class="mn">${esc(p.n)}</span><span class="mp">${rp(pr.net)}${pr.d ? `<s>${rp(c.p)}</s>` : ''}</span></span></button>`;
+    return `<button type="button" class="mini" data-i="${p.idx}" data-k="${esc(c.k)}" aria-label="${esc(p.n)}, ${rp(pr.net)}"><span class="mi">${imgTag(c.im[0], 240, '')}${pr.b2 ? `<span class="md tier">Beli 2 -${pr.d2}%</span>` : pr.d ? `<span class="md">-${pr.d}%</span>` : ''}${one ? '<span class="mh">Sisa 1</span>' : ''}</span><span class="mb"><span class="mn">${esc(p.n)}</span><span class="mp">${rp(pr.net)}${pr.d ? `<s>${rp(c.p)}</s>` : ''}</span></span></button>`;
   }
   const RECENT_KEY = 'kp_recent';
   function recentGet(){ try{ const a = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
@@ -2895,6 +3012,8 @@
     const qc = e.target.closest('[data-qc]');
     if(qc){ const q = qc.dataset.qc; enterBrowse({q}); lastQ = q; track('search', Object.assign({q, r: lastCount, src: 'chip'}, storeInfo(S.store))); return; }
     if(e.target.closest('[data-act="clear-recent"]')){ try{ localStorage.removeItem(RECENT_KEY); }catch(err){} renderRails(); toast('Riwayat produk yang dilihat sudah dihapus'); return; }
+    const pd = e.target.closest('[data-pdisc]');
+    if(pd){ const v = Number(pd.dataset.pdisc); enterBrowse({disc: v}); track('search', {q: 'promo: ' + (v === -3 ? 'beli 1 beli 2' : v === -4 ? 'diskon' : 'diskon ' + v + '%'), r: lastCount, src: 'menu'}); return; }
     const b = e.target.closest('[data-go]'); if(!b) return;
     hideMenu(true);
     const go = b.dataset.go;
@@ -3328,6 +3447,8 @@
       }
       if(t === 'cari' && seg[i + 1]){ r.q = seg[i + 1].replace(/-/g, ' '); r.browse = true; i++; continue; }
       if(t === 'promo'){ r.disc = -1; r.browse = true; continue; }
+      if(t === 'promo-beli-2'){ r.disc = -3; r.browse = true; continue; }
+      if(t === 'promo-diskon'){ r.disc = -4; r.browse = true; continue; }
       if(t === 'koleksi-utama' || t === 'utama'){ r.disc = -2; r.browse = true; continue; }
       const m = /^diskon-(\d+)$/.exec(t); if(m){ r.disc = Number(m[1]); r.browse = true; continue; }
       if(t === 'semua'){ r.browse = true; continue; }
@@ -3356,7 +3477,7 @@
     if(S.store >= 0 && STORE_SLUG[S.store]) parts.push('toko', STORE_SLUG[S.store]);
     if(S.browse){
       if(S.grp) (GRP_BY[S.grp].series || GRP_BY[S.grp].brand) ? parts.push(S.grp) : parts.push('kegiatan', S.grp);
-      if(S.disc === -1) parts.push('promo'); else if(S.disc === -2) parts.push('koleksi-utama'); else if(S.disc > 0) parts.push('diskon-' + S.disc);
+      if(S.disc === -1) parts.push('promo'); else if(S.disc === -3) parts.push('promo-beli-2'); else if(S.disc === -4) parts.push('promo-diskon'); else if(S.disc === -2) parts.push('koleksi-utama'); else if(S.disc > 0) parts.push('diskon-' + S.disc);
       if(S.cat !== 'ALL') parts.push(S.cat === 'OTHER' ? 'lainnya' : slugify(S.cat));
       if(S.sub) parts.push(slugify(S.sub));
       if(S.q) parts.push('cari', encodeURIComponent(S.q.trim().replace(/\s+/g, '-')));
@@ -4299,14 +4420,15 @@
     }
     $('fDate').textContent = fmtDateShort(D.stockDate);
     fillStores();
-    const discs = [...new Set(P.flatMap(p => p.colors.map(c => c.d)))].sort((a, b) => a - b);
-    const promoDiscs = discs.filter(d => d > 0);
+    const promoDiscs = [...new Set(P.flatMap(p => p.colors.filter(isFlat).map(c => c.d)))].sort((a, b) => a - b);
+    const hasTier = P.some(p => p.colors.some(isTier));
     $('segDisc').innerHTML = '<button type="button" data-v="0" aria-pressed="true">Semua</button>' +
-      (D.all ? '<button type="button" data-v="-2" aria-pressed="false">Koleksi Utama</button>' : '') +
-      (promoDiscs.length ? '<button type="button" class="promo-opt" data-v="-1" aria-pressed="false">Promo</button>' : '') +
+      (D.all ? '<button type="button" data-v="-2" aria-pressed="false">Harga normal</button>' : '') +
+      (hasTier ? `<button type="button" class="promo-opt" data-v="-3" aria-pressed="false">Beli 2 -${SPC().d2}%</button>` : '') +
       promoDiscs.map(d => `<button type="button" data-v="${d}" aria-pressed="false">${d}%</button>`).join('');
     const nPromo = P.filter(p => p.colors.some(c => c.d > 0)).length;
-    $('promoCard').hidden = !nPromo;
+    $('promoCard').hidden = true;
+    $('heroNS').textContent = D.stores.length;
     $('pcTitle').textContent = (D.promo && D.promo.title) || 'Produk promo';
     $('pcSub').textContent = (D.promo && D.promo.period) || '';
     $('pcSub').hidden = !(D.promo && D.promo.period);
