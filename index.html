@@ -251,6 +251,8 @@
   .ph{position:relative;aspect-ratio:1/1;background:#fff;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);}
   .ph img{width:100%;height:100%;object-fit:contain;display:block;}
   .ph .noimg{color:#9AA6C9;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;}
+  .badge.sp{background:var(--navy);box-shadow:0 6px 14px rgba(15,49,146,.3);}
+  .badge.sp small{display:block;font-size:10px;font-weight:700;opacity:.85;}
   .badge small.b2{margin-top:3px;padding-top:3px;border-top:1px solid rgba(255,255,255,.45);font-weight:800;font-size:10.5px;}
   .badge{position:absolute;top:10px;left:10px;background:var(--orange);color:#fff;font-weight:800;font-size:13px;border-radius:6px;padding:3px 8px;line-height:1.2;}
   .badge small{font-weight:600;font-size:10.5px;display:block;}
@@ -1752,12 +1754,16 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const rp = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
   const net = c => Math.round(c.p * (1 - c.d / 100));
-  // Promo khusus (Factory Store & Bazaar): artikel DCNP (r = 'DC') = beli 1 diskon 30%, beli 2 diskon 50%.
-  // Artikel SMDS tetap memakai diskon dari list promo.
+  // Promo bertingkat (beli 1 diskon d1%, beli 2 atau lebih diskon d2%):
+  //   t = 1  berlaku di semua toko (d = diskon beli 1)
+  //   t = 2 / r = 'DC'  hanya di Factory Store & Bazaar (sp); di toko reguler memakai d (0 = harga normal)
+  // Artikel lain memakai diskon langsung dari list promo.
   const spStore = si => si >= 0 && !!(D && D.stores[si] && D.stores[si].sp);
   const SPC = () => (D && D.sp) || {d1: 30, d2: 50};
+  const spOnly = c => c.t === 2 || (c.r === 'DC' && c.t !== 1);
+  const tierAt = (c, si) => c.t === 1 || (spOnly(c) && spStore(si));
   function priceAt(c, si, buy2){
-    if(c.r === 'DC' && spStore(si)){
+    if(tierAt(c, si)){
       const sp = SPC(), d = buy2 ? sp.d2 : sp.d1;
       return {d, net: Math.round(c.p * (1 - d / 100)), b2: true, d2: sp.d2, net2: Math.round(c.p * (1 - sp.d2 / 100))};
     }
@@ -1945,7 +1951,10 @@
     track(a.dataset.tr, o, true);
   }, true);
 
+  // promo berakhir (D.promo.end, tanggal terakhir berlaku): sesudahnya semua harga kembali normal
+  let PROMO_OVER = false;
   function prepare(){
+    { const e = D.promo && D.promo.end, t = new Date(), today = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); PROMO_OVER = !!(e && today > e); }
     BASES = Array.isArray(D.bases) && D.bases.length ? D.bases : BASES;
     P = D.items.map((it, idx) => {
       const p = {idx, g: it.g, n: it.n, brand: /^(EIGER|-)?$/i.test(String(it.b || '').trim()) ? '' : titleCase(it.b), brandU: String(it.b || '').toUpperCase(), l3: it.l3, cat: catOf(it), l4: String(it.l4 || '').trim().toUpperCase(), line: LINE[it.l2] || '', gender: GENDER[it.gd] || 'Unisex', pt: it.pt, colors: it.c};
@@ -1960,6 +1969,7 @@
       p.qty = 0;
       p.allSizes = new Set();
       it.c.forEach((c, ci) => {
+        if(PROMO_OVER){ c.d = 0; delete c.t; delete c.r; }
         c.net = net(c);
         c._g = it.g;
         c.st.forEach(row => {
@@ -1998,8 +2008,9 @@
     const cheapest = cols[ci0], cheapPr = prs[ci0];
     const save = Math.max(...cols.map((c, i) => c.p - prs[i].net));
     const b2 = prs.some(x => x.b2);
+    const spPromo = !b2 && S.store < 0 && cols.some(spOnly);
     const multi = new Set(prs.map(x => x.net)).size > 1;
-    return {cols, prs, sizes, nStore, minNet, maxD, minD, cheapest, cheapPr, save, b2, multi};
+    return {cols, prs, sizes, nStore, minNet, maxD, minD, cheapest, cheapPr, save, b2, spPromo, multi};
   }
 
   function matches(p, v, skip){
@@ -2165,7 +2176,7 @@
   function cardHtml({p, v}){
     const c0 = v.cheapest.im.length ? v.cheapest : (v.cols.find(c => c.im.length) || v.cheapest);
     const b2txt = v.b2 ? `<small class="b2">Beli 2: -${SPC().d2}%</small>` : '';
-    const badge = !v.maxD ? '' : v.maxD !== v.minD ? `<span class="badge"><small>hingga</small>-${v.maxD}%${b2txt}</span>` : `<span class="badge">-${v.maxD}%${b2txt}</span>`;
+    const badge = !v.maxD ? (v.spPromo ? `<span class="badge sp"><small>Bazaar &amp; FS</small>Beli 2 -${SPC().d2}%</span>` : '') : v.maxD !== v.minD ? `<span class="badge"><small>hingga</small>-${v.maxD}%${b2txt}</span>` : `<span class="badge">-${v.maxD}%${b2txt}</span>`;
     const multiPrice = v.multi;
     const dots = v.cols.slice(0, 5).map(c => { const [nm, hex] = colorInfo(c.k); return `<span class="dot" title="${esc(nm)}" style="background:${hex || 'repeating-linear-gradient(45deg,#e1e6f0 0 3px,#fff 3px 6px)'}"></span>`; }).join('');
     const more = v.cols.length > 5 ? `<small>+${v.cols.length - 5}</small>` : '';
@@ -2321,8 +2332,9 @@
     const pr = priceAt(c, S.store);
     $('pdPrice').innerHTML = `<b class="num">${rp(pr.net)}</b>` + (pr.d ? `<span class="pill">-${pr.d}%</span>` : '');
     $('pdSave').innerHTML = (pr.d ? `<s class="num">${rp(c.p)}</s><span>Hemat ${rp(c.p - pr.net)}</span>` : '') +
-      (pr.b2 ? `<div class="b2note">Promo khusus ${esc(D.stores[S.store].name)}: <b>beli 2 diskon ${pr.d2}%</b>, jadi ${rp(pr.net2)}/pcs</div>` : '');
-    $('pdSave').hidden = !pr.d;
+      (pr.b2 ? `<div class="b2note">${c.t === 1 ? 'Promo' : 'Promo khusus ' + esc(D.stores[S.store].name)}: <b>beli 2 atau lebih diskon ${pr.d2}%</b>, jadi ${rp(pr.net2)}/pcs</div>` : '') +
+      (!pr.b2 && spOnly(c) ? `<div class="b2note">Di Factory Store &amp; Bazaar: <b>beli 1 diskon ${SPC().d1}%, beli 2 atau lebih diskon ${SPC().d2}%</b>${S.store < 0 ? '' : '. Pilih toko Factory Store / Bazaar untuk harga promonya.'}</div>` : '');
+    $('pdSave').hidden = !pr.d && !(spOnly(c) && !pr.b2);
     $('pdColorLbl').innerHTML = `Warna: <b>${esc(cname)}</b>`;
     $('pdColors').innerHTML = p.colors.map((x, i) => {
       const [nm, hex] = colorInfo(x.k);
@@ -2398,7 +2410,7 @@
   function storeRow(c, row, mine){
     const si = row[0], s = D.stores[si];
     const wa = s.wa ? `<a class="wa-btn" data-tr="wa" data-si="${si}" data-src="${mine ? 'toko-pilihan' : 'daftar-toko'}" href="${esc(waUrl(s.wa, waProductText(si)))}" target="_blank" rel="noopener" aria-label="Chat WhatsApp ${esc(s.name)}">${WA_ICON}Chat</a>` : '';
-    const spTag = c.r === 'DC' && s.sp ? `<div class="sp-tag">Promo toko ini: beli 1 -${SPC().d1}%, beli 2 -${SPC().d2}%</div>` : '';
+    const spTag = spOnly(c) && s.sp ? `<div class="sp-tag">Promo toko ini: beli 1 -${SPC().d1}%, beli 2 -${SPC().d2}%</div>` : '';
     return `<div class="srow${mine ? ' mine' : ''}"><div class="srow-h"><span><b>${esc(s.name)}</b> <small>${esc(s.city || '')}${GEO.pos && kmTo(si) != null ? ' · ' + fmtKm(kmTo(si)) : ''}</small></span><span class="srow-act"><a data-tr="maps" data-si="${si}" data-src="daftar-toko" href="${mapsUrl(si)}" target="_blank" rel="noopener">Lokasi</a>${wa}</span></div>${spTag}<div class="sizes">${sizeChips(c, row)}</div></div>`;
   }
   function drawStores(){
@@ -2648,10 +2660,9 @@
     $('cartFoot').innerHTML = foot;
   }
 
-  // jumlah barang DCNP yang ready di toko tujuan; 2 pcs atau lebih = semua dapat diskon beli 2
+  // jumlah barang promo bertingkat yang ready di toko tujuan; 2 pcs atau lebih = semua dapat diskon beli 2
   function cartB2(si, items){
-    if(!spStore(si)) return false;
-    return items.filter(x => stockAt(x, si) > 0 && itemColor(x).c.r === 'DC').reduce((a, x) => a + x.q, 0) >= 2;
+    return items.filter(x => stockAt(x, si) > 0 && tierAt(itemColor(x).c, si)).reduce((a, x) => a + x.q, 0) >= 2;
   }
   const cartPrice = (x, si) => priceAt(itemColor(x).c, si, cartB2(si, CART));
 
