@@ -597,6 +597,12 @@
   </div>
 
   <div id="panelAnalisa" role="tabpanel" aria-labelledby="tabAn" hidden>
+    <section class="card" id="kbCard">
+      <h3>Customer minta dikabari</h3>
+      <p class="sub">Dari tombol <b>Kabari saya</b> di halaman produk: customer meninggalkan nama &amp; nomor WhatsApp untuk ukuran/toko yang sedang kosong. Tekan <b>Chat</b> untuk mengabari saat barang sudah ada. Data lengkap ada di Sheet analitik, tab <b>Kabari</b>.</p>
+      <div class="status" id="kbStatus">Memuat&hellip;</div>
+      <div id="kbList" style="overflow-x:auto"></div>
+    </section>
     <div class="card setup" id="anSetup" hidden></div>
     <div class="card" id="anKeyBox" hidden>
       <h3>Masuk ke data analisa</h3>
@@ -2009,9 +2015,23 @@
     $('anRange').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.r === r));
   }
 
+  async function kbLoad(){
+    const st = $('kbStatus');
+    try{
+      const url = await trackUrl();
+      const j = await (await fetch(url + '?a=kabari&key=' + encodeURIComponent(adminKey))).json();
+      if(!j || !j.ok) throw new Error(j && j.error === 'key' ? 'Kata sandi admin ditolak' : 'Apps Script analitik belum versi terbaru');
+      const rows = j.rows || [];
+      if(!rows.length){ setStatus(st, '', 'Belum ada permintaan.'); $('kbList').innerHTML = ''; return; }
+      setStatus(st, 'ok', `<b>${rows.length}</b> permintaan terakhir (terbaru di atas).`);
+      const wa = r => { const msg = `Halo Kak ${r[1]}, kabar dari toko: ${r[4]}${r[5] ? ' warna ' + r[5] : ''}${r[6] ? ' ukuran ' + r[6] : ''} yang Kakak tanyakan sudah tersedia. Mau kami siapkan?`; return 'https://wa.me/' + String(r[2]).replace(/\D/g, '') + '?text=' + encodeURIComponent(msg); };
+      $('kbList').innerHTML = `<table class="tbl" style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th style="text-align:left;padding:6px">Waktu</th><th style="text-align:left;padding:6px">Nama</th><th style="text-align:left;padding:6px">Produk</th><th style="text-align:left;padding:6px">Warna</th><th style="text-align:left;padding:6px">Ukuran</th><th style="text-align:left;padding:6px">Toko</th><th></th></tr></thead><tbody>${rows.map(r => `<tr style="border-top:1px solid var(--line)"><td style="padding:6px;white-space:nowrap">${esc(r[0])}</td><td style="padding:6px">${esc(r[1])}<br><small style="color:var(--ink-soft)">${esc(r[2])}</small></td><td style="padding:6px">${esc(r[4])}<br><small style="color:var(--ink-soft)">${esc(r[3])}</small></td><td style="padding:6px">${esc(r[5])}</td><td style="padding:6px">${esc(r[6])}</td><td style="padding:6px">${esc(r[7])}</td><td style="padding:6px"><a class="btn" style="padding:6px 12px;text-decoration:none" href="${esc(wa(r))}" target="_blank" rel="noopener">Chat</a></td></tr>`).join('')}</tbody></table>`;
+    }catch(e){ setStatus(st, 'warn', esc(e.message || String(e))); }
+  }
   async function anInit(){
     if(anInit.started) return;
     anInit.started = true;
+    kbLoad();
     AN.url = await trackUrl();
     AN.key = adminKey;
     try{
