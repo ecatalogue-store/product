@@ -1003,6 +1003,33 @@
     .bh-row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:142px;overflow-x:auto;padding:8px 16px 16px;scrollbar-width:none;}
     .bh-row::-webkit-scrollbar{display:none;}
   }
+
+  /* ===== kartu Outlive di deretan Koleksi Utama & Promo ===== */
+  .feat.feat3{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .feat-card.outlive{background:radial-gradient(90% 120% at 100% 0%,rgba(201,216,138,.38) 0%,rgba(201,216,138,0) 55%),linear-gradient(140deg,#15181C,#2C3424);}
+  .feat-card.outlive:hover{filter:brightness(1.08);}
+  .feat-card.outlive .ft b{letter-spacing:.06em;}
+  .feat-card .ft small.fk{display:block;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#C9D88A;margin:0 0 2px;opacity:1;}
+  @media (max-width:760px){ .feat.feat3{grid-template-columns:1fr;} }
+
+  /* ===== tombol Beranda di header (PC) ===== */
+  .brandbar .brand-ic,.brandbar .app{cursor:pointer;}
+  .home-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:14px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;}
+  .home-btn:hover{border-color:var(--navy);background:var(--navy-tint);}
+  .home-btn:focus-visible{outline:3px solid var(--orange);outline-offset:2px;}
+  .home-btn[hidden]{display:none;}
+  @media (max-width:760px){ .home-btn{display:none !important;} }
+
+  /* ===== bilah kategori & filter ikut menempel saat di-scroll (PC) ===== */
+  @media (min-width:761px){
+    .controls{position:sticky;top:var(--bb-h,62px);z-index:45;transition:box-shadow .2s ease,padding .2s ease;}
+    .controls.stuck{box-shadow:0 12px 28px rgba(11,27,74,.14);background:rgba(246,248,252,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:0 0 var(--r-md) var(--r-md);padding-top:4px;}
+    .controls.stuck .tabs{margin-bottom:6px;}
+    .controls.stuck .tabs .tab{padding-top:8px;padding-bottom:8px;}
+    .controls.stuck .fb-label{display:none;}
+    .controls.stuck .filter-bar{padding-top:10px;padding-bottom:10px;}
+    .controls.stuck .subs{display:none;}
+  }
 </style>
 </head>
 <body>
@@ -1013,6 +1040,7 @@
   <div class="wrap">
     <svg class="brand-ic" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#0F3192"/><path d="M12 8h10l3.5 4.5V25h-17V12.5Z" fill="none" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/><path d="M8.5 12.5h17" stroke="#fff" stroke-width="2.3"/><path d="M21 16a4 4 0 0 1-8 0" fill="none" stroke="#E46636" stroke-width="2.3" stroke-linecap="round"/></svg>
     <div class="app">Katalog Produk<small>Toko area Jogja · Solo · Kedu</small></div>
+    <button type="button" class="home-btn" id="homeBtn" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Beranda</button>
     <button type="button" class="live" id="liveBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="livePanel" hidden><span class="ldot" aria-hidden="true"></span><span id="liveN">0</span><span class="lw">online</span></button>
     <button type="button" class="store-chip" id="storeChip" aria-label="Ganti toko">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 4.5 4h15L21 9.5"/><path d="M4 10v10h16V10"/><path d="M9 20v-6h6v6"/></svg>
@@ -1158,7 +1186,7 @@
   <div class="sheet-bd" id="sheetBd"></div>
   </div>
 
-  <div class="result-bar"><span class="rb-left"><button type="button" class="back-btn" id="backBtn"><span aria-hidden="true">&larr;</span> Pilih kategori</button><span id="resultTxt">Memuat katalog&hellip;</span></span><button type="button" class="reset-btn" id="resetBtn" hidden>Hapus semua filter</button></div>
+  <div class="result-bar"><span class="rb-left"><button type="button" class="back-btn" id="backBtn"><span aria-hidden="true">&larr;</span> Beranda</button><span id="resultTxt">Memuat katalog&hellip;</span></span><button type="button" class="reset-btn" id="resetBtn" hidden>Hapus semua filter</button></div>
   <div class="grid" id="grid" aria-live="polite"></div>
   <div class="more-wrap" id="moreWrap" hidden><button type="button" class="btn ghost" id="moreBtn">Tampilkan lebih banyak</button><small id="moreTxt"></small></div>
   </div>
@@ -2442,8 +2470,12 @@
     const used = new Set();
     if(D.all && nNew) feat += `<button type="button" class="feat-card new" data-go="new"><span class="fi">${imgTag(pickPhoto(av.filter(p => p.colors.some(c => c.d === 0 && c.im.length)), /^jacket$|^backpack$/, used), 120, '')}</span><span class="ft"><b>Koleksi Utama</b><span>Produk pilihan dengan harga normal</span></span><span class="fa" aria-hidden="true">&rarr;</span></button>`;
     if(nPromo) feat += `<button type="button" class="feat-card promo" data-go="promo"><span class="fi">${imgTag(pickPhoto(av.filter(p => p.colors.some(c => c.d > 0 && c.im.length)), /^shoes$|^backpack$/, used), 120, '')}</span><span class="ft"><b>Promo s.d. ${maxD}%</b><span>${esc((D.promo && D.promo.title) || 'Produk pilihan diskon')}</span></span><span class="fa" aria-hidden="true">&rarr;</span></button>`;
+    const olv = av.filter(p => p.grp.has('outlive'));
+    if(olv.length) feat += `<button type="button" class="feat-card outlive" data-go="grp" data-grp="outlive"><span class="fi">${imgTag(pickPhoto(olv.filter(p => p.colors.some(c => c.im.length)), /^backpack$|^jacket$/, used), 120, '')}</span><span class="ft"><small class="fk">Brand pilihan</small><b>OUTLIVE</b><span>Koleksi Outlive di toko kami</span></span><span class="fa" aria-hidden="true">&rarr;</span></button>`;
     $('feat').innerHTML = feat;
-    $('feat').style.gridTemplateColumns = (feat.match(/feat-card/g) || []).length < 2 ? '1fr' : '';
+    const nf = (feat.match(/feat-card/g) || []).length;
+    $('feat').style.gridTemplateColumns = nf < 2 ? '1fr' : '';
+    $('feat').classList.toggle('feat3', nf === 3);
     const tile = (cat, label, list, cls, pref) => `<button type="button" class="tile${cls ? ' ' + cls : ''}" data-go="${cat ? 'cat' : 'all'}"${cat ? ` data-cat="${cat}"` : ''}><span class="ti">${imgTag(pickPhoto(list, pref, used), 300, '')}</span><span class="tl"><b>${esc(label)}</b></span></button>`;
     const other = av.filter(p => p.cat === 'OTHER');
     const extra = [...new Set(av.map(p => p.cat))].filter(c => c !== 'OTHER' && !L3_ORDER.includes(c)).sort();
@@ -2472,8 +2504,8 @@
     // highlight brand Outlive
     const ol = av.filter(p => p.grp.has('outlive'));
     $('qcOutlive').hidden = !ol.length;
-    $('brandHl').hidden = !ol.length;
-    if(ol.length){
+    $('brandHl').hidden = true;
+    if(false){
       const pick = []; const seenG = new Set();
       ol.slice().sort((a, b) => (view(b).maxD - view(a).maxD) || 0).forEach(p => { if(pick.length < 4 && !seenG.has(p.g)){ const v = view(p); const c = v && (v.cols.find(x => x.im.length)); if(c){ pick.push([p, c]); seenG.add(p.g); } } });
       $('brandHl').innerHTML = `<button type="button" class="bh-main" data-go="grp" data-grp="outlive"><span class="bh-tx"><small>Brand pilihan</small><b>OUTLIVE</b><span>Koleksi Outlive yang ada di toko kami. Cek stok &amp; promonya di sini.</span><i>Lihat koleksi Outlive &rarr;</i></span></button>
@@ -2531,6 +2563,7 @@
   function showMode(){
     $('landing').hidden = S.browse;
     $('browse').hidden = !S.browse;
+    $('homeBtn').hidden = !S.browse;
   }
   function enterBrowse(o, push){
     o = o || {};
@@ -2786,6 +2819,22 @@
     $('landQ').value = '';
     lastQ = q; track('search', Object.assign({q, r: lastCount}, storeInfo(S.store)));
   });
+
+  // ---------- kembali ke beranda (logo, judul, tombol Beranda) ----------
+  function toHome(){
+    if(!S.browse){ window.scrollTo({top: 0, behavior: 'smooth'}); return; }
+    if(history.state && history.state.kp === 'browse') history.back(); else goLanding();
+    window.scrollTo({top: 0});
+  }
+  $('homeBtn').addEventListener('click', toHome);
+  document.querySelectorAll('.brandbar .brand-ic, .brandbar .app').forEach(el => { el.setAttribute('title', 'Ke beranda'); el.addEventListener('click', toHome); });
+  // bilah filter menempel: beri bayangan & ringkas saat sudah menempel
+  (function(){
+    const c = $('controls'); if(!c) return;
+    let raf = 0;
+    const chk = () => { raf = 0; if(!S.browse){ c.classList.remove('stuck'); return; } const top = parseFloat(getComputedStyle(c).top) || 0; c.classList.toggle('stuck', c.getBoundingClientRect().top <= top + 1 && window.scrollY > 80); };
+    window.addEventListener('scroll', () => { if(!raf) raf = requestAnimationFrame(chk); }, {passive: true});
+  })();
   $('backBtn').addEventListener('click', () => {
     if(history.state && history.state.kp === 'browse') history.back();
     else goLanding();
