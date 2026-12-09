@@ -691,7 +691,7 @@
   .pg-big small{font-size:11px;font-weight:700;letter-spacing:0;opacity:.75;margin-bottom:2px;}
   .pg-big > span{display:flex;align-items:flex-start;}
   .pg-big sup{font-size:.45em;color:#FFB48A;margin:2px 0 0 2px;line-height:1;}
-  .pg-chips{display:flex;gap:6px;overflow-x:auto;padding:0 18px 16px;scrollbar-width:none;}
+  .pg-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 16px;}
   .pg-chips::-webkit-scrollbar{display:none;}
   .pg-chips button{flex:none;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:13px;font-weight:800;border-radius:999px;padding:6px 13px;cursor:pointer;}
   .pg-chips button:hover{background:#fff;color:var(--navy);}
@@ -929,7 +929,13 @@
     .ser .st i{margin-top:8px;}
     .ser .si{width:80px;height:80px;border-radius:16px;}
     .live{padding:7px 10px;font-size:12.5px;border-radius:12px;}
-    .qchips{flex-wrap:nowrap;overflow-x:auto;margin:-4px -14px 18px;padding:0 14px 4px;scrollbar-width:none;}
+    .qchips{flex-wrap:wrap;gap:6px;margin:-4px 0 18px;}
+    .qchips button{padding:6px 11px;font-size:12.5px;}
+    .qchips span{width:100%;}
+    .rail.lgrid .mini .mb{padding:7px 8px 9px;}
+    .rail.lgrid .mini .mn{font-size:11.5px;}
+    .rail.lgrid .mini .mp{font-size:12.5px;}
+    .rail.lgrid .mini .mi .md{font-size:10px;top:6px;left:6px;padding:2px 5px;}
     .qchips::-webkit-scrollbar{display:none;}
     .qchips button{flex:none;}
   }
@@ -1036,6 +1042,16 @@
     .near-btn.sm{flex:none;}
   }
 
+  .mapcard[hidden]{display:none !important;}
+  /* deretan produk di beranda tampil sebagai grid (tanpa geser ke samping) */
+  .rail.lgrid{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible;scroll-snap-type:none;padding:2px 0 4px;margin:0;}
+  #recentRail.lgrid > :nth-child(n+7){display:none;}
+  .rail.lgrid > :nth-child(n+13){display:none;}
+  @media (max-width:760px){
+    .rail.lgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+    .rail.lgrid > :nth-child(n+5){display:none;}
+    #recentRail.lgrid > :nth-child(n+3){display:none;}
+  }
   .mapcard{position:relative;display:grid;grid-template-columns:1.1fr 1fr;gap:0;margin:0 0 26px;background:#fff;border-radius:var(--r-md);box-shadow:var(--shadow);overflow:hidden;min-height:200px;}
   .mc-map{position:relative;background:linear-gradient(135deg,#E3EAF6,#F3F6FB);min-height:200px;z-index:0;}
   .mc-map .leaflet-control-container{display:none;}
@@ -1439,9 +1455,15 @@
     <div class="qchips" id="qchips"><span>Sering dicari:</span><button type="button" data-qc="carrier">Carrier</button><button type="button" data-qc="jaket">Jaket</button><button type="button" data-qc="sepatu gunung">Sepatu gunung</button><button type="button" data-qc="sandal">Sandal</button><button type="button" data-qc="tas laptop">Tas laptop</button><button type="button" data-qc="tas selempang">Tas selempang</button><button type="button" data-qc="topi">Topi</button><button type="button" data-qc="tenda">Tenda</button><button type="button" data-qc="outlive" id="qcOutlive" hidden>Outlive</button></div>
     <div class="brands" id="brands" hidden></div>
     <div class="lsec promo-sec" id="promoSec" hidden><div class="lsec-h"><h3>Promo bulan ini</h3><small id="promoEnd"></small></div><div class="pgrps" id="promoGrp"></div></div>
+    <div class="lsec"><div class="lsec-h"><h3>Belanja per kategori</h3></div><div class="tiles" id="tiles"></div></div>
+    <div class="lsec" id="actSec"><div class="lsec-h"><h3>Belanja sesuai kegiatan</h3></div><div class="acts" id="acts"></div></div>
+    <div class="series" id="series"></div>
+    <div class="lsec" id="newSec" hidden><div class="lsec-h"><h3>Baru di toko</h3><small>2 minggu terakhir</small><button type="button" class="lk" data-go="grp" data-grp="baru">Lihat semua &rsaquo;</button></div><div class="rail lgrid" id="newRail"></div></div>
+    <div class="lsec" id="recentSec" hidden><div class="lsec-h"><h3>Baru saja kamu lihat</h3><button type="button" class="lk" data-act="clear-recent">Hapus</button></div><div class="rail lgrid" id="recentRail"></div></div>
+    <div class="lsec" id="topSec" hidden><div class="lsec-h"><h3>Terlaris di toko</h3><small>30 hari terakhir</small><button type="button" class="lk" data-go="grp" data-grp="terlaris">Lihat semua &rsaquo;</button></div><div class="rail lgrid" id="topRail"></div></div>
     <div class="feat" id="feat" hidden></div>
     <div class="brandhl" id="brandHl" hidden></div>
-    <div class="mapcard" id="mapCard">
+    <div class="mapcard" id="mapCard" hidden>
       <div class="mc-map" id="miniMap" aria-hidden="true"></div>
       <div class="mc-tx">
         <small>Peta toko</small>
@@ -1451,13 +1473,7 @@
       </div>
       <button type="button" class="mc-hit" data-map aria-label="Buka peta toko"></button>
     </div>
-    <div class="lsec" id="recentSec" hidden><div class="lsec-h"><h3>Baru saja kamu lihat</h3><button type="button" class="lk" data-act="clear-recent">Hapus</button></div><div class="rail" id="recentRail"></div></div>
-    <div class="lsec" id="topSec" hidden><div class="lsec-h"><h3>Terlaris di toko</h3><small>30 hari terakhir</small><button type="button" class="lk" data-go="grp" data-grp="terlaris">Lihat semua &rsaquo;</button></div><div class="rail" id="topRail"></div></div>
-    <div class="lsec" id="newSec" hidden><div class="lsec-h"><h3>Baru di toko</h3><small>2 minggu terakhir</small><button type="button" class="lk" data-go="grp" data-grp="baru">Lihat semua &rsaquo;</button></div><div class="rail" id="newRail"></div></div>
-    <div class="lsec" id="actSec"><div class="lsec-h"><h3>Belanja sesuai kegiatan</h3></div><div class="acts" id="acts"></div></div>
-    <div class="series" id="series"></div>
     <div class="lsec" id="popSec" hidden><div class="lsec-h"><h3>Paling sering dilihat</h3><small>7 hari terakhir</small></div><div class="rail" id="popRail"></div></div>
-    <div class="lsec"><div class="lsec-h"><h3>Kategori</h3></div><div class="tiles" id="tiles"></div></div>
     <div class="trust"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg><p><b>Katalog resmi hanya di <span class="trust-url" id="trustUrl">ecatalogue-store.github.io/product</span></b>Pembayaran hanya di kasir toko. Kami tidak pernah meminta transfer ke rekening pribadi.</p></div>
   </section>
 
@@ -1525,8 +1541,9 @@
     const k = b.dataset.bn;
     if(k === 'home'){ if(browsing() && $('backBtn')) $('backBtn').click(); else window.scrollTo({top: 0, behavior: 'smooth'}); }
     if(k === 'search'){ const i = browsing() ? $('q') : $('landQ'); if(i){ i.scrollIntoView({block: 'center', behavior: 'smooth'}); setTimeout(() => i.focus({preventScroll: true}), 250); } }
-    if(k === 'promo'){ const p = $('promoBtn'); if(p && !$('promoCard').hidden){ if(p.getAttribute('aria-pressed') !== 'true') p.click(); } else window.scrollTo({top: 0, behavior: 'smooth'}); }
-    if(k === 'store'){ MAP.open(); }
+    if(k === 'promo'){ const p = $('promoBtn'); if(p && p.getAttribute('aria-pressed') !== 'true') p.click(); }
+    /* peta toko + langsung cari toko terdekat (tombol yang sama dengan kartu Peta toko di beranda) */
+    if(k === 'store'){ const t = document.querySelector('#mapCard [data-near][data-openmap]'); if(t) t.click(); }
     if(k === 'cart'){ $('cartBtn').click(); }
     setTimeout(mark, 300);
   });
@@ -2867,7 +2884,7 @@
     const nPromo = av.filter(p => p.colors.some(c => c.d > 0)).length;
     const maxD = Math.max(0, ...av.flatMap(p => p.colors.map(c => c.d)));
     const where = S.store >= 0 ? ' di ' + D.stores[S.store].name : '';
-    $('landSub').textContent = `Cari produk, pilih kegiatan, atau lihat koleksi utama dan promo${where}.`;
+    $('landSub').textContent = `Cari produk, pilih brand, promo, atau kategori${where}.`;
     let feat = '';
     const used = new Set();
     const eig = av.filter(p => p.grp.has('eiger')), olv0 = av.filter(p => p.grp.has('outlive'));
@@ -2964,7 +2981,7 @@
     $('newRail').innerHTML = newL.join(''); $('newSec').hidden = newL.length < 3;
     const pop = POP.map(x => byG.get(x.g) && !seen.has(x.g) ? miniHtml(byG.get(x.g), x.k) : '').filter(Boolean).slice(0, 12);
     $('popRail').innerHTML = pop.join('');
-    $('popSec').hidden = pop.length < 4;
+    $('popSec').hidden = true;
   }
   async function loadPopular(){
     if(!TRACK_URL || isPreview) return;
@@ -3619,7 +3636,7 @@
         <div class="pp-act">${S.store === i ? '<span style="font-weight:800;color:#126B47">&#10003; Toko pilihan</span>' : `<button type="button" class="pick" data-pick="${i}">Pilih toko ini</button>`}<a href="${mapsUrl(i)}" target="_blank" rel="noopener" data-tr="maps" data-si="${i}" data-src="peta">Rute</a>${s.wa ? `<a href="${waUrl(s.wa, waStoreText(i))}" target="_blank" rel="noopener" data-tr="wa" data-si="${i}" data-src="peta">WhatsApp</a>` : ''}</div>`;
     }
     api.paint = function(fit){
-      if(!map) return;
+      if(!map){ if(api.on) list(nearestStores()); return; }
       layer.clearLayers(); marks = {};
       const near = nearestStores();
       const kmOf = {}; near.forEach((x, n) => { kmOf[x.i] = x; x.n = n + 1; });
