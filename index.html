@@ -2731,7 +2731,7 @@
         <div>
           <button type="button" class="cname2" data-cart-open="${i}">${esc(p.n)}</button>
           <div class="cvar">${esc(colorInfo(c.k)[0])}${x.z !== 'NOS' ? ' · Ukuran ' + esc(sizeLabel(x.z)) : ''}</div>
-          ${(() => { const pr = cartPrice(x, cartStore); return `<div class="cprice"><b class="num">${rp(pr.net)}</b>${pr.d ? `<s class="num">${rp(c.p)}</s> <span class="pill" style="font-size:11px">-${pr.d}%</span>` : ''}</div>${pr.b2 ? `<div class="sp-tag">${cartB2(cartStore, CART) ? 'Promo beli 2 diskon ' + pr.d : 'Beli 2 jadi diskon ' + pr.d2}%</div>` : ''}`; })()}
+          ${(() => { const pr = cartPrice(x, cartStore); return `<div class="cprice"><b class="num">${rp(pr.net)}</b>${pr.d ? `<s class="num">${rp(c.p)}</s> <span class="pill" style="font-size:11px">-${pr.d}%</span>` : ''}</div>${pr.b2 ? `<div class="sp-tag">${cartB2(cartStore, CART) ? '✓ Promo beli 2: diskon ' + pr.d + '%' : 'Tambah 1 barang promo lagi (boleh beda artikel), jadi diskon ' + pr.d2 + '%'}</div>` : ''}`; })()}
           ${stat}
           <div class="crow">
             <span class="qty"><button type="button" data-cart-q="${i}" data-d="-1" aria-label="Kurangi" ${x.q <= 1 ? 'disabled' : ''}>&minus;</button><span aria-live="polite">${x.q}</span><button type="button" data-cart-q="${i}" data-d="1" aria-label="Tambah" ${x.q >= CART_MAX_QTY ? 'disabled' : ''}>+</button></span>
@@ -2746,12 +2746,14 @@
     // footer
     let foot = '';
     if(cartStore < 0){
-      foot = `<a class="wa-big dis" aria-disabled="true">Pilih toko dulu</a>`;
+      const tq = cartTierQty(-1, CART);
+      if(tq) foot += `<div class="b2note" style="margin:0 0 10px">${tq >= 2 ? `<b>Promo Beli 2 aktif:</b> ${tq} barang promo di keranjang, semua diskon ${SPC().d2}% (boleh beda artikel).` : `Promo Beli 1 &amp; Beli 2: tambah 1 barang promo lagi (boleh beda artikel) supaya semuanya diskon ${SPC().d2}%.`}</div>`;
+      foot += `<a class="wa-big dis" aria-disabled="true">Pilih toko dulu</a>`;
     }else{
       const s = D.stores[cartStore];
       const ok = CART.filter(x => stockAt(x, cartStore) > 0);
       const total = ok.reduce((a, x) => a + cartPrice(x, cartStore).net * x.q, 0);
-      if(ok.some(x => cartPrice(x, cartStore).b2)) foot += `<div class="b2note" style="margin:0 0 10px">Promo ${esc(s.name)}: beli 1 diskon ${SPC().d1}%, beli 2 atau lebih diskon ${SPC().d2}% untuk produk berlabel promo toko.</div>`;
+      if(ok.some(x => cartPrice(x, cartStore).b2)){ const tq = cartTierQty(cartStore, ok); foot += `<div class="b2note" style="margin:0 0 10px">${tq >= 2 ? `<b>Promo Beli 2 aktif:</b> ${tq} barang promo ready di ${esc(s.name)}, semua diskon ${SPC().d2}% (boleh beda artikel).` : `Promo Beli 1 &amp; Beli 2: tambah 1 barang promo lagi (boleh beda artikel) supaya semuanya diskon ${SPC().d2}%.`}</div>`; }
       foot += `<div class="cart-total"><span>Perkiraan total (${ok.length} produk ready)</span><b class="num">${rp(total)}</b></div>`;
       if(!ok.length) foot += `<a class="wa-big dis" aria-disabled="true">Tidak ada produk ready di toko ini</a>`;
       else if(!s.wa) foot += `<a class="wa-big" href="${mapsUrl(cartStore)}" target="_blank" rel="noopener">Lihat lokasi ${esc(s.name)}</a>`;
@@ -2764,7 +2766,11 @@
 
   // jumlah barang promo bertingkat yang ready di toko tujuan; 2 pcs atau lebih = semua dapat diskon beli 2
   function cartB2(si, items){
-    return items.filter(x => stockAt(x, si) > 0 && tierAt(itemColor(x).c, si)).reduce((a, x) => a + x.q, 0) >= 2;
+    return cartTierQty(si, items) >= 2;
+  }
+  // jumlah barang (boleh beda artikel) yang masuk grup promo bertingkat; toko belum dipilih = semua barang di keranjang
+  function cartTierQty(si, items){
+    return items.filter(x => (si < 0 || stockAt(x, si) > 0) && tierAt(itemColor(x).c, si)).reduce((a, x) => a + x.q, 0);
   }
   const cartPrice = (x, si) => priceAt(itemColor(x).c, si, cartB2(si, CART));
 
@@ -2779,10 +2785,12 @@
       const warna = colorInfo(c.k)[0] + (COLOR[c.k] ? ' (' + c.k + ')' : '');
       lines.push(`${i + 1}. *${p.n}*`);
       lines.push(`   Warna: ${warna}${x.z !== 'NOS' ? ' | Ukuran: ' + sizeLabel(x.z) : ''} | Jumlah: ${x.q}`);
-      lines.push(`   Artikel: ${artOf(c, x.z) || p.g + '.' + c.k} | ${rp(pr.net)}${pr.d ? ' (-' + pr.d + '%)' : ''}${pr.b2 ? ' promo beli ' + (cartB2(si, CART) ? '2' : '1') : ''}`);
+      lines.push(`   Artikel: ${artOf(c, x.z) || p.g + '.' + c.k}`);
+      lines.push(`   Harga: ${rp(pr.net)}${x.q > 1 ? ' x ' + x.q : ''}${pr.d ? ' (normal ' + rp(c.p) + ', diskon ' + pr.d + '%' + (pr.b2 ? ' promo Beli ' + (cartB2(si, items) ? '2' : '1') : '') + ')' : ''}`);
     });
     lines.push('', `Perkiraan total: ${rp(total)}`);
-    if(items.some(x => cartPrice(x, si).b2)) lines.push(`(Promo ${s.name}: beli 1 diskon ${SPC().d1}%, beli 2 diskon ${SPC().d2}%)`);
+    const tq = cartTierQty(si, items);
+    if(tq) lines.push(tq >= 2 ? `(Promo Beli 1 & Beli 2: ${tq} barang promo, semua diskon ${SPC().d2}%)` : `(Promo Beli 1 & Beli 2: beli 1 diskon ${SPC().d1}%, beli 2 atau lebih diskon ${SPC().d2}%)`);
     lines.push('', 'Mohon info ketersediaannya. Terima kasih.');
     return lines.join('\n');
   }
