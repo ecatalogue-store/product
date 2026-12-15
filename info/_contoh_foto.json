@@ -1,96 +1,109 @@
 {
  "g": "910010803",
- "hasil": {},
- "struktur": {
-  "pageProps": {
-   "dehydratedState": {
-    "mutations": [],
-    "queries": [
-     {
-      "state": {
-       "data": {
-        "jsonapi": {
-         "version": "…"
-        },
-        "data": {
-         "type": "…",
-         "id": "…",
-         "attributes": "…"
-        }
-       },
-       "dataUpdateCount": 1,
-       "dataUpdatedAt": 1797326393696,
-       "error": null,
-       "errorUpdateCount": 0,
-       "errorUpdatedAt": 0,
-       "fetchFailureCount": 0,
-       "fetchFailureReason": null,
-       "fetchMeta": null,
-       "isInvalidated": false,
-       "status": "success",
-       "fetchStatus": "idle"
-      },
-      "queryKey": [
-       "product",
-       "(3 item)"
-      ],
-      "queryHash": "[\"product\",\"slug\",\"ws-maples-ls-tees\"]"
-     },
-     "(11 item)"
-    ]
-   }
-  },
-  "userAgentString": "Mozilla/5.0 (katalog toko; robot info produk)",
-  "nonce": "ZjZhODJhODItNmUwYy00MmY4LTg3ZWQtNjljZmYzNDc3MTc2",
-  "dehydratedState": {
-   "mutations": [],
-   "queries": [
-    {
-     "state": {
-      "data": {
-       "jsonapi": {
-        "version": "1.0"
-       },
-       "data": [
-        {
-         "type": "…",
-         "id": "…",
-         "attributes": "…"
-        },
-        "(7 item)"
-       ]
-      },
-      "dataUpdateCount": 1,
-      "dataUpdatedAt": 1797326393648,
-      "error": null,
-      "errorUpdateCount": 0,
-      "errorUpdatedAt": 0,
-      "fetchFailureCount": 0,
-      "fetchFailureReason": null,
-      "fetchMeta": null,
-      "isInvalidated": false,
-      "status": "success",
-      "fetchStatus": "idle"
-     },
-     "queryKey": [
-      "top-menu",
-      "(1 item)"
-     ],
-     "queryHash": "[\"top-menu\"]"
-    },
-    "(1 item)"
+ "warna_katalog": [
+  [
+   "LBL",
+   [
+    "018",
+    "017",
+    "016",
+    "019",
+    "020"
    ]
+  ],
+  [
+   "BLK",
+   [
+    "003",
+    "002",
+    "001",
+    "004",
+    "005"
+   ]
+  ],
+  [
+   "BEI",
+   [
+    "013",
+    "012",
+    "011",
+    "014",
+    "015"
+   ]
+  ]
+ ],
+ "hasil": {},
+ "atribut": {
+  "name": "WOMEN MAPLES LS TEES",
+  "productSku": "910010803",
+  "slug": "ws-maples-ls-tees",
+  "description": "<p>Dirancang dengan potongan ramping yang pas di badan, kaus lengan panjang wanita WS Mapl",
+  "shortDescription": "<P></P>",
+  "material": "<p>81% Polyester<br>19% Spandex</p>",
+  "dimension": "<p>38 x 57 x 1 cm</p>",
+  "weight": "270",
+  "rating": 5,
+  "ratingCount": 1,
+  "soldCount": 12,
+  "careInstruction": "<p>1. Cuci dengan mesin bersuhu dingin (30°C), putaran normal.&nbsp;<br>2. Jangan gunakan ",
+  "features": "<p>• Bahan yang cepat kering dan anti bau&nbsp;<br>• Desain yang ringan dan mulus untuk ke",
+  "activityRating": [],
+  "performanceRating": [],
+  "currentDate": "2026-12-15T09:36:40.155+00:00",
+  "sizeGuide": "https://d1yutv2xslo29o.cloudfront.net/product/size-guide/image/ab0ef425-9bd8-4f32-9db9-282",
+  "gender": "WANITA",
+  "url": "https://www.eigeradventure.com/d/ws-maples-ls-tees",
+  "activity": {
+   "id": 6,
+   "name": "Daily Wear",
+   "slug": "daily-wear",
+   "description": null
   },
-  "deviceInfo": {
-   "isAndroid": false,
-   "isDesktop": true,
-   "isIOS": false,
-   "isMobile": false,
-   "isSmartTV": false,
-   "isTablet": false
+  "category": {
+   "id": 1,
+   "name": "Apparel",
+   "slug": "apparel"
   },
-  "isMaintenanceMode": false,
-  "hasIsAuthCookie": false,
-  "__N_SSP": true
+  "subCategory": {
+   "id": 4,
+   "name": "Top",
+   "slug": "top"
+  },
+  "type": {
+   "id": 16,
+   "name": "Kaus (Lengan Panjang)",
+   "slug": "t-shirt-long-sleeves"
+  },
+  "brand": null,
+  "technology": [],
+  "attributions": [],
+  "basicInformations": [],
+  "productCertification": [],
+  "productDetail": {
+   "specification": [
+    {
+     "id": 2910,
+     "attributeId": "b694012f-72a4-43b6-ac53-d60636276203",
+     "externalId": null,
+     "code": "PRODUCT_WEIGHT",
+     "name": "Product Weight",
+     "attributeTypeCode": "TEXT_FIELD",
+     "value": "270",
+     "mandatory": false
+    }
+   ],
+   "productMaterial": [
+    {
+     "id": 2875,
+     "attributeId": "material",
+     "sequenceNumber": 1,
+     "label": "Main Material",
+     "value": "<p>81% Polyester<br>19% Spandex</p>"
+    }
+   ],
+   "productTechnical": []
+  },
+  "isNewRelease": false,
+  "isLifetimeWarranty": false
  }
 }
