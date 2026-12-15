@@ -1908,7 +1908,7 @@
   let BASES = ['https://id-live.slatic.net/p/'];
   function imgUrl(code){
     if(typeof code !== 'string') return null;
-    if(/^https:\/\/[a-z0-9.-]+\.(slatic\.net|lazada\.co\.id|lazada\.com)\//i.test(code)) return code;
+    if(/^https:\/\/[a-z0-9.-]+\.(slatic\.net|lazada\.co\.id|lazada\.com|cloudfront\.net|eigeradventure\.com)\//i.test(code)) return code;
     const m = /^(?:(\d+):)?([0-9a-f]{32})$/.exec(code);
     if(!m) return null;
     const b = BASES[Number(m[1] || 0)];
@@ -4017,11 +4017,14 @@
   const INFO = new Map();
   async function loadExtras(){
     const t = Math.floor(Date.now() / 600000);
-    const [a, b] = await Promise.all([
+    const [a, b, f] = await Promise.all([
       fetch(ROOT + 'info/index.json?t=' + t).then(r => r.ok ? r.json() : {}).catch(() => ({})),
-      fetch(ROOT + 'info/pertama.json?t=' + t).then(r => r.ok ? r.json() : {}).catch(() => ({}))
+      fetch(ROOT + 'info/pertama.json?t=' + t).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+      fetch(ROOT + 'info/foto.json?t=' + t).then(r => r.ok ? r.json() : {}).catch(() => ({}))
     ]);
     INFO_IDX = a || {}; PERTAMA = b || {};
+    // foto dari eigeradventure.com (robot) untuk warna yang belum punya foto
+    if(f) P.forEach(p => p.colors.forEach(c => { if(!c.im.length && Array.isArray(f[p.g + '.' + c.k]) && f[p.g + '.' + c.k].length) c.im = f[p.g + '.' + c.k].slice(0, 6); }));
     const batas = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
     P.forEach(p => { const d = PERTAMA[p.g]; p.newAt = d || ''; if(d && d >= batas) p.grp.add('baru'); });
     if(!S.browse) renderLanding(); else render();
