@@ -6,7 +6,9 @@ Robot katalog (dijalankan GitHub Actions, lihat .github/workflows/info-produk.ym
    perawatan, garansi, panduan ukuran) -> info/<generic>.json + info/index.json.
    Diambil bertahap & sopan (beberapa ratus artikel per putaran), artikel yang sudah ada tidak diambil ulang.
 2. Tanggal pertama artikel muncul di katalog -> info/pertama.json (untuk "Baru di toko").
-3. Halaman pratinjau per produk p/<generic>/index.html (judul, harga & foto saat link dibagikan di WhatsApp)
+3. Foto produk dari eigeradventure.com untuk warna yang belum punya foto di katalog -> info/foto.json
+   (kunci "generic.kodewarna", berisi daftar URL foto). Dicocokkan lewat no. artikel 12 digit / nama warna.
+4. Halaman pratinjau per produk p/<generic>/index.html (judul, harga & foto saat link dibagikan di WhatsApp)
    + sitemap.xml. Halaman ini langsung membuka produknya di katalog.
 Tidak memakai pustaka tambahan (hanya Python standar).
 """
@@ -129,6 +131,75 @@ def detail(slug):
     if not sgu and a and re.match(r'^https://d1yutv2xslo29o\.cloudfront\.net/\S+\.(jpe?g|png|webp)$', str(a.get('sizeGuide') or ''), re.I): sgu = a['sizeGuide']
     return st, a, sgu
 
+# ---------- foto produk ----------
+FOTO_RE = re.compile(r'^https://[a-z0-9.-]*(?:cloudfront\.net|eigeradventure\.com)/\S+?\.(?:jpe?g|png|webp)(?:\?\S*)?$', re.I)
+LEWATI = ('technolog', 'sizeguide', 'size_guide', 'activity', 'banner', 'icon', 'logo', 'seo', 'breadcrumb', 'related', 'recommend', 'category', 'brand', 'meta', 'campaign', 'promo')
+# kode warna toko -> kata warna (Inggris/Indonesia) yang mungkin dipakai situs
+WARNA = {'BLK': 'black hitam', 'WHT': 'white putih', 'OWH': 'off white', 'NAV': 'navy', 'BLU': 'blue biru', 'DBL': 'dark blue', 'LBL': 'light blue',
+  'GRY': 'grey gray abu', 'LGY': 'light grey light gray', 'DGR': 'dark grey dark gray', 'CHR': 'charcoal', 'OLI': 'olive', 'DOL': 'dark olive',
+  'GRE': 'green hijau', 'DGN': 'dark green', 'KHK': 'khaki', 'BEI': 'beige', 'BGE': 'beige', 'CRE': 'cream krem', 'BRW': 'brown coklat',
+  'DBR': 'dark brown', 'TAN': 'tan', 'RED': 'red merah', 'MAR': 'maroon', 'BUR': 'burgundy', 'ORA': 'orange oranye', 'YEL': 'yellow kuning',
+  'MUS': 'mustard', 'PNK': 'pink', 'PUR': 'purple ungu', 'LIL': 'lilac', 'TOS': 'tosca', 'TEA': 'teal', 'MIN': 'mint', 'SGE': 'sage',
+  'PEC': 'peach', 'SAL': 'salmon', 'CAF': 'cafe', 'COF': 'coffee', 'TAU': 'taupe'}
+
+def _varian(o, kunci, calon):
+    """Telusuri JSON: kembalikan (foto, sku12, teks warna) dari subtree; simpan subtree yang punya foto sebagai calon varian."""
+    if isinstance(o, str):
+        if FOTO_RE.match(o): return [o], set(), set()
+        if re.fullmatch(r'\d{12}', o): return [], {o}, set()
+        return [], set(), set()
+    if isinstance(o, list):
+        F, K, W = [], set(), set()
+        for x in o:
+            f, k, w = _varian(x, kunci, calon); F += f; K |= k; W |= w
+        return F, K, W
+    if isinstance(o, dict):
+        F, K, W = [], set(), set()
+        for k, v in o.items():
+            kl = str(k).lower()
+            if any(x in kl for x in LEWATI): continue
+            if ('color' in kl or 'warna' in kl or 'colour' in kl) and isinstance(v, (str, int)): W.add(str(v).strip().lower())
+            if isinstance(v, dict) and ('color' in kl or 'warna' in kl):
+                for vv in v.values():
+                    if isinstance(vv, str): W.add(vv.strip().lower())
+            f, kk, w = _varian(v, kl, calon); F += f; K |= kk; W |= w
+        if F and (K or W): calon.append((F, K, W))
+        return F, K, W
+    return [], set(), set()
+
+def foto_dari(t, item):
+    """Foto per warna katalog dari JSON halaman produk eigeradventure."""
+    try: j = json.loads(t)
+    except Exception: return {}
+    calon = []
+    semua, _, _ = _varian(j, '', calon)
+    semua = list(dict.fromkeys(semua))
+    calon.sort(key=lambda c: len(c[0]))          # varian paling spesifik dulu
+    out = {}
+    cols = item.get('c') or []
+    for c in cols:
+        if c.get('im'): continue
+        g, k = item['g'], c['k']
+        arts = {g + a for x in (c.get('a') or []) for a in str(x).split('/') if a}
+        kata = (WARNA.get(k, '') + ' ' + k.lower()).split()
+        pilih = None
+        for F, K, W in calon:
+            if arts and K & arts: pilih = F; break
+        if not pilih:
+            for F, K, W in calon:
+                if any(w == k.lower() or any(kt == w or (len(kt) > 3 and kt in w.split()) for kt in kata) for w in W): pilih = F; break
+        if not pilih and len(cols) == 1 and semua: pilih = semua
+        if pilih: out[g + '.' + k] = list(dict.fromkeys(pilih))[:4]
+    return out
+
+def ringkas(o, d=0):
+    """Ringkasan struktur JSON (untuk memperbaiki pencocokan foto bila situs berubah)."""
+    if d > 7: return '…'
+    if isinstance(o, dict): return {k: ringkas(v, d + 1) for k, v in list(o.items())[:30]}
+    if isinstance(o, list): return [ringkas(o[0], d + 1), f'({len(o)} item)'] if o else []
+    if isinstance(o, str): return o[:90]
+    return o
+
 def info_dari(a, sg, slug):
     tek = []
     for t in (a.get('technology') or [])[:8]:
@@ -201,7 +272,53 @@ def utama():
     tulis('info/index.json', idx)
     print(f'Info produk: {len(antre)} dicek, {ketemu} ketemu, {blok} ditolak situs; total punya info: {len(idx)} dari {len(gens)}')
 
-    # ---- 3. halaman pratinjau per produk + sitemap ----
+    # ---- 3. foto dari eigeradventure untuk warna tanpa foto ----
+    foto = baca('info/foto.json', {})
+    fst = baca('info/foto_status.json', {})
+    perlu = []
+    for it in items:
+        st = status.get(it['g'])
+        if not st or st[0] != 'ok': continue
+        kosong = [c for c in (it.get('c') or []) if not c.get('im') and (it['g'] + '.' + c['k']) not in foto]
+        kosong = [c for c in kosong if (it['g'] + '.' + c['k']) not in fst or (fst[it['g'] + '.' + c['k']][0] == 'no' and fst[it['g'] + '.' + c['k']][1] < batas)]
+        if kosong: perlu.append(it)
+    perlu = perlu[:int(os.environ.get('MAKS_FOTO', '250'))]
+    dapat = 0
+    def ambil_foto(it):
+        u = baca(f'info/{it["g"]}.json', {}).get('u', '')
+        slug = u.rsplit('/d/', 1)[-1] if '/d/' in u else ''
+        if not slug or time.time() - MULAI > BATAS_DETIK + 600: return it, None, None
+        url = f'{WEB}/_next/data/{build_id()}/id/d/' + urllib.parse.quote(slug) + '.json'
+        st, t = ambil(url, json_=False)
+        if st == 404:
+            st, t = ambil(f'{WEB}/_next/data/{build_id(True)}/id/d/' + urllib.parse.quote(slug) + '.json', json_=False)
+        return it, t, st
+    if perlu:
+        try:
+            build_id()
+            contoh = os.path.exists('info/_contoh_foto.json')
+            with ThreadPoolExecutor(SEJALAN) as ex:
+                for it, t, st in ex.map(ambil_foto, perlu):
+                    if st in (403, 429) or t is None: continue
+                    hasil = foto_dari(t, it)
+                    if not contoh:
+                        try: tulis('info/_contoh_foto.json', {'g': it['g'], 'hasil': hasil, 'struktur': ringkas(json.loads(t))}, True); contoh = True
+                        except Exception: pass
+                    for c in it.get('c') or []:
+                        if c.get('im'): continue
+                        key = it['g'] + '.' + c['k']
+                        if key in hasil: foto[key] = hasil[key]; fst[key] = ['ok', HARI_INI]; dapat += 1
+                        else: fst[key] = ['no', HARI_INI]
+        except Exception as e:
+            print('Pencarian foto dihentikan:', e)
+    # buang foto warna yang sudah punya foto sendiri di katalog / sudah tidak ada
+    ada_k = {it['g'] + '.' + c['k']: bool(c.get('im')) for it in items for c in (it.get('c') or [])}
+    foto = {k: v for k, v in foto.items() if k in ada_k and not ada_k[k]}
+    tulis('info/foto.json', foto)
+    tulis('info/foto_status.json', fst)
+    print(f'Foto: {len(perlu)} produk dicek, {dapat} warna dapat foto; total warna dengan foto dari situs: {len(foto)}')
+
+    # ---- 4. halaman pratinjau per produk + sitemap ----
     bases = K.get('bases') or ['https://id-live.slatic.net/p/']
     def foto(code):
         m = re.match(r'^(?:(\d+):)?([0-9a-f]{32})$', str(code or ''))
@@ -210,6 +327,7 @@ def utama():
             return (b + m.group(2) + '.jpg') if b else ''
         return code if str(code).startswith('https://') else ''
     rp = lambda n: 'Rp' + f'{int(round(n)):,}'.replace(',', '.')
+    FOTO = baca('info/foto.json', {})
     os.makedirs('p', exist_ok=True)
     ada = set()
     for it in items:
@@ -221,7 +339,7 @@ def utama():
         nama = re.sub(r'\s+', ' ', str(it.get('n') or g)).strip().title()
         judul = f'{nama} · {rp(net)}' + (f' (diskon {dmax}%)' if dmax else '')
         ket = 'Cek warna, ukuran & stok di toko terdekat area Jogja, Solo Raya & Kedu. Tanya langsung lewat WhatsApp.'
-        img = foto((c.get('im') or [''])[0])
+        img = foto((c.get('im') or [''])[0]) or (FOTO.get(g + '.' + c['k']) or [''])[0] or next(((FOTO.get(g + '.' + x['k']) or [''])[0] for x in cols if FOTO.get(g + '.' + x['k'])), '')
         url = f'{SITE}p/{g}/'
         tujuan = f'{SITE}#p={g}-{c["k"]}'
         e = html.escape
