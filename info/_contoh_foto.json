@@ -1,0 +1,96 @@
+{
+ "g": "910010803",
+ "hasil": {},
+ "struktur": {
+  "pageProps": {
+   "dehydratedState": {
+    "mutations": [],
+    "queries": [
+     {
+      "state": {
+       "data": {
+        "jsonapi": {
+         "version": "…"
+        },
+        "data": {
+         "type": "…",
+         "id": "…",
+         "attributes": "…"
+        }
+       },
+       "dataUpdateCount": 1,
+       "dataUpdatedAt": 1797326393696,
+       "error": null,
+       "errorUpdateCount": 0,
+       "errorUpdatedAt": 0,
+       "fetchFailureCount": 0,
+       "fetchFailureReason": null,
+       "fetchMeta": null,
+       "isInvalidated": false,
+       "status": "success",
+       "fetchStatus": "idle"
+      },
+      "queryKey": [
+       "product",
+       "(3 item)"
+      ],
+      "queryHash": "[\"product\",\"slug\",\"ws-maples-ls-tees\"]"
+     },
+     "(11 item)"
+    ]
+   }
+  },
+  "userAgentString": "Mozilla/5.0 (katalog toko; robot info produk)",
+  "nonce": "ZjZhODJhODItNmUwYy00MmY4LTg3ZWQtNjljZmYzNDc3MTc2",
+  "dehydratedState": {
+   "mutations": [],
+   "queries": [
+    {
+     "state": {
+      "data": {
+       "jsonapi": {
+        "version": "1.0"
+       },
+       "data": [
+        {
+         "type": "…",
+         "id": "…",
+         "attributes": "…"
+        },
+        "(7 item)"
+       ]
+      },
+      "dataUpdateCount": 1,
+      "dataUpdatedAt": 1797326393648,
+      "error": null,
+      "errorUpdateCount": 0,
+      "errorUpdatedAt": 0,
+      "fetchFailureCount": 0,
+      "fetchFailureReason": null,
+      "fetchMeta": null,
+      "isInvalidated": false,
+      "status": "success",
+      "fetchStatus": "idle"
+     },
+     "queryKey": [
+      "top-menu",
+      "(1 item)"
+     ],
+     "queryHash": "[\"top-menu\"]"
+    },
+    "(1 item)"
+   ]
+  },
+  "deviceInfo": {
+   "isAndroid": false,
+   "isDesktop": true,
+   "isIOS": false,
+   "isMobile": false,
+   "isSmartTV": false,
+   "isTablet": false
+  },
+  "isMaintenanceMode": false,
+  "hasIsAuthCookie": false,
+  "__N_SSP": true
+ }
+}
