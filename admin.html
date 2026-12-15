@@ -2059,6 +2059,9 @@
     try{
       ST.K = await (await fetch('katalog.json?t=' + Date.now(), {cache: 'no-store'})).json();
       ST.over = stPromoOver(ST.K);
+      // foto dari eigeradventure.com (dikumpulkan robot) untuk warna yang belum punya foto
+      try{ const f = await (await fetch('info/foto.json?t=' + Date.now(), {cache: 'no-store'})).json();
+        ST.K.items.forEach(it => it.c.forEach(c => { if(!(c.im || []).length && Array.isArray(f[it.g + '.' + c.k])) c.im = f[it.g + '.' + c.k]; })); }catch(e){}
       if(document.fonts) try{ await Promise.all([800, 700, 600, 500].flatMap(w => ['TT Commons Pro', 'Figtree'].map(f => document.fonts.load(`${w} 40px "${f}"`, 'Rp 0123456789%')))); }catch(e){}
       const ss = ST.K.stores.map((s, i) => [i, s]).sort((a, b) => (a[1].region || '').localeCompare(b[1].region || '') || a[1].name.localeCompare(b[1].name));
       let last = -1; try{ last = Number(localStorage.getItem('st_store') ?? -1); }catch(e){}
