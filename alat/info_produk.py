@@ -140,7 +140,22 @@ WARNA = {'BLK': 'black hitam', 'WHT': 'white putih', 'OWH': 'off white', 'NAV': 
   'GRE': 'green hijau', 'DGN': 'dark green', 'KHK': 'khaki', 'BEI': 'beige', 'BGE': 'beige', 'CRE': 'cream krem', 'BRW': 'brown coklat',
   'DBR': 'dark brown', 'TAN': 'tan', 'RED': 'red merah', 'MAR': 'maroon', 'BUR': 'burgundy', 'ORA': 'orange oranye', 'YEL': 'yellow kuning',
   'MUS': 'mustard', 'PNK': 'pink', 'PUR': 'purple ungu', 'LIL': 'lilac', 'TOS': 'tosca', 'TEA': 'teal', 'MIN': 'mint', 'SGE': 'sage',
-  'PEC': 'peach', 'SAL': 'salmon', 'CAF': 'cafe', 'COF': 'coffee', 'TAU': 'taupe'}
+  'PEC': 'peach', 'SAL': 'salmon', 'CAF': 'cafe', 'COF': 'coffee', 'TAU': 'taupe', 'DPI': 'dark pink fuchsia', 'LPI': 'light pink',
+  'DTE': 'dark teal', 'SIL': 'silver', 'GBR': 'grey brown', 'MGY': 'medium grey mid grey grey', 'DKG': 'dark grey', 'DEG': 'dark grey', 'CGR': 'charcoal grey',
+  'SBL': 'sky blue', 'BBY': 'baby blue', 'CYN': 'cyan', 'OCE': 'ocean', 'TUR': 'turquoise', 'LGE': 'light green', 'LIM': 'lime', 'DRE': 'dark red',
+  'WIN': 'wine', 'DYL': 'dark yellow', 'FUC': 'fuchsia', 'MAG': 'magenta', 'DPU': 'dark purple', 'VIO': 'violet', 'LBR': 'light brown', 'CLY': 'clay',
+  'MAU': 'mauve', 'SGE': 'sage', 'NOC': 'no color', 'CML': 'camel', 'STO': 'stone', 'SND': 'sand', 'IVO': 'ivory', 'GLD': 'gold'}
+FOTO_VER = 2
+
+def rapi_foto(urls):
+    """Satu foto per gambar: buang versi small/thumbnail, utamakan file asli (jpg/png), lalu webp."""
+    grup = {}
+    for u in urls:
+        if re.search(r'/(small|thumbnail|thumb|xs|icon)/', u, re.I): continue
+        h = re.sub(r'\.[a-z]+(\?.*)?$', '', u.rsplit('/', 1)[-1].lower())
+        skor = (0 if re.search(r'\.(jpe?g|png)(\?|$)', u, re.I) else 1, 0 if '/web/' not in u else 1)
+        if h not in grup or skor < grup[h][0]: grup[h] = (skor, u, len(grup))
+    return [v[1] for v in sorted(grup.values(), key=lambda v: v[2])]
 
 def _varian(o, kunci, calon):
     """Telusuri JSON: kembalikan (foto, sku12, teks warna) dari subtree; simpan subtree yang punya foto sebagai calon varian."""
@@ -189,14 +204,16 @@ def foto_dari(t, item):
             for F, K, W in calon:
                 if any(w == k.lower() or any(kt == w or (len(kt) > 3 and kt in w.split()) for kt in kata) for w in W): pilih = F; break
         if not pilih and len(cols) == 1 and semua: pilih = semua
-        if pilih: out[g + '.' + k] = list(dict.fromkeys(pilih))[:4]
+        if pilih:
+            pilih = rapi_foto(list(dict.fromkeys(pilih)))
+            if pilih: out[g + '.' + k] = pilih[:5]
     return out
 
 def ringkas(o, d=0):
     """Ringkasan struktur JSON (untuk memperbaiki pencocokan foto bila situs berubah)."""
-    if d > 7: return '…'
-    if isinstance(o, dict): return {k: ringkas(v, d + 1) for k, v in list(o.items())[:30]}
-    if isinstance(o, list): return [ringkas(o[0], d + 1), f'({len(o)} item)'] if o else []
+    if d > 9: return '…'
+    if isinstance(o, dict): return {k: ringkas(v, d + 1) for k, v in list(o.items())[:60]}
+    if isinstance(o, list): return [ringkas(x, d + 1) for x in o[:2]] + ([f'({len(o)} item)'] if len(o) > 2 else []) if o else []
     if isinstance(o, str): return o[:90]
     return o
 
@@ -275,6 +292,13 @@ def utama():
     # ---- 3. foto dari eigeradventure untuk warna tanpa foto ----
     foto = baca('info/foto.json', {})
     fst = baca('info/foto_status.json', {})
+    if fst.get('_v') != FOTO_VER:
+        # aturan pencocokan diperbarui: coba lagi yang belum ketemu, rapikan foto lama, perbarui contoh struktur
+        fst = {k: v for k, v in fst.items() if k != '_v' and v[0] == 'ok'}
+        foto = {k: rapi_foto(v)[:5] for k, v in foto.items()}
+        try: os.remove('info/_contoh_foto.json')
+        except Exception: pass
+    fst['_v'] = FOTO_VER
     perlu = []
     for it in items:
         st = status.get(it['g'])
@@ -302,7 +326,12 @@ def utama():
                     if st in (403, 429) or t is None: continue
                     hasil = foto_dari(t, it)
                     if not contoh:
-                        try: tulis('info/_contoh_foto.json', {'g': it['g'], 'hasil': hasil, 'struktur': ringkas(json.loads(t))}, True); contoh = True
+                        try:
+                            a = None
+                            for q in ((json.loads(t).get('pageProps') or {}).get('dehydratedState') or {}).get('queries') or []:
+                                d = ((q.get('state') or {}).get('data') or {}).get('data')
+                                if isinstance(d, dict) and d.get('attributes'): a = d['attributes']; break
+                            tulis('info/_contoh_foto.json', {'g': it['g'], 'warna_katalog': [[c['k'], c.get('a')] for c in it.get('c') or []], 'hasil': hasil, 'atribut': ringkas(a)}, True); contoh = True
                         except Exception: pass
                     for c in it.get('c') or []:
                         if c.get('im'): continue
