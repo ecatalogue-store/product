@@ -738,7 +738,7 @@
   // ===== Nama toko untuk customer. Tambah/ubah di sini bila ada toko baru. =====
   // region dipakai untuk mengelompokkan pilihan toko di halaman customer.
   // Naikkan setiap kali admin.html diperbarui. Dipakai untuk mendeteksi halaman admin lama di cache browser.
-  const ADMIN_VERSION = '2026-12-15b';
+  const ADMIN_VERSION = '2026-12-15c';
   let curTab = 'upd';
 
   // ===================== KUNCI PASSWORD =====================
@@ -2287,13 +2287,24 @@
     if(ST.on) return; ST.on = true;
     const st = $('stStatus');
     try{
-      ST.K = await (await fetch('katalog.json?t=' + Date.now(), {cache: 'no-store'})).json();
+      // batas waktu: jangan sampai satu sumber yang lambat (font / foto) membuat halaman menunggu terus
+      const lim = (p, ms, v) => Promise.race([p, new Promise(r => setTimeout(() => r(v), ms))]);
+      const t = Math.floor(Date.now() / 60000);
+      const fotoP = lim(fetch('info/foto.json?t=' + t, {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({})), 8000, {});
+      const fontP = document.fonts ? lim(Promise.all([800, 700, 600, 500].map(w => document.fonts.load(`${w} 40px "Figtree"`, 'Rp 0123456789%').catch(() => null))), 3000, null) : null;
+      setStatus(st, '', 'Memuat data stok &amp; harga&hellip;');
+      const r = await lim(fetch('katalog.json?t=' + t, {cache: 'no-cache'}), 45000, null);
+      if(!r) throw new Error('koneksi lambat, coba muat ulang halaman');
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      ST.K = await r.json();
       ST.over = stPromoOver(ST.K);
       // foto dari eigeradventure.com (dikumpulkan robot) untuk warna yang belum punya foto
-      try{ const f = await (await fetch('info/foto.json?t=' + Date.now(), {cache: 'no-store'})).json();
+      try{ const f = await fotoP;
         const fotoRapi = a => { const seen = new Set(), out = []; for(const u of a || []){ if(/\/(small|thumbnail|thumb)\//i.test(u)) continue; const h = String(u).split('/').pop().replace(/\.[a-z]+(\?.*)?$/i, '').toLowerCase(); if(seen.has(h)) continue; seen.add(h); out.push(u); } return out; };
         ST.K.items.forEach(it => it.c.forEach(c => { const u = fotoRapi(f[it.g + '.' + c.k]); if(!(c.im || []).length && u.length) c.im = u; })); }catch(e){}
-      if(document.fonts) try{ await Promise.all([800, 700, 600, 500].flatMap(w => ['TT Commons Pro', 'Figtree'].map(f => document.fonts.load(`${w} 40px "${f}"`, 'Rp 0123456789%')))); }catch(e){}
+      try{ await fontP; }catch(e){}
+      // TT Commons Pro dipakai hanya bila file berlisensi sudah ada di folder fonts/ (dicek di belakang, tidak ditunggu)
+      if(document.fonts) document.fonts.load('800 40px "TT Commons Pro"').then(f => { if(f && f.length && ST.store >= 0) stRender(); }).catch(() => {});
       const ss = ST.K.stores.map((s, i) => [i, s]).sort((a, b) => (a[1].region || '').localeCompare(b[1].region || '') || a[1].name.localeCompare(b[1].name));
       let last = -1; try{ last = Number(localStorage.getItem('st_store') ?? -1); }catch(e){}
       $('stStore').innerHTML = '<option value="-1">Pilih toko…</option>' + ss.map(([i, s]) => `<option value="${i}"${i === last ? ' selected' : ''}>${esc(s.name)}${s.city ? ', ' + esc(s.city) : ''}</option>`).join('');
