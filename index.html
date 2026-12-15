@@ -4024,7 +4024,8 @@
     ]);
     INFO_IDX = a || {}; PERTAMA = b || {};
     // foto dari eigeradventure.com (robot) untuk warna yang belum punya foto
-    if(f) P.forEach(p => p.colors.forEach(c => { if(!c.im.length && Array.isArray(f[p.g + '.' + c.k]) && f[p.g + '.' + c.k].length) c.im = f[p.g + '.' + c.k].slice(0, 6); }));
+    const fotoRapi = a => { const seen = new Set(), out = []; for(const u of a || []){ if(/\/(small|thumbnail|thumb)\//i.test(u)) continue; const h = String(u).split('/').pop().replace(/\.[a-z]+(\?.*)?$/i, '').toLowerCase(); if(seen.has(h)) continue; seen.add(h); out.push(u); } return out; };
+    if(f) P.forEach(p => p.colors.forEach(c => { const u = fotoRapi(f[p.g + '.' + c.k]); if(!c.im.length && u.length) c.im = u.slice(0, 5); }));
     const batas = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
     P.forEach(p => { const d = PERTAMA[p.g]; p.newAt = d || ''; if(d && d >= batas) p.grp.add('baru'); });
     if(!S.browse) renderLanding(); else render();
