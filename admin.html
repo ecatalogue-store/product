@@ -622,7 +622,7 @@
             <div class="st-f"><label>3. Kategori <span class="muted">(boleh lebih dari satu)</span></label><div class="st-chips" id="stCat"></div></div>
             <div class="st-f"><label>Untuk</label><div class="st-chips" id="stGd"></div></div>
             <label class="st-chk"><input type="checkbox" id="stFoto" checked> Hanya produk yang sudah ada fotonya <span class="muted" id="stFotoN"></span></label>
-            <div class="st-f"><label>Gaya desain</label><div class="st-style" id="stStyle"></div></div>
+            <div class="st-f" hidden><label>Gaya desain</label><div class="st-style" id="stStyle"></div></div>
             <div class="st-row">
               <div class="st-f"><label for="stSort">Urutkan</label><select id="stSort"><option value="disc">Diskon terbesar</option><option value="size">Ukuran ready terlengkap</option><option value="stock">Stok terbanyak</option><option value="cheap">Harga termurah</option><option value="exp">Harga termahal</option></select></div>
               <div class="st-f" id="stPerF"><label>Produk per gambar</label><div class="st-chips seg" id="stPer"><button type="button" data-v="3" aria-pressed="true">3</button><button type="button" data-v="4" aria-pressed="false">4</button></div><label class="st-chk" id="stBundleF" style="margin-top:6px"><input type="checkbox" id="stBundle"> Tampilkan total 1 set (bundling)</label></div>
@@ -2056,11 +2056,11 @@
     if(ST_LOGO.complete && ST_LOGO.naturalWidth) ctx.drawImage(ST_LOGO, ST_W - M - lw, 104, lw, lh);
     // judul + sub judul
     y += 132;
-    let fs = 116; ctx.font = F(800, fs); while(fs > 64 && ctx.measureText(title).width > W){ fs -= 4; ctx.font = F(800, fs); }
-    ctx.fillStyle = ST_C.ink; ctx.fillText(title, M - 4, y);
+    let fs = 116; ctx.font = F(800, fs); while(fs > 56 && ctx.measureText(title).width > W){ fs -= 4; ctx.font = F(800, fs); }
+    ctx.fillStyle = ST_C.ink; ctx.fillText(fitText(ctx, title, W), M - 4, y);
     y += 58; ctx.font = F(500, 32); ctx.fillStyle = ST_C.ink2; ctx.fillText(fitText(ctx, sub, W), M, y);
     // kartu produk
-    const top = y + 44, per = stPer(), gap = 24, bottom = ST.bundle ? 1478 : 1660;
+    const top = y + 44, per = stPer(), gap = 24, bottom = ST.bundle ? 1410 : 1600;
     const ch = Math.min(ST.bundle ? 340 : 380, (bottom - top - gap * (per - 1)) / per), k = ch / 340;
     const photos = await Promise.all(items.map(x => stPhoto(x.c.im[0])));
     if(per <= 2){
@@ -2113,7 +2113,7 @@
 
     });
     // total 1 set (hanya bila bundling dinyalakan)
-    const tn = items.reduce((a, x) => a + x.c.p, 0), tb = items.reduce((a, x) => a + harga(x).net, 0), by0 = 1508, bh = 170;
+    const tn = items.reduce((a, x) => a + x.c.p, 0), tb = items.reduce((a, x) => a + harga(x).net, 0), by0 = 1436, bh = 166;
     if(ST.bundle){
     ctx.fillStyle = ST_C.ink; rr(M, by0, W, bh, 34, ctx); ctx.fill();
     ctx.font = F(500, 28); ctx.fillStyle = 'rgba(255,255,255,.75)'; const tl = items.length > 1 ? 'Total normal ' : 'Harga normal ';
@@ -2127,13 +2127,17 @@
     ctx.font = F(800, 32); ctx.fillText('Rp', M + W - 36 - vw - 10, by0 + 134);
     ctx.textAlign = 'left';
     }
-    // baris paling bawah
-    const fy = 1730; ctx.font = F(500, 26); ctx.fillStyle = ST_C.ink2;
-    const rl = `Ready di EIGER ${s.name}${s.city ? ' ' + s.city : ''}`; ctx.fillText(rl, M, fy); let fx = M + ctx.measureText(rl).width;
-    if(s.wa){ const t1 = ' · WA '; ctx.fillText(t1, fx, fy); fx += ctx.measureText(t1).width; ctx.font = F(800, 26); ctx.fillStyle = ST_C.ink; ctx.fillText(stWa(s.wa), fx, fy); }
-    const end = stEnd(); ctx.textAlign = 'right'; ctx.font = F(500, 26); ctx.fillStyle = ST_C.ink2;
-    ctx.fillText([pages > 1 ? `${pageNo}/${pages}` : '', end ? end.replace('Promo ', '') : ''].filter(Boolean).join('  ·  '), M + W, fy); ctx.textAlign = 'left';
-    ctx.font = F(500, 21); ctx.fillStyle = '#A6AEC4'; ctx.fillText(`Stok & harga per ${stDateTxt()}. Bisa berubah sewaktu-waktu.`, M, fy + 38);
+    // kaki: garis tipis, toko + WA di kiri, masa promo + halaman di kanan, tanggal stok paling bawah
+    const fy = 1632;
+    ctx.fillStyle = '#E3E7F0'; ctx.fillRect(M, fy, W, 2);
+    const end = stEnd(), kanan = [end ? end.replace('Promo ', 'Promo berlaku ') : '', pages > 1 ? `Gambar ${pageNo}/${pages}` : ''].filter(Boolean);
+    ctx.textAlign = 'right'; ctx.font = F(600, 24); ctx.fillStyle = ST_C.ink2;
+    kanan.forEach((t, i) => ctx.fillText(t, M + W, fy + 48 + i * 36));
+    const rw = Math.max(0, ...kanan.map(t => ctx.measureText(t).width));
+    ctx.textAlign = 'left';
+    ctx.font = F(600, 24); ctx.fillStyle = ST_C.ink2; ctx.fillText(fitText(ctx, `Ready di EIGER ${s.name}${s.city ? ' ' + s.city : ''}`, W - rw - 30), M, fy + 48);
+    if(s.wa){ ctx.font = F(800, 30); ctx.fillStyle = ST_C.ink; ctx.fillText('WA ' + stWa(s.wa), M, fy + 86); }
+    ctx.font = F(500, 20); ctx.fillStyle = '#A6AEC4'; ctx.fillText(`Stok & harga per ${stDateTxt()}. Bisa berubah sewaktu-waktu.`, M, fy + 124);
   }
   async function stDrawMin(cv, items, pageNo, pages){
     const ctx = cv.getContext('2d'), s = ST.K.stores[ST.store], H = headLines(), M = 60, W = ST_W - M * 2, st = ST.style;
