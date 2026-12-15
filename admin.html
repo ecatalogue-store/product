@@ -220,6 +220,13 @@
   .st-f{display:flex;flex-direction:column;gap:6px;min-width:0;}
   .st-f > label{font-size:12.5px;font-weight:800;color:var(--ink);}
   .st-f select,.st-f input{border:1px solid var(--line-strong);border-radius:10px;padding:9px 11px;font:inherit;font-size:14px;background:#fff;color:var(--ink);width:100%;}
+  .st-style{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;}
+  .st-style button{border:1px solid var(--line-strong);background:#fff;border-radius:12px;padding:8px 10px;font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px;}
+  .st-style button b{font-size:13px;color:var(--ink);}
+  .st-style button small{font-size:11px;color:var(--ink-soft);line-height:1.3;}
+  .st-style button[aria-pressed="true"]{border-color:var(--navy);background:var(--navy-tint);box-shadow:0 0 0 2px var(--navy) inset;}
+  #stPerF[hidden],#stBundleF[hidden]{display:none;}
+  @media (max-width:520px){ .st-style{grid-template-columns:repeat(2,minmax(0,1fr));} }
   .st-chk{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;cursor:pointer;}
   .st-chk input{width:17px;height:17px;accent-color:var(--navy);}
   .st-chk .muted{font-weight:500;}
@@ -615,9 +622,10 @@
             <div class="st-f"><label>3. Kategori <span class="muted">(boleh lebih dari satu)</span></label><div class="st-chips" id="stCat"></div></div>
             <div class="st-f"><label>Untuk</label><div class="st-chips" id="stGd"></div></div>
             <label class="st-chk"><input type="checkbox" id="stFoto" checked> Hanya produk yang sudah ada fotonya <span class="muted" id="stFotoN"></span></label>
+            <div class="st-f"><label>Gaya desain</label><div class="st-style" id="stStyle"></div></div>
             <div class="st-row">
               <div class="st-f"><label for="stSort">Urutkan</label><select id="stSort"><option value="disc">Diskon terbesar</option><option value="size">Ukuran ready terlengkap</option><option value="stock">Stok terbanyak</option><option value="cheap">Harga termurah</option><option value="exp">Harga termahal</option></select></div>
-              <div class="st-f"><label>Produk per gambar</label><div class="st-chips seg" id="stPer"><button type="button" data-v="3" aria-pressed="true">3</button><button type="button" data-v="4" aria-pressed="false">4</button></div></div>
+              <div class="st-f" id="stPerF"><label>Produk per gambar</label><div class="st-chips seg" id="stPer"><button type="button" data-v="3" aria-pressed="true">3</button><button type="button" data-v="4" aria-pressed="false">4</button></div><label class="st-chk" id="stBundleF" style="margin-top:6px"><input type="checkbox" id="stBundle"> Tampilkan total 1 set (bundling)</label></div>
             </div>
             <div class="st-row">
               <div class="st-f"><label for="stHead">Judul besar <span class="muted">(kosong = otomatis)</span></label><input id="stHead" maxlength="22" placeholder="mis. UP TO 70%"></div>
@@ -1760,7 +1768,7 @@
 
   // ===================== MATERI STORY (IG / WA) =====================
   // Gambar 1080x1920 dibuat dari katalog.json di browser (canvas), tanpa server.
-  const ST = {foto: true, on: false, K: null, store: -1, grp: '', cats: new Set(), gd: '', sort: 'disc', per: 3, fmt: 'png', pick: null, list: [], title: '', head: '', autoTitle: true, pages: [], busy: 0};
+  const ST = {bundle: false, style: 'simple', foto: true, on: false, K: null, store: -1, grp: '', cats: new Set(), gd: '', sort: 'disc', per: 3, fmt: 'png', pick: null, list: [], title: '', head: '', autoTitle: true, pages: [], busy: 0};
   const ST_W = 1080, ST_H = 1920;
   const ST_C = {ink: '#0E1F5B', ink2: '#3A4670', soft: '#8A92AD', line: '#DFE4F0', bg: '#F2F5FB', card: '#FFFFFF', or: '#E4622F', or2: '#C24E1F', orT: '#FDEEE7', blue: '#113392'};
   const ST_LOGO = new Image(); ST_LOGO.src = 'data:image/png;base64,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';
@@ -1849,6 +1857,7 @@
     return {rows, all};
   }
   const stKey = x => x.it.g + '.' + x.c.k;
+  const stPer = () => (ST_STYLES[ST.style] && ST_STYLES[ST.style].n) || ST.per;
 
   // ---------- gambar ----------
   const ST_IMG = new Map();
@@ -1963,7 +1972,219 @@
   const stWa = w => { w = String(w || '').replace(/\D/g, ''); if(w.startsWith('62')) w = '0' + w.slice(2); return w.replace(/^(\d{4})(\d{4})(\d+)$/, '$1-$2-$3'); };
   function stEnd(){ const e = ST.K.promo && ST.K.promo.end; if(!e || ST.grp === 'normal') return ''; const [y, m, d] = e.split('-').map(Number); return `Promo s/d ${d} ${ST_BULAN[m - 1].slice(0, 3)} ${y}`; }
 
+  // ===== gaya minimalis: foto lebih besar, tulisan seperlunya =====
+  const ST_STYLES = {simple: {n: 0, t: 'Simple', s: '1–4 produk, bisa + total 1 set'}, galeri: {n: 4, t: 'Galeri 2×2', s: '4 produk, foto besar'}, sorot: {n: 3, t: 'Sorotan', s: '3 produk, foto di kiri'}, kolase: {n: 3, t: 'Kolase', s: '1 besar + 2 kecil'}, detail: {n: 0, t: 'Detail', s: 'dengan ukuran ready'}};
+  function stHeadMin(ctx, H, s, pageNo, pages){
+    const M = 60, W = ST_W - M * 2, HB = 372;
+    const hg = ctx.createLinearGradient(0, 0, ST_W, HB); hg.addColorStop(0, '#163FB0'); hg.addColorStop(.6, ST_C.blue); hg.addColorStop(1, '#0A1F66');
+    ctx.save(); rr(-40, -40, ST_W + 80, HB + 40, 48, ctx); ctx.fillStyle = hg; ctx.fill(); ctx.restore();
+    const lh = 64, lw = lh * (ST_LOGO.naturalWidth || 6) / (ST_LOGO.naturalHeight || 5), LW = stLogoWhite();
+    if(LW) ctx.drawImage(LW, M, 62, lw, lh);
+    ctx.font = F(800, 28); ctx.fillStyle = '#fff'; ctx.fillText(fitText(ctx, `EIGER ${s.name}`, W - lw - 40), M + lw + 22, 96);
+    if(s.city){ ctx.font = F(600, 22); ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.fillText(s.city, M + lw + 22, 126); }
+    const end = stEnd();
+    if(end){ ctx.font = F(800, 22); const w = ctx.measureText(end).width + 32; pill(ctx, ST_W - M - w, 74, end, F(800, 22), 'rgba(255,255,255,.16)', '#fff', 16, 42); }
+    const ha = ST.head || '', full = ha || (H.a + ' ' + H.b);
+    let fs = 118; ctx.font = F(800, fs); while(fs > 60 && ctx.measureText(full).width > W){ fs -= 4; ctx.font = F(800, fs); }
+    const y = 262;
+    if(ha){ ctx.fillStyle = '#fff'; ctx.fillText(ha, M, y); }
+    else { ctx.fillStyle = '#fff'; ctx.fillText(H.a, M, y); ctx.fillStyle = '#FF8A55'; ctx.fillText(H.b, M + ctx.measureText(H.a + ' ').width, y); }
+    const sub = ST.title && !ST.autoTitle ? ST.title : (ha ? '' : H.sub);
+    if(sub){ ctx.font = F(600, 27); ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.fillText(fitText(ctx, sub, W - 80), M, y + 56); }
+    if(pages > 1){ ctx.textAlign = 'right'; ctx.font = F(800, 24); ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.fillText(`${pageNo}/${pages}`, ST_W - M, y + 56); ctx.textAlign = 'left'; }
+    ctx.fillStyle = ST_C.or; rr(M, HB - 5, 140, 10, 5, ctx); ctx.fill();
+    return HB + 36;
+  }
+  function stFootMin(ctx, s){
+    const M = 60, W = ST_W - M * 2, fy = 1716;
+    ctx.fillStyle = ST_C.blue; rr(M, fy, W, 88, 44, ctx); ctx.fill();
+    ctx.fillStyle = '#25D366'; ctx.beginPath(); ctx.arc(M + 46, fy + 44, 26, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(M + 46, fy + 43, 12, .3 * Math.PI, 2.1 * Math.PI); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(M + 38, fy + 54); ctx.lineTo(M + 32, fy + 61); ctx.lineTo(M + 42, fy + 56); ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.font = F(800, 32); ctx.fillText(s.wa ? 'Chat WA ' + stWa(s.wa) : `EIGER ${s.name}`, M + 92, fy + 56);
+    ctx.textAlign = 'right'; ctx.font = F(700, 22); ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.fillText('tanya stok & ukuran', ST_W - M - 34, fy + 54); ctx.textAlign = 'left';
+    ctx.font = F(500, 21); ctx.fillStyle = ST_C.soft; ctx.textAlign = 'center';
+    ctx.fillText(`Stok & harga per ${stDateTxt()} · Bayar di kasir toko`, ST_W / 2, fy + 128); ctx.textAlign = 'left';
+  }
+  // label diskon kecil di pojok foto
+  function tagMin(ctx, x, y, pr, k){
+    const h = Math.round(44 * k), f = F(800, Math.round(25 * k));
+    if(pr.tier){ const w = pill(ctx, x, y, `-${pr.d}%`, f, ST_C.or, '#fff', 13 * k, h, 10 * k); pill(ctx, x + w + 6 * k, y, `Beli 2 -${pr.d2}%`, f, ST_C.blue, '#fff', 13 * k, h, 10 * k); }
+    else if(pr.d) pill(ctx, x, y, `-${pr.d}%`, f, ST_C.or, '#fff', 13 * k, h, 10 * k);
+  }
+  // nama + harga di bawah/samping foto; kembalikan tinggi
+  function textMin(ctx, x, y, w, it, c, pr, k, lines){
+    ctx.textBaseline = 'alphabetic';
+    ctx.font = F(700, Math.round(29 * k)); ctx.fillStyle = ST_C.ink;
+    const L = wrap(ctx, stTitle(it.n), w, lines || 1); L.forEach((l, i) => ctx.fillText(l, x, y + 30 * k + i * 36 * k));
+    let py = y + 30 * k + (L.length - 1) * 36 * k + 56 * k;
+    ctx.font = F(800, Math.round(44 * k)); ctx.fillStyle = pr.d ? ST_C.or : ST_C.ink; const t = stRp(pr.net); ctx.fillText(t, x, py);
+    let px = x + ctx.measureText(t).width + 12 * k;
+    if(pr.d){ ctx.font = F(600, Math.round(23 * k)); ctx.fillStyle = ST_C.soft; const o = stRp(c.p), ow = ctx.measureText(o).width;
+      if(px + ow <= x + w){ ctx.fillText(o, px, py - 3 * k); ctx.strokeStyle = ST_C.soft; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(px - 1, py - 11 * k); ctx.lineTo(px + ow + 1, py - 11 * k); ctx.stroke(); } }
+    if(pr.tier){ py += 38 * k; ctx.font = F(700, Math.round(25 * k)); ctx.fillStyle = ST_C.blue; ctx.fillText(fitText(ctx, `Beli 2: ${stRp(pr.net2)}/pcs`, w), x, py); }
+    return py - y + 10 * k;
+  }
+
+  // pilihan jumlah produk per gambar: Simple 1–4, Detail 3–4
+  function stPerOpts(){
+    const opts = ST.style === 'simple' ? [1, 2, 3, 4] : ST.style === 'detail' ? [3, 4] : [];
+    $('stPerF').hidden = !opts.length;
+    $('stBundleF').hidden = ST.style !== 'simple';
+    if(opts.length && !opts.includes(ST.per)) ST.per = 3;
+    $('stPer').innerHTML = opts.map(n => `<button type="button" data-v="${n}" aria-pressed="${n === ST.per}">${n}</button>`).join('');
+  }
+  // ===== gaya "Simple": putih bersih, 3 produk berjajar, total 1 set di bawah =====
+  const stName2 = n => String(n || '').toLowerCase().replace(/\b[a-z0-9]+\b/g, w => /^(ws|jr|mf|lt|ss|ls|sw|md|e|x)$/.test(w) ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1));
+  async function stDrawSimple(cv, items, pageNo, pages){
+    const ctx = cv.getContext('2d'), s = ST.K.stores[ST.store], sp = ST.K.sp || {d1: 30, d2: 50}, M = 64, W = ST_W - M * 2;
+    cv.width = ST_W; cv.height = ST_H;
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, ST_W, ST_H);
+    // promo bertingkat: 2 barang atau lebih dalam 1 set -> semua pakai harga beli 2
+    const nTier = items.filter(x => x.pr.tier).length, set2 = ST.bundle && nTier >= 2;
+    const harga = x => x.pr.tier ? (set2 ? {d: x.pr.d2, net: x.pr.net2} : {d: x.pr.d, net: x.pr.net}) : {d: x.pr.d, net: x.pr.net};
+    const dmax = Math.max(0, ...items.map(x => harga(x).d));
+    const pillT = ST.grp === 'tier' ? `Beli 2 Diskon ${sp.d2}%` : ST.grp === 'normal' ? 'Ready Stock' : ST.grp === 'flat' ? `Promo Up To ${dmax}%` : ST.grp === 'all' ? 'Pilihan Toko' : `Diskon ${ST.grp}%`;
+    const cats = []; items.forEach(x => { const c = stName2(x.it.l4 || x.it.l3 || ''); if(c && !cats.includes(c)) cats.push(c); });
+    const title = ST.head || (cats.length ? cats.slice(0, 2).join(' & ') : 'Pilihan Minggu Ini');
+    const sub = (!ST.autoTitle && ST.title) ? ST.title : ST.grp === 'tier' ? `Beli 1 diskon ${sp.d1}% · beli 2 atau lebih diskon ${sp.d2}%, boleh beda artikel` : ST.grp === 'normal' ? 'Ready di toko, bisa langsung dicoba' : 'Diskon langsung di kasir, selama stok ada';
+    // baris atas: nama toko + label promo, logo puncak di kanan
+    let y = 168;
+    ctx.font = F(800, 36); ctx.fillStyle = ST_C.ink; const sn = fitText(ctx, `EIGER ${s.name}${s.city ? ' ' + s.city : ''}`, 600); ctx.fillText(sn, M, y);
+    const pw = pill(ctx, M + ctx.measureText(sn).width + 20, y - 36, pillT, F(800, 26), ST_C.or, '#fff', 20, 50);
+    const lh = 84, lw = lh * (ST_LOGO.naturalWidth || 6) / (ST_LOGO.naturalHeight || 5);
+    if(ST_LOGO.complete && ST_LOGO.naturalWidth) ctx.drawImage(ST_LOGO, ST_W - M - lw, 104, lw, lh);
+    // judul + sub judul
+    y += 132;
+    let fs = 116; ctx.font = F(800, fs); while(fs > 64 && ctx.measureText(title).width > W){ fs -= 4; ctx.font = F(800, fs); }
+    ctx.fillStyle = ST_C.ink; ctx.fillText(title, M - 4, y);
+    y += 58; ctx.font = F(500, 32); ctx.fillStyle = ST_C.ink2; ctx.fillText(fitText(ctx, sub, W), M, y);
+    // kartu produk
+    const top = y + 44, per = stPer(), gap = 24, bottom = ST.bundle ? 1478 : 1660;
+    const ch = Math.min(ST.bundle ? 340 : 380, (bottom - top - gap * (per - 1)) / per), k = ch / 340;
+    const photos = await Promise.all(items.map(x => stPhoto(x.c.im[0])));
+    if(per <= 2){
+      // 1–2 produk: kartu tegak, foto besar di atas
+      const H = (bottom - top - gap * (per - 1)) / per, TB = per === 1 ? 300 : 250, kk = per === 1 ? 1.1 : 1;
+      items.forEach((x, i) => {
+        const cy = top + i * (H + gap), h = harga(x);
+        ctx.fillStyle = '#fff'; rr(M, cy, W, H, 32, ctx); ctx.fill(); ctx.strokeStyle = '#E3E7F0'; ctx.lineWidth = 2; ctx.stroke();
+        const ph = H - TB - 30;
+        if(photos[i]) drawContain(ctx, photos[i], M + 40, cy + 30, W - 80, ph); else noPhoto(ctx, M + 40, cy + 30, W - 80, ph);
+        if(h.d) pill(ctx, M + 24, cy + 24, `-${h.d}%`, F(800, Math.round(34 * kk)), ST_C.or, '#fff', 18, 56 * kk, 14);
+        if(x.pr.tier && !set2) pill(ctx, M + 24, cy + 24 + 66 * kk, `Beli 2 -${x.pr.d2}% · ${stRp(x.pr.net2)}/pcs`, F(800, 24), ST_C.blue, '#fff', 14, 44, 12);
+        const tx = M + 36, tw = W - 72; let ty = cy + H - TB + 40;
+        ctx.save(); ctx.font = F(600, Math.round(23 * kk)); ctx.fillStyle = '#8A92AD'; if('letterSpacing' in ctx) ctx.letterSpacing = '1.5px';
+        ctx.fillText(fitText(ctx, `${String(x.it.l4 || x.it.l3 || '').toUpperCase()} · ${stColor(x.c.k).toUpperCase()}`, tw), tx, ty); ctx.restore();
+        ty += 54 * kk; ctx.font = F(800, Math.round(44 * kk)); ctx.fillStyle = ST_C.ink; ctx.fillText(fitText(ctx, stName2(x.it.n), tw), tx, ty);
+        ty += 46 * kk; ctx.font = F(500, Math.round(23 * kk)); ctx.fillStyle = '#8A92AD'; const at = 'Art. ' + x.it.g; ctx.fillText(at, tx, ty);
+        const rd = x.c.sz.filter((z, j) => x.qs[j] > 0).map(z => String(z) === 'NOS' ? 'One size' : String(z));
+        pill(ctx, tx + ctx.measureText(at).width + 18, ty - 28 * kk, fitText(ctx, rd.join(' · ') || 'Tanya toko', tw - 260), F(800, Math.round(23 * kk)), ST_C.ink, '#fff', 12, 38 * kk, 8);
+        const by = cy + H - 34;
+        ctx.fillStyle = ST_C.or; ctx.font = F(800, Math.round(34 * kk)); ctx.fillText('Rp', tx, by); let cx = tx + ctx.measureText('Rp').width + 8;
+        ctx.font = F(800, Math.round(76 * kk)); ctx.fillText(stNum(h.net), cx, by); cx += ctx.measureText(stNum(h.net)).width + 20;
+        if(h.d){ ctx.font = F(500, Math.round(28 * kk)); ctx.fillStyle = '#8A92AD'; const t = stRp(x.c.p).replace('Rp', 'Rp '), w2 = ctx.measureText(t).width;
+          ctx.fillText(t, cx, by - 6); ctx.strokeStyle = '#8A92AD'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx - 2, by - 16); ctx.lineTo(cx + w2 + 2, by - 16); ctx.stroke(); }
+      });
+    } else items.forEach((x, i) => {
+      const cy = top + i * (ch + gap), h = harga(x);
+      ctx.fillStyle = '#fff'; rr(M, cy, W, ch, 30, ctx); ctx.fill(); ctx.strokeStyle = '#E3E7F0'; ctx.lineWidth = 2; ctx.stroke();
+      const pw2 = Math.round(300 * k), px = M + 20, py = cy + (ch - pw2) / 2;
+      if(photos[i]) drawContain(ctx, photos[i], px, py, pw2, pw2); else noPhoto(ctx, px, py, pw2, pw2);
+      if(h.d){ const bw = pill(ctx, M + 18, cy + 18, `-${h.d}%`, F(800, Math.round(28 * k)), ST_C.or, '#fff', 14 * k, 46 * k, 12 * k);
+        if(x.pr.tier && !set2) pill(ctx, M + 18, cy + 18 + 54 * k, `Beli 2 -${x.pr.d2}%`, F(800, Math.round(21 * k)), ST_C.blue, '#fff', 12 * k, 38 * k, 10 * k); }
+      const tx = M + 20 + pw2 + 32, tw = M + W - tx - 28;
+      let ty = cy + 64 * k;
+      ctx.font = F(600, Math.round(23 * k)); ctx.fillStyle = '#8A92AD';
+      const kat = String(x.it.l4 || x.it.l3 || '').toUpperCase(), wr = stColor(x.c.k).toUpperCase();
+      ctx.save(); if('letterSpacing' in ctx) ctx.letterSpacing = '1.5px'; ctx.fillText(fitText(ctx, `${kat} · ${wr}`, tw), tx, ty); ctx.restore();
+      ty += 50 * k; ctx.font = F(800, Math.round(40 * k)); ctx.fillStyle = ST_C.ink;
+      const L = wrap(ctx, stName2(x.it.n), tw, 2); L.forEach((l, j) => ctx.fillText(l, tx, ty + j * 46 * k)); ty += (L.length - 1) * 46 * k;
+      ty += 36 * k; ctx.font = F(500, Math.round(22 * k)); ctx.fillStyle = '#8A92AD'; ctx.fillText('Art. ' + x.it.g, tx, ty);
+      const rd = x.c.sz.filter((z, j) => x.qs[j] > 0).map(z => String(z) === 'NOS' ? 'One size' : String(z));
+      ty += 16 * k; const zt = fitText(ctx, rd.join(' · ') || 'Tanya toko', tw);
+      pill(ctx, tx, ty, zt, F(800, Math.round(22 * k)), ST_C.ink, '#fff', 12 * k, 38 * k, 8 * k);
+      // harga
+      const by = cy + ch - 34 * k;
+      ctx.fillStyle = ST_C.or; ctx.font = F(800, Math.round(30 * k)); ctx.fillText('Rp', tx, by); let cx = tx + ctx.measureText('Rp').width + 8;
+      ctx.font = F(800, Math.round(64 * k)); ctx.fillText(stNum(h.net), cx, by); cx += ctx.measureText(stNum(h.net)).width + 18;
+      if(h.d){ ctx.font = F(500, Math.round(26 * k)); ctx.fillStyle = '#8A92AD'; const t = stRp(x.c.p).replace('Rp', 'Rp '), w2 = ctx.measureText(t).width;
+        if(cx + w2 < M + W - 20){ ctx.fillText(t, cx, by - 4); ctx.strokeStyle = '#8A92AD'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx - 2, by - 13 * k); ctx.lineTo(cx + w2 + 2, by - 13 * k); ctx.stroke(); } }
+
+    });
+    // total 1 set (hanya bila bundling dinyalakan)
+    const tn = items.reduce((a, x) => a + x.c.p, 0), tb = items.reduce((a, x) => a + harga(x).net, 0), by0 = 1508, bh = 170;
+    if(ST.bundle){
+    ctx.fillStyle = ST_C.ink; rr(M, by0, W, bh, 34, ctx); ctx.fill();
+    ctx.font = F(500, 28); ctx.fillStyle = 'rgba(255,255,255,.75)'; const tl = items.length > 1 ? 'Total normal ' : 'Harga normal ';
+    ctx.fillText(tl, M + 36, by0 + 64); let lx = M + 36 + ctx.measureText(tl).width;
+    const tns = stRp(tn).replace('Rp', 'Rp '); ctx.fillText(tns, lx, by0 + 64); const tw2 = ctx.measureText(tns).width;
+    ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(lx - 2, by0 + 54); ctx.lineTo(lx + tw2 + 2, by0 + 54); ctx.stroke();
+    if(tn > tb) pill(ctx, M + 36, by0 + 88, `Hemat ${stRp(tn - tb).replace('Rp', 'Rp ')}`, F(800, 28), ST_C.or, '#fff', 18, 50, 14);
+    ctx.textAlign = 'right'; ctx.font = F(500, 26); ctx.fillStyle = 'rgba(255,255,255,.75)';
+    ctx.fillText(items.length > 1 ? `Bayar 1 set (${items.length} pcs)` : 'Kamu bayar', M + W - 36, by0 + 58);
+    ctx.fillStyle = '#fff'; ctx.font = F(800, 70); const tv = stNum(tb), vw = ctx.measureText(tv).width; ctx.fillText(tv, M + W - 36, by0 + 134);
+    ctx.font = F(800, 32); ctx.fillText('Rp', M + W - 36 - vw - 10, by0 + 134);
+    ctx.textAlign = 'left';
+    }
+    // baris paling bawah
+    const fy = 1730; ctx.font = F(500, 26); ctx.fillStyle = ST_C.ink2;
+    const rl = `Ready di EIGER ${s.name}${s.city ? ' ' + s.city : ''}`; ctx.fillText(rl, M, fy); let fx = M + ctx.measureText(rl).width;
+    if(s.wa){ const t1 = ' · WA '; ctx.fillText(t1, fx, fy); fx += ctx.measureText(t1).width; ctx.font = F(800, 26); ctx.fillStyle = ST_C.ink; ctx.fillText(stWa(s.wa), fx, fy); }
+    const end = stEnd(); ctx.textAlign = 'right'; ctx.font = F(500, 26); ctx.fillStyle = ST_C.ink2;
+    ctx.fillText([pages > 1 ? `${pageNo}/${pages}` : '', end ? end.replace('Promo ', '') : ''].filter(Boolean).join('  ·  '), M + W, fy); ctx.textAlign = 'left';
+    ctx.font = F(500, 21); ctx.fillStyle = '#A6AEC4'; ctx.fillText(`Stok & harga per ${stDateTxt()}. Bisa berubah sewaktu-waktu.`, M, fy + 38);
+  }
+  async function stDrawMin(cv, items, pageNo, pages){
+    const ctx = cv.getContext('2d'), s = ST.K.stores[ST.store], H = headLines(), M = 60, W = ST_W - M * 2, st = ST.style;
+    cv.width = ST_W; cv.height = ST_H;
+    ctx.fillStyle = ST_C.bg; ctx.fillRect(0, 0, ST_W, ST_H);
+    const top = stHeadMin(ctx, H, s, pageNo, pages), bottom = 1680, gap = 24;
+    const photos = await Promise.all(items.map(x => stPhoto(x.c.im[0])));
+    const card = (x0, y0, w, h, r) => { ctx.save(); ctx.shadowColor = 'rgba(14,31,91,.08)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10; ctx.fillStyle = '#fff'; rr(x0, y0, w, h, r, ctx); ctx.fill(); ctx.restore(); };
+    const photo = (im, x0, y0, w, h) => { if(im) drawContain(ctx, im, x0, y0, w, h); else noPhoto(ctx, x0, y0, w, h); };
+    if(st === 'galeri'){
+      const cw = (W - gap) / 2, ch = (bottom - top - gap) / 2, tierAny = items.some(x => x.pr.tier), th = tierAny ? 170 : 136, ph = ch - th - 24;
+      items.forEach((x, i) => {
+        const cx = M + (i % 2) * (cw + gap), cy = top + Math.floor(i / 2) * (ch + gap);
+        card(cx, cy, cw, ch, 32);
+        photo(photos[i], cx + 26, cy + 24, cw - 52, ph - 10);
+        tagMin(ctx, cx + 20, cy + 20, x.pr, .9);
+        textMin(ctx, cx + 26, cy + ph + 14, cw - 52, x.it, x.c, x.pr, .9, 1);
+      });
+    } else if(st === 'sorot'){
+      const ch = (bottom - top - gap * 2) / 3;
+      items.forEach((x, i) => {
+        const cy = top + i * (ch + gap), ps = ch - 32;
+        card(M, cy, W, ch, 32);
+        photo(photos[i], M + 22, cy + 16, ps + 40, ps);
+        const tx = M + ps + 90, tw = M + W - tx - 30;
+        const ty = cy + Math.max(30, ch / 2 - 150);
+        tagMin(ctx, tx, ty, x.pr, 1);
+        textMin(ctx, tx, ty + 58, tw, x.it, x.c, x.pr, 1, 2);
+      });
+    } else {
+      // kolase: 1 besar + 2 kecil
+      const hh = 640, small = (bottom - top - hh - gap), sw = (W - gap) / 2;
+      const x0 = items[0];
+      card(M, top, W, hh, 36);
+      photo(photos[0], M + 30, top + 30, W * .58 - 30, hh - 60);
+      const tx = M + W * .6, tw = W * .4 - 34;
+      tagMin(ctx, tx, top + 70, x0.pr, 1);
+      textMin(ctx, tx, top + 120, tw, x0.it, x0.c, x0.pr, 1.05, 3);
+      items.slice(1).forEach((x, j) => {
+        const i = j + 1, cx = M + j * (sw + gap), cy = top + hh + gap, th = x.pr.tier ? 160 : 128, ph = small - th - 20;
+        card(cx, cy, sw, small, 32);
+        photo(photos[i], cx + 26, cy + 22, sw - 52, ph - 6);
+        tagMin(ctx, cx + 20, cy + 20, x.pr, .85);
+        textMin(ctx, cx + 26, cy + ph + 10, sw - 52, x.it, x.c, x.pr, .85, 1);
+      });
+    }
+    stFootMin(ctx, s);
+  }
   async function stDraw(cv, items, pageNo, pages){
+    if(ST.style === 'simple') return stDrawSimple(cv, items, pageNo, pages);
+    if(ST.style !== 'detail') return stDrawMin(cv, items, pageNo, pages);
     const ctx = cv.getContext('2d'), s = ST.K.stores[ST.store], H = headLines(), M = 64, W = ST_W - M * 2;
     cv.width = ST_W; cv.height = ST_H;
     ctx.fillStyle = ST_C.bg; ctx.fillRect(0, 0, ST_W, ST_H);
@@ -2032,10 +2253,10 @@
         let ty = cy + pad + 2;
         ty += badges(ctx, tx, ty, x.pr, k) + 44 * k;
         ctx.font = F(600, Math.round(23 * k)); ctx.fillStyle = ST_C.soft; ctx.fillText(fitText(ctx, `${x.cat} · ${stColor(x.c.k)} · ${x.it.g}.${x.c.k}`, tw), tx, ty); ty += 42 * k;
-        ctx.font = F(800, Math.round(33 * k)); ctx.fillStyle = ST_C.ink; wrap(ctx, x.it.n, tw, 2).forEach(l => { ctx.fillText(l, tx, ty); ty += 40 * k; });
+        ctx.font = F(800, Math.round(33 * k)); ctx.fillStyle = ST_C.ink; wrap(ctx, x.it.n, tw, per === 4 ? 1 : 2).forEach(l => { ctx.fillText(l, tx, ty); ty += 40 * k; });
         ty -= 22 * k;
-        sizes(ctx, tx, ty, tw, x.c.sz, x.qs, k, 1);
-        priceBlock(ctx, tx, cy + ch - pad - (x.pr.tier ? 40 * k : 2), x.pr, x.c.p, k, tw);
+        const sh = sizes(ctx, tx, ty, tw, x.c.sz, x.qs, k, 1);
+        priceBlock(ctx, tx, Math.max(cy + ch - pad - (x.pr.tier ? 40 * k : 2), ty + sh + 62 * k), x.pr, x.c.p, k, tw);
       });
     }
     // keterangan + kontak (di atas area balasan story)
@@ -2103,11 +2324,11 @@
     stChips($('stGd'), [['', 'Semua'], ...gds.map(g => [g, g])], ST.gd);
     const {rows: list} = stFiltered();
     { const tanpa = base0.filter(x => !(x.c.im || []).length).length; $('stFotoN').textContent = tanpa ? `(${tanpa} produk belum ada foto ${ST.foto ? 'disembunyikan' : 'ikut tampil'})` : ''; }
-    if(reset || !ST.pick){ ST.pick = list.slice(0, ST.per * 2).map(stKey); }
+    if(reset || !ST.pick){ ST.pick = list.slice(0, stPer() * 2).map(stKey); }
     ST.pick = ST.pick.filter(k => list.some(x => stKey(x) === k));
     ST.list = ST.pick.map(k => list.find(x => stKey(x) === k));
     if(ST.autoTitle){ ST.title = stAutoTitle(ST.list); $('stTitle').value = ST.title; }
-    $('stCount').textContent = `${list.length} produk cocok · ${ST.pick.length} dipilih · ${Math.ceil(ST.pick.length / ST.per) || 0} gambar`;
+    $('stCount').textContent = `${list.length} produk cocok · ${ST.pick.length} dipilih · ${Math.ceil(ST.pick.length / stPer()) || 0} gambar`;
     $('stList').innerHTML = list.slice(0, 120).map(x => {
       const k = stKey(x), on = ST.pick.includes(k), u = stImgUrl(x.c.im[0]), n = on ? ST.pick.indexOf(k) + 1 : '';
       return `<label class="st-it${on ? ' on' : ''}"><input type="checkbox" data-k="${esc(k)}"${on ? ' checked' : ''}><span class="st-no">${n}</span>
@@ -2120,7 +2341,7 @@
   let stT = 0;
   function stRender(){
     clearTimeout(stT); stT = setTimeout(async () => {
-      const my = ++ST.busy, wrap = $('stPrev'), per = ST.per, chunks = [];
+      const my = ++ST.busy, wrap = $('stPrev'), per = stPer(), chunks = [];
       for(let i = 0; i < ST.list.length; i += per) chunks.push(ST.list.slice(i, i + per));
       $('stDlAll').disabled = !chunks.length;
       if(!chunks.length){ wrap.innerHTML = '<p class="muted">Centang produk di daftar untuk membuat gambar.</p>'; return; }
@@ -2148,8 +2369,12 @@
     $('stGd').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if(!b) return; ST.gd = b.dataset.v; stPaint(true); });
     $('stCat').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if(!b) return; const v = b.dataset.v;
       if(!v) ST.cats.clear(); else if(ST.cats.has(v)) ST.cats.delete(v); else ST.cats.add(v); ST.autoTitle = true; stPaint(true); });
+    $('stStyle').innerHTML = Object.entries(ST_STYLES).map(([k, v]) => `<button type="button" data-v="${k}" aria-pressed="${k === ST.style}"><b>${v.t}</b><small>${v.s}</small></button>`).join('');
+    stPerOpts();
+    $('stStyle').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if(!b) return; ST.style = b.dataset.v; [...$('stStyle').children].forEach(x => x.setAttribute('aria-pressed', x === b)); stPerOpts(); stPaint(true); });
     $('stFoto').addEventListener('change', e => { ST.foto = e.target.checked; stPaint(true); });
     $('stSort').addEventListener('change', e => { ST.sort = e.target.value; stPaint(true); });
+    $('stBundle').addEventListener('change', e => { ST.bundle = e.target.checked; stRender(); });
     $('stPer').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if(!b) return; ST.per = Number(b.dataset.v); [...$('stPer').children].forEach(x => x.setAttribute('aria-pressed', x === b)); stPaint(true); });
     $('stFmt').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if(!b) return; ST.fmt = b.dataset.v; [...$('stFmt').children].forEach(x => x.setAttribute('aria-pressed', x === b)); });
     $('stTitle').addEventListener('input', e => { ST.title = e.target.value; ST.autoTitle = false; stRender(); });
@@ -2160,7 +2385,7 @@
     $('stAll').addEventListener('click', () => { ST.pick = stFiltered().rows.slice(0, 30).map(stKey); stPaint(false); });
     $('stNone').addEventListener('click', () => { ST.pick = []; stPaint(false); });
     $('stPrev').addEventListener('click', e => { const d = e.target.closest('[data-dl]'), s = e.target.closest('[data-share]'); if(d) stDl(Number(d.dataset.dl)); if(s) stShare(Number(s.dataset.share)); });
-    $('stDlAll').addEventListener('click', async () => { const n = Math.ceil(ST.list.length / ST.per); for(let i = 0; i < n; i++){ await stDl(i); await new Promise(r => setTimeout(r, 450)); } });
+    $('stDlAll').addEventListener('click', async () => { const n = Math.ceil(ST.list.length / stPer()); for(let i = 0; i < n; i++){ await stDl(i); await new Promise(r => setTimeout(r, 450)); } });
   })();
 
   // ===================== ATUR TAMPILAN KATALOG =====================
